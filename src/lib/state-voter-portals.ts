@@ -1,0 +1,63 @@
+export interface StateVoterPortal {
+  stateName: string;
+  agencyName: string;
+  url: string;
+}
+
+/**
+ * Official 50-state + D.C. government voter registration, polling place,
+ * and sample ballot lookup portals.
+ */
+export const STATE_VOTER_PORTALS: Record<string, StateVoterPortal> = {
+  AL: { stateName: "Alabama", agencyName: "Alabama Secretary of State — MyInfo", url: "https://myinfo.alabamavotes.gov/voterview" },
+  AK: { stateName: "Alaska", agencyName: "Alaska Division of Elections", url: "https://myvoterportal.alaska.gov/" },
+  AZ: { stateName: "Arizona", agencyName: "Arizona Voter Information Portal", url: "https://my.arizona.vote/WhereToVote.aspx" },
+  AR: { stateName: "Arkansas", agencyName: "Arkansas Voter View", url: "https://www.voterview.ar-nova.org/VoterView" },
+  CA: { stateName: "California", agencyName: "California My Voter Status", url: "https://voterstatus.sos.ca.gov/" },
+  CO: { stateName: "Colorado", agencyName: "GoVoteColorado.gov", url: "https://www.sos.state.co.us/voter/pages/pub/olvr/findVoterReg.xhtml" },
+  CT: { stateName: "Connecticut", agencyName: "Connecticut Voter Registration Lookup", url: "https://portaldir.ct.gov/sots/LookUp.aspx" },
+  DE: { stateName: "Delaware", agencyName: "Delaware iVote Portal", url: "https://ivote.de.gov/VoterView" },
+  DC: { stateName: "Washington, D.C.", agencyName: "DC Board of Elections", url: "https://www.dcboe.org/voters/find-out-where-to-vote" },
+  FL: { stateName: "Florida", agencyName: "Florida Voter Information Lookup", url: "https://registration.elections.myflorida.com/CheckVoterStatus" },
+  GA: { stateName: "Georgia", agencyName: "Georgia My Voter Page (MVP)", url: "https://mvp.sos.ga.gov/s/" },
+  HI: { stateName: "Hawaii", agencyName: "Hawaii Office of Elections", url: "https://elections.hawaii.gov/voters/registration/" },
+  ID: { stateName: "Idaho", agencyName: "VoteIdaho.gov", url: "https://voteidaho.gov/" },
+  IL: { stateName: "Illinois", agencyName: "Illinois State Board of Elections", url: "https://ova.elections.il.gov/RegistrationLookup.aspx" },
+  IN: { stateName: "Indiana", agencyName: "IndianaVoters.in.gov", url: "https://indianavoters.in.gov/" },
+  IA: { stateName: "Iowa", agencyName: "Iowa Secretary of State Voter Ready", url: "https://sos.iowa.gov/elections/voterreg/pollingplace/search.aspx" },
+  KS: { stateName: "Kansas", agencyName: "Kansas VoterView", url: "https://myvoteinfo.voteks.org/VoterView" },
+  KY: { stateName: "Kentucky", agencyName: "GoVoteKY.gov", url: "https://vrsws.sos.ky.gov/vic/" },
+  LA: { stateName: "Louisiana", agencyName: "Louisiana GeauxVote Portal", url: "https://voterportal.sos.la.gov/" },
+  ME: { stateName: "Maine", agencyName: "Maine Voter Information Lookup", url: "https://www.maine.gov/portal/government/edemocracy/voter_lookup.php" },
+  MD: { stateName: "Maryland", agencyName: "Maryland Voter Lookup", url: "https://voterservices.elections.maryland.gov/VoterSearch" },
+  MA: { stateName: "Massachusetts", agencyName: "Massachusetts Elections Division", url: "https://www.sec.state.ma.us/VoterRegistrationSearch/MyVoterRegStatus.aspx" },
+  MI: { stateName: "Michigan", agencyName: "Michigan Voter Information Center", url: "https://mvic.sos.state.mi.us/Voter/Index" },
+  MN: { stateName: "Minnesota", agencyName: "Minnesota Secretary of State — PollFinder", url: "https://pollfinder.sos.mn.gov/" },
+  MS: { stateName: "Mississippi", agencyName: "Mississippi Y'all Vote Portal", url: "https://www.sos.ms.gov/yall-vote" },
+  MO: { stateName: "Missouri", agencyName: "Missouri Secretary of State Voter Outreach", url: "https://voteroutreach.sos.mo.gov/portal/" },
+  MT: { stateName: "Montana", agencyName: "Montana My Voter Page", url: "https://prodvoterportal.mt.gov/WhereToVote.aspx" },
+  NE: { stateName: "Nebraska", agencyName: "Nebraska VoterCheck", url: "https://www.votercheck.necvr.ne.gov/VoterView" },
+  NV: { stateName: "Nevada", agencyName: "Nevada Secretary of State Voter Search", url: "https://www.nvsos.gov/votersearch/" },
+  NH: { stateName: "New Hampshire", agencyName: "New Hampshire Voter Information Lookup", url: "https://app.sos.nh.gov/voterinformation" },
+  NJ: { stateName: "New Jersey", agencyName: "New Jersey Voter Information Portal", url: "https://voter.svrs.nj.gov/registration-check" },
+  NM: { stateName: "New Mexico", agencyName: "NMVote.org Official Portal", url: "https://voterportal.servis.sos.state.nm.us/WhereToVote.aspx" },
+  NY: { stateName: "New York", agencyName: "New York State Voter Lookup", url: "https://voterlookup.elections.ny.gov/" },
+  NC: { stateName: "North Carolina", agencyName: "NC State Board of Elections Voter Search", url: "https://vt.ncsbe.gov/RegLkup/" },
+  ND: { stateName: "North Dakota", agencyName: "Vote.ND.gov", url: "https://vip.sos.nd.gov/WhereToVote.aspx" },
+  OH: { stateName: "Ohio", agencyName: "VoteOhio.gov Voter Lookup", url: "https://voterlookup.ohiosos.gov/voterlookup.aspx" },
+  OK: { stateName: "Oklahoma", agencyName: "Oklahoma OK Voter Portal", url: "https://okvoterportal.okelections.gov/" },
+  OR: { stateName: "Oregon", agencyName: "Oregon My Vote Portal", url: "https://secure.sos.state.or.us/orestar/vr/showVoterSearch.do" },
+  PA: { stateName: "Pennsylvania", agencyName: "Vote.PA.gov Voter Status & Polling Place", url: "https://www.pavoterservices.pa.gov/pages/voterregistrationstatus.aspx" },
+  RI: { stateName: "Rhode Island", agencyName: "Rhode Island Voter Information Center", url: "https://vote.sos.ri.gov/" },
+  SC: { stateName: "South Carolina", agencyName: "scVOTES.gov Voter Registration & Polling Place", url: "https://vrems.scvotes.sc.gov/Voter/Login" },
+  SD: { stateName: "South Dakota", agencyName: "South Dakota Voter Information Portal", url: "https://vip.sdsos.gov/VIPLogin.aspx" },
+  TN: { stateName: "Tennessee", agencyName: "GoVoteTN.gov Voter Lookup", url: "https://tnmap.tn.gov/voterlookup/" },
+  TX: { stateName: "Texas", agencyName: "VoteTexas.gov — Am I Registered?", url: "https://teamrv-mvp.sos.texas.gov/MVP/mvp.do" },
+  UT: { stateName: "Utah", agencyName: "Vote.Utah.gov", url: "https://votesearch.utah.gov/voter-search/search/search-by-voter/voter-info" },
+  VT: { stateName: "Vermont", agencyName: "Vermont My Voter Page", url: "https://mvp.vermont.gov/" },
+  VA: { stateName: "Virginia", agencyName: "Virginia Department of Elections Citizen Portal", url: "https://vote.elections.virginia.gov/VoterInformation" },
+  WA: { stateName: "Washington", agencyName: "VoteWA.gov", url: "https://voter.votewa.gov/portal2023/login.aspx" },
+  WV: { stateName: "West Virginia", agencyName: "GoVoteWV.com Official Portal", url: "https://apps.sos.wv.gov/Elections/Voter/FindMyPollingPlace" },
+  WI: { stateName: "Wisconsin", agencyName: "MyVote Wisconsin", url: "https://myvote.wi.gov/en-us/My-Voter-Info" },
+  WY: { stateName: "Wyoming", agencyName: "Wyoming Secretary of State — Polling Place", url: "https://sos.wyo.gov/Elections/PollPlace/Default.aspx" },
+};

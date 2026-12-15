@@ -1,0 +1,961 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  FileText,
+  GitCompareArrows,
+  Loader2,
+  MapPin,
+  Plus,
+  Search,
+  Sparkles,
+  X,
+} from "lucide-react";
+import {
+  buildOfficialIdsParam,
+  formatShortDate,
+  formatVotePosition,
+} from "@/lib/format";
+import { getPartyStyle, getVotePositionBadgeStyle } from "@/lib/party-styles";
+import type {
+  BillDirectoryItem,
+  ComparableOfficialOption,
+  VoteComparisonResponse,
+} from "@/lib/types";
+
+const SESSION_STORAGE_KEY = "civic_portal_public_jurisdictions";
+const MAX_COMPARE = 6;
+
+interface VoteExplorerClientProps {
+  directory: ComparableOfficialOption[];
+  initialComparison: VoteComparisonResponse;
+  initialBills: BillDirectoryItem[];
+  totalBillsCount: number;
+  crossChamberBillsCount: number;
+  initialTab: "compare" | "bills";
+}
+
+export function VoteExplorerClient({
+  directory,
+  initialComparison,
+  initialBills,
+  totalBillsCount,
+  crossChamberBillsCount,
+  initialTab,
+}: VoteExplorerClientProps) {
+  const router = useRouter();
+  const [activeTab, setActiveTab] = useState<"compare" | "bills">(initialTab);
+
+  // Comparator state
+  const [selectedIds, setSelectedIds] = useState<number[]>(() =>
+    initialComparison.officials.map((o) => o.id)
+  );
+  const [comparison, setComparison] =
+    useState<VoteComparisonResponse>(initialComparison);
+  const [loadingCompare, setLoadingCompare] = useState(false);
+  const [compareError, setCompareError] = useState<string | null>(null);
+
+  // Official picker state
+  const [officialSearch, setOfficialSearch] = useState("");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerRef = useRef<HTMLDivElement | null>(null);
+
+  // Comparison matrix filters
+  const [matrixQuery, setMatrixQuery] = useState("");
+  const [onlyShared, setOnlyShared] = useState(false);
+  const [onlyCrossChamber, setOnlyCrossChamber] = useState(false);
+  const [onlyDifferences, setOnlyDifferences] = useState(false);
+
+  // Bill directory filters
+  const [billQuery, setBillQuery] = useState("");
+  const [billChamberFilter, setBillChamberFilter] = useState<
+    "all" | "both" | "U.S. House" | "U.S. Senate"
+  >("all");
+
+  // Optional looked-up delegation from sessionStorage (public jurisdiction IDs only)
+  const [sessionDelegationOfficials, setSessionDelegationOfficials] = useState<
+    ComparableOfficialOption[]
+  >([]);
+
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { jurisdictionIds?: number[] };
+      if (!Array.isArray(parsed.jurisdictionIds)) return;
+      const jSet = new Set(parsed.jurisdictionIds);
+      const matched = directory.filter((o) => jSet.has(o.jurisdiction_id));
+      if (matched.length > 0) {
+        setSessionDelegationOfficials(matched.slice(0, MAX_COMPARE));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [directory]);
+
+  // Close search dropdown on outside click
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (pickerRef.current && !pickerRef.current.contains(e.target as Node)) {
+        setPickerOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+
+  const stateList = useMemo(() => {
+    return Array.from(new Set(directory.map((o) => o.state_code))).sort();
+  }, [directory]);
+
+  const officialById = useMemo(() => {
+    const map = new Map<number, ComparableOfficialOption>();
+    for (const o of directory) {
+      map.set(o.id, o);
+    }
+    for (const o of comparison.officials) {
+      map.set(o.id, o);
+    }
+    return map;
+  }, [directory, comparison.officials]);
+
+  const pickerSuggestions = useMemo(() => {
+    const selectedSet = new Set(selectedIds);
+    const q = officialSearch.trim().toLowerCase();
+    const candidates = directory.filter((o) => {
+      if (selectedSet.has(o.id)) return false;
+      if (!q) return true;
+      const hay =
+        `${o.full_name} ${o.state_code} ${o.jurisdiction_name} ${o.chamber} ${o.party ?? ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+    return candidates.slice(0, 12);
+  }, [directory, selectedIds, officialSearch]);
+
+  async function applyOfficialIds(nextIds: number[]) {
+    const clean = nextIds.slice(0, MAX_COMPARE);
+    setSelectedIds(clean);
+    setCompareError(null);
+
+    const param = buildOfficialIdsParam(clean, MAX_COMPARE);
+    const nextUrl = param ? `/votes?o=${encodeURIComponent(param)}` : "/votes";
+    router.replace(nextUrl, { scroll: false });
+
+    if (clean.length === 0) {
+      setComparison({
+        officials: [],
+        bills: [],
+        total_bills: 0,
+        shared_bills_count: 0,
+        cross_chamber_bills_count: 0,
+        pairwise_agreement: [],
+        dbMode: comparison.dbMode,
+      });
+      return;
+    }
+
+    setLoadingCompare(true);
+    try {
+      const res = await fetch(
+        `/api/votes/compare?o=${encodeURIComponent(param)}`,
+        { cache: "no-store" }
+      );
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = (await res.json()) as VoteComparisonResponse;
+      setComparison(data);
+    } catch {
+      setCompareError("Unable to load vote comparison right now.");
+    } finally {
+      setLoadingCompare(false);
+    }
+  }
+
+  function handleAddOfficial(id: number) {
+    if (selectedIds.includes(id) || selectedIds.length >= MAX_COMPARE) return;
+    setOfficialSearch("");
+    setPickerOpen(false);
+    setActiveTab("compare");
+    void applyOfficialIds([...selectedIds, id]);
+  }
+
+  function handleRemoveOfficial(id: number) {
+    void applyOfficialIds(selectedIds.filter((x) => x !== id));
+  }
+
+  function handleLoadStateDelegation(stateCode: string) {
+    if (!stateCode) return;
+    const inState = directory.filter((o) => o.state_code === stateCode);
+    if (inState.length === 0) return;
+    // Prefer up to 2 Senators + up to 4 House Reps so both chambers appear side-by-side
+    const senators = inState.filter((o) => o.chamber === "U.S. Senate");
+    const house = inState.filter((o) => o.chamber === "U.S. House");
+    const others = inState.filter(
+      (o) => o.chamber !== "U.S. Senate" && o.chamber !== "U.S. House"
+    );
+    const chosen = [...senators.slice(0, 2), ...house.slice(0, 4), ...others]
+      .slice(0, MAX_COMPARE)
+      .map((o) => o.id);
+    setActiveTab("compare");
+    void applyOfficialIds(chosen);
+  }
+
+  function handleLoadSessionDelegation() {
+    if (sessionDelegationOfficials.length === 0) return;
+    setActiveTab("compare");
+    void applyOfficialIds(sessionDelegationOfficials.map((o) => o.id));
+  }
+
+  // Filtered comparison rows
+  const filteredMatrixBills = useMemo(() => {
+    const q = matrixQuery.trim().toLowerCase();
+    const minShared = Math.min(2, comparison.officials.length);
+
+    return comparison.bills.filter((bill) => {
+      if (onlyShared && bill.shared_by_count < minShared) {
+        return false;
+      }
+      if (onlyCrossChamber && !bill.is_cross_chamber) {
+        return false;
+      }
+      if (onlyDifferences && comparison.officials.length >= 2) {
+        const positions = new Set<string>();
+        for (const off of comparison.officials) {
+          const pos = bill.votes_by_official[off.id]?.position;
+          if (pos === "yea" || pos === "nay") {
+            positions.add(pos);
+          }
+        }
+        if (positions.size < 2) return false;
+      }
+      if (q) {
+        const hay =
+          `${bill.bill_number} ${bill.title} ${bill.summary ?? ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [
+    comparison.bills,
+    comparison.officials,
+    matrixQuery,
+    onlyShared,
+    onlyCrossChamber,
+    onlyDifferences,
+  ]);
+
+  // Filtered bill directory
+  const filteredDirectoryBills = useMemo(() => {
+    const q = billQuery.trim().toLowerCase();
+    return initialBills.filter((b) => {
+      if (billChamberFilter === "both" && !b.is_cross_chamber) return false;
+      if (
+        (billChamberFilter === "U.S. House" ||
+          billChamberFilter === "U.S. Senate") &&
+        !b.chambers.includes(billChamberFilter)
+      ) {
+        return false;
+      }
+      if (q) {
+        const hay =
+          `${b.bill_number} ${b.title} ${b.summary ?? ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [initialBills, billQuery, billChamberFilter]);
+
+  const hasMultipleChambersSelected = useMemo(() => {
+    const chambers = new Set(comparison.officials.map((o) => o.chamber));
+    return chambers.size >= 2;
+  }, [comparison.officials]);
+
+  return (
+    <div className="space-y-8">
+      {/* Top Return Link */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-neutral-300 hover:text-slate-950 dark:hover:text-white transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back to ZIP / Address Lookup</span>
+        </Link>
+        <span className="text-xs text-slate-500 dark:text-neutral-400">
+          119th Congress Roll-Call Records · {totalBillsCount} bills ·{" "}
+          {crossChamberBillsCount} voted in both chambers
+        </span>
+      </div>
+
+      {/* Hero + Mode Switcher */}
+      <section className="relative overflow-hidden bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500/80 via-emerald-400/40 to-transparent"
+        />
+
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
+              Cross-Chamber Vote Explorer
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
+              Compare how members of the U.S. House and U.S. Senate voted on the
+              same legislation side-by-side, or inspect full chamber and party
+              breakdowns for individual bills. Only public official IDs are used
+              in URLs — zero personal data is stored.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Vote Explorer Mode"
+            className="inline-flex shrink-0 self-start rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-100 dark:bg-[#141416] p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "compare"}
+              onClick={() => setActiveTab("compare")}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                activeTab === "compare"
+                  ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm"
+                  : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100"
+              }`}
+            >
+              <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Compare Officials</span>
+              {selectedIds.length > 0 && (
+                <span className="rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 text-[10px]">
+                  {selectedIds.length}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "bills"}
+              onClick={() => setActiveTab("bills")}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                activeTab === "bills"
+                  ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm"
+                  : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100"
+              }`}
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Browse Bills ({totalBillsCount})</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* TAB 1: SIDE-BY-SIDE OFFICIAL COMPARATOR */}
+      {activeTab === "compare" && (
+        <div className="space-y-6">
+          {/* Official Selector Card */}
+          <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900 dark:text-neutral-100">
+                  Select Officials to Compare (2–{MAX_COMPARE})
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+                  Mix U.S. House Representatives and U.S. Senators from any
+                  state to compare votes across both chambers.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {sessionDelegationOfficials.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleLoadSessionDelegation}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                  >
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Load my ZIP&apos;s federal officials</span>
+                  </button>
+                )}
+
+                <select
+                  aria-label="Quick-load a state delegation"
+                  defaultValue=""
+                  onChange={(e) => {
+                    handleLoadStateDelegation(e.target.value);
+                    e.target.value = "";
+                  }}
+                  className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-neutral-200 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+                >
+                  <option value="" disabled>
+                    Quick-load by State...
+                  </option>
+                  {stateList.map((st) => (
+                    <option key={st} value={st}>
+                      {st} Delegation (Senate + House)
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Search & Add Box */}
+            <div ref={pickerRef} className="relative">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-neutral-500"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={officialSearch}
+                disabled={selectedIds.length >= MAX_COMPARE}
+                onFocus={() => setPickerOpen(true)}
+                onChange={(e) => {
+                  setOfficialSearch(e.target.value);
+                  setPickerOpen(true);
+                }}
+                placeholder={
+                  selectedIds.length >= MAX_COMPARE
+                    ? `Maximum of ${MAX_COMPARE} officials selected — remove one to add another`
+                    : "Search by name, state (e.g. MA, OR, TX), chamber (House / Senate), or party..."
+                }
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-60"
+              />
+
+              {pickerOpen && selectedIds.length < MAX_COMPARE && (
+                <div className="absolute z-20 mt-1.5 w-full max-h-72 overflow-y-auto rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#0e0e11] shadow-xl divide-y divide-slate-100 dark:divide-neutral-800/80">
+                  {pickerSuggestions.length > 0 ? (
+                    pickerSuggestions.map((opt) => {
+                      const pStyle = getPartyStyle(opt.party);
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handleAddOfficial(opt.id)}
+                          className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 dark:hover:bg-[#18181c] transition-colors flex items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-slate-900 dark:text-neutral-100 truncate">
+                              {opt.full_name}
+                            </p>
+                            <p className="text-xs text-slate-500 dark:text-neutral-400 truncate">
+                              {opt.chamber} · {opt.jurisdiction_name} ·{" "}
+                              {opt.vote_count} votes
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span
+                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${pStyle.badge}`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`h-1.5 w-1.5 rounded-full ${pStyle.dot}`}
+                              />
+                              {opt.party ?? "Unaffiliated"}
+                            </span>
+                            <Plus
+                              className="h-4 w-4 text-slate-400 dark:text-neutral-500"
+                              aria-hidden="true"
+                            />
+                          </div>
+                        </button>
+                      );
+                    })
+                  ) : (
+                    <p className="px-4 py-3 text-xs text-slate-500 dark:text-neutral-400">
+                      No matching officials found.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Selected Officials Chips */}
+            {selectedIds.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {selectedIds.map((id) => {
+                  const off = officialById.get(id);
+                  if (!off) return null;
+                  const pStyle = getPartyStyle(off.party);
+                  return (
+                    <div
+                      key={id}
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] pl-2.5 pr-1.5 py-1.5 text-xs"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-2 w-2 rounded-full ${pStyle.dot}`}
+                      />
+                      <Link
+                        href={`/officials/${off.id}`}
+                        className="font-semibold text-slate-900 dark:text-neutral-100 hover:underline"
+                      >
+                        {off.full_name}
+                      </Link>
+                      <span className="text-slate-500 dark:text-neutral-400">
+                        {off.state_code} ·{" "}
+                        {off.chamber === "U.S. Senate"
+                          ? "Senate"
+                          : off.chamber === "U.S. House"
+                            ? "House"
+                            : off.chamber}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`Remove ${off.full_name}`}
+                        onClick={() => handleRemoveOfficial(id)}
+                        className="rounded p-0.5 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-neutral-700/70 transition-colors"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => void applyOfficialIds([])}
+                  className="text-xs font-medium text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100 ml-1"
+                >
+                  Clear all
+                </button>
+              </div>
+            ) : (
+              <div className="rounded-lg border border-dashed border-slate-300 dark:border-neutral-700 bg-slate-50/70 dark:bg-[#111114] p-5 text-center space-y-3">
+                <p className="text-sm font-medium text-slate-800 dark:text-neutral-200">
+                  Pick 2 or more officials above to compare their roll-call
+                  votes side-by-side.
+                </p>
+                <p className="text-xs text-slate-500 dark:text-neutral-400">
+                  Try quick-loading any state delegation above, or browse{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBillChamberFilter("both");
+                      setActiveTab("bills");
+                    }}
+                    className="font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                  >
+                    all {crossChamberBillsCount} bills voted on in both chambers
+                  </button>
+                  .
+                </p>
+              </div>
+            )}
+          </section>
+
+          {compareError && (
+            <div className="rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-xs text-rose-800 dark:text-rose-300">
+              {compareError}
+            </div>
+          )}
+
+          {/* Pairwise Factual Agreement Summary */}
+          {comparison.officials.length >= 2 &&
+            comparison.pairwise_agreement.length > 0 && (
+              <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Sparkles
+                      className="h-4 w-4 text-teal-600 dark:text-teal-400"
+                      aria-hidden="true"
+                    />
+                    <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
+                      Factual Voting Alignment on Shared Bills
+                    </h2>
+                  </div>
+                  <span className="text-xs text-slate-500 dark:text-neutral-400">
+                    Counts bills where both officials cast Yea or Nay
+                    {hasMultipleChambersSelected
+                      ? " (including cross-chamber House & Senate votes)"
+                      : ""}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {comparison.pairwise_agreement.map((pair) => {
+                    const a = officialById.get(pair.official_a_id);
+                    const b = officialById.get(pair.official_b_id);
+                    if (!a || !b) return null;
+                    return (
+                      <div
+                        key={`${pair.official_a_id}-${pair.official_b_id}`}
+                        className="rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#141416] p-3.5 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-xs font-medium text-slate-800 dark:text-neutral-200 truncate">
+                            {a.full_name.split(" ").slice(-1)[0]} &amp;{" "}
+                            {b.full_name.split(" ").slice(-1)[0]}
+                          </p>
+                          <span className="text-sm font-semibold tabular-nums text-slate-900 dark:text-neutral-100">
+                            {pair.agreement_pct != null
+                              ? `${pair.agreement_pct.toFixed(1)}%`
+                              : "—"}
+                          </span>
+                        </div>
+                        {pair.total_both_voted > 0 ? (
+                          <>
+                            <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-neutral-800 overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-teal-600 dark:bg-teal-400"
+                                style={{
+                                  width: `${pair.agreement_pct ?? 0}%`,
+                                }}
+                              />
+                            </div>
+                            <p className="text-[11px] text-slate-500 dark:text-neutral-400">
+                              Same vote on {pair.agreed} of{" "}
+                              {pair.total_both_voted} shared Yea/Nay bills (
+                              {pair.disagreed} different)
+                            </p>
+                          </>
+                        ) : (
+                          <p className="text-[11px] text-slate-500 dark:text-neutral-400">
+                            No shared Yea/Nay bills in this dataset.
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+          {/* Comparison Matrix Table */}
+          {comparison.officials.length > 0 && (
+            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-4">
+                <div>
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-neutral-100 flex items-center gap-2">
+                    <span>Roll-Call Comparison Matrix</span>
+                    {loadingCompare && (
+                      <Loader2
+                        className="h-4 w-4 animate-spin text-teal-600 dark:text-teal-400"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+                    Showing {filteredMatrixBills.length} of{" "}
+                    {comparison.total_bills} bills ·{" "}
+                    {comparison.shared_bills_count} shared ·{" "}
+                    {comparison.cross_chamber_bills_count} voted in both
+                    chambers
+                  </p>
+                </div>
+
+                {/* Matrix Filters */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative">
+                    <Search
+                      className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-neutral-500"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="text"
+                      value={matrixQuery}
+                      onChange={(e) => setMatrixQuery(e.target.value)}
+                      placeholder="Filter bills..."
+                      className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+                    />
+                  </div>
+
+                  {comparison.officials.length >= 2 && (
+                    <button
+                      type="button"
+                      onClick={() => setOnlyShared((v) => !v)}
+                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                        onlyShared
+                          ? "border-teal-600 bg-teal-600 text-white dark:border-teal-400 dark:bg-teal-500 dark:text-neutral-950"
+                          : "border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-300"
+                      }`}
+                    >
+                      Shared Bills Only
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setOnlyCrossChamber((v) => !v)}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      onlyCrossChamber
+                        ? "border-teal-600 bg-teal-600 text-white dark:border-teal-400 dark:bg-teal-500 dark:text-neutral-950"
+                        : "border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-300"
+                    }`}
+                  >
+                    Both Chambers
+                  </button>
+
+                  {comparison.officials.length >= 2 && (
+                    <button
+                      type="button"
+                      onClick={() => setOnlyDifferences((v) => !v)}
+                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                        onlyDifferences
+                          ? "border-amber-600 bg-amber-600 text-white dark:border-amber-400 dark:bg-amber-500 dark:text-neutral-950"
+                          : "border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-300"
+                      }`}
+                    >
+                      Differences Only
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {filteredMatrixBills.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 dark:border-neutral-800">
+                        <th className="py-3 pr-4 font-semibold text-slate-600 dark:text-neutral-400 min-w-[260px]">
+                          Bill / Legislation
+                        </th>
+                        {comparison.officials.map((off) => {
+                          const pStyle = getPartyStyle(off.party);
+                          return (
+                            <th
+                              key={off.id}
+                              className="py-3 px-3 font-medium text-center min-w-[130px] align-top"
+                            >
+                              <div className="space-y-1">
+                                <Link
+                                  href={`/officials/${off.id}`}
+                                  className="block font-semibold text-slate-900 dark:text-neutral-100 hover:text-teal-700 dark:hover:text-teal-300 hover:underline leading-tight"
+                                >
+                                  {off.full_name}
+                                </Link>
+                                <div className="inline-flex items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-neutral-400">
+                                  <span
+                                    aria-hidden="true"
+                                    className={`h-1.5 w-1.5 rounded-full ${pStyle.dot}`}
+                                  />
+                                  <span>
+                                    {off.state_code} ·{" "}
+                                    {off.chamber === "U.S. Senate"
+                                      ? "Senate"
+                                      : off.chamber === "U.S. House"
+                                        ? "House"
+                                        : off.chamber}
+                                  </span>
+                                </div>
+                              </div>
+                            </th>
+                          );
+                        })}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-neutral-800/80">
+                      {filteredMatrixBills.map((bill) => (
+                        <tr
+                          key={bill.bill_key}
+                          className="hover:bg-slate-50/70 dark:hover:bg-[#141416]/70 transition-colors"
+                        >
+                          <td className="py-3 pr-4 align-top">
+                            <div className="space-y-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <Link
+                                  href={`/bills/${encodeURIComponent(bill.slug)}`}
+                                  className="font-mono font-semibold text-slate-900 dark:text-neutral-100 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                                >
+                                  {bill.bill_number}
+                                </Link>
+                                {bill.is_cross_chamber ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-800 dark:text-teal-300">
+                                    Both Chambers
+                                  </span>
+                                ) : (
+                                  <span className="text-[11px] text-slate-500 dark:text-neutral-400">
+                                    {bill.chambers.join(", ")}
+                                  </span>
+                                )}
+                                <span className="text-[11px] text-slate-400 dark:text-neutral-500">
+                                  · {formatShortDate(bill.latest_vote_date)}
+                                </span>
+                              </div>
+                              <Link
+                                href={`/bills/${encodeURIComponent(bill.slug)}`}
+                                className="block text-xs text-slate-700 dark:text-neutral-300 hover:text-slate-950 dark:hover:text-white line-clamp-2 leading-snug"
+                              >
+                                {bill.title}
+                              </Link>
+                            </div>
+                          </td>
+
+                          {comparison.officials.map((off) => {
+                            const cell = bill.votes_by_official[off.id];
+                            return (
+                              <td
+                                key={off.id}
+                                className="py-3 px-3 text-center align-middle whitespace-nowrap"
+                              >
+                                {cell ? (
+                                  <div className="inline-flex flex-col items-center gap-0.5">
+                                    <span
+                                      className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${getVotePositionBadgeStyle(
+                                        cell.position
+                                      )}`}
+                                    >
+                                      {formatVotePosition(cell.position)}
+                                    </span>
+                                    <span className="text-[10px] text-slate-400 dark:text-neutral-500">
+                                      {cell.chamber === "U.S. Senate"
+                                        ? "Senate"
+                                        : cell.chamber === "U.S. House"
+                                          ? "House"
+                                          : cell.chamber}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <span
+                                    title="Not voted on in this official's chamber in the loaded dataset"
+                                    className="text-slate-300 dark:text-neutral-700"
+                                  >
+                                    —
+                                  </span>
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="text-sm text-slate-600 dark:text-neutral-400 py-8 text-center">
+                  No bills match the current comparison filters. Try turning off
+                  one of the filters above.
+                </p>
+              )}
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* TAB 2: BROWSE RECENT BILLS */}
+      {activeTab === "bills" && (
+        <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-4">
+            <div className="relative flex-1 max-w-md">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-neutral-500"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={billQuery}
+                onChange={(e) => setBillQuery(e.target.value)}
+                placeholder="Search bills by number or topic (e.g. H.R., S., defense)..."
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: "all", label: `All (${totalBillsCount})` },
+                  {
+                    id: "both",
+                    label: `Both Chambers (${crossChamberBillsCount})`,
+                  },
+                  { id: "U.S. House", label: "U.S. House" },
+                  { id: "U.S. Senate", label: "U.S. Senate" },
+                ] as const
+              ).map((tab) => {
+                const active = billChamberFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setBillChamberFilter(tab.id)}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      active
+                        ? "border-slate-900 bg-slate-900 text-white dark:border-neutral-200 dark:bg-neutral-100 dark:text-neutral-950"
+                        : "border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-[#1c1c20]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {filteredDirectoryBills.length > 0 ? (
+            <div className="divide-y divide-slate-100 dark:divide-neutral-800/80">
+              {filteredDirectoryBills.map((bill) => (
+                <Link
+                  key={bill.bill_key}
+                  href={`/bills/${encodeURIComponent(bill.slug)}`}
+                  className="py-4 first:pt-0 last:pb-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3 group"
+                >
+                  <div className="space-y-1 max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs font-semibold text-slate-900 dark:text-neutral-100 group-hover:text-teal-700 dark:group-hover:text-teal-300">
+                        {bill.bill_number}
+                      </span>
+                      {bill.is_cross_chamber ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-800 dark:text-teal-300">
+                          <Building2 className="h-3 w-3" aria-hidden="true" />
+                          <span>Both Chambers</span>
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-slate-500 dark:text-neutral-400">
+                          {bill.chambers.join(", ")}
+                        </span>
+                      )}
+                      <span className="text-[11px] text-slate-400 dark:text-neutral-500">
+                        · {formatShortDate(bill.latest_vote_date)}
+                      </span>
+                    </div>
+                    <p className="text-sm font-medium text-slate-800 dark:text-neutral-200 group-hover:text-slate-950 dark:group-hover:text-white leading-snug">
+                      {bill.title}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {bill.roll_calls.map((rc) => (
+                      <div
+                        key={rc.roll_call_id}
+                        className="rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-[#141416] px-2.5 py-1.5 text-[11px]"
+                      >
+                        <span className="font-semibold text-slate-700 dark:text-neutral-300 mr-1.5">
+                          {rc.chamber === "U.S. House"
+                            ? "House"
+                            : rc.chamber === "U.S. Senate"
+                              ? "Senate"
+                              : rc.chamber}
+                        </span>
+                        <span className="font-mono text-emerald-700 dark:text-emerald-300 font-semibold">
+                          {rc.yea_count}Y
+                        </span>
+                        <span className="text-slate-400 dark:text-neutral-600 mx-0.5">
+                          –
+                        </span>
+                        <span className="font-mono text-rose-700 dark:text-rose-300 font-semibold">
+                          {rc.nay_count}N
+                        </span>
+                      </div>
+                    ))}
+                    <ArrowRight
+                      className="h-4 w-4 text-slate-400 dark:text-neutral-500 group-hover:text-teal-600 dark:group-hover:text-teal-400 group-hover:translate-x-0.5 transition-all"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-600 dark:text-neutral-400 py-8 text-center">
+              No bills match your search filter.
+            </p>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

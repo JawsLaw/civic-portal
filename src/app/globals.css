@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Native light/dark advertisement prevents browser dark-mode extensions from applying forced filters */
+:root {
+  color-scheme: light dark;
+  --surface-canvas: #f7f7f5;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-primary: #141c24;
+  --text-secondary: #475569;
+  --focus-ring: #1e293b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-canvas: #000000;
+    --surface-card: #0b0b0d;
+    --surface-subtle: #141417;
+    --border-subtle: #242428;
+    --text-primary: #ededed;
+    --text-secondary: #a1a1aa;
+    --focus-ring: #2dd4bf;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface-canvas: #f7f7f5;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-primary: #141c24;
+  --text-secondary: #475569;
+  --focus-ring: #0d9488;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-canvas: #000000;
+  --surface-card: #0b0b0d;
+  --surface-subtle: #141417;
+  --border-subtle: #242428;
+  --text-primary: #ededed;
+  --text-secondary: #a1a1aa;
+  --focus-ring: #2dd4bf;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    @apply antialiased transition-colors duration-150;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}

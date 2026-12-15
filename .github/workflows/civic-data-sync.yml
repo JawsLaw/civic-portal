@@ -1,0 +1,94 @@
+# Automated Civic Data Sync (GitHub Actions Free Tier — $0/mo)
+#
+# Required Repository Secrets (Settings -> Secrets and variables -> Actions):
+#   - DATABASE_URL           (Neon pooled or direct PostgreSQL connection string)
+#   - OPENSTATES_API_KEY     (Free Open States v3 API key for state bills & governor actions)
+#
+# Optional Repository Secrets:
+#   - CONGRESS_API_KEY       (Free api.congress.gov key; defaults to DEMO_KEY if omitted)
+#   - FEC_API_KEY            (Free api.open.fec.gov key for FEC campaign finance updates)
+#   - COURTLISTENER_API_TOKEN (Free CourtListener token for judicial opinions sync)
+
+name: Civic Data Sync
+
+on:
+  schedule:
+    # Weekly legislative & active bills refresh (every Sunday at 07:00 UTC)
+    - cron: "0 7 * * 0"
+    # Monthly executive, judicial, and contact refresh (1st of every month at 08:00 UTC)
+    - cron: "0 8 1 * *"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Which sync bundle to run"
+        required: true
+        default: "weekly"
+        type: choice
+        options:
+          - weekly
+          - monthly
+          - full
+
+concurrency:
+  group: civic-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      OPENSTATES_API_KEY: ${{ secrets.OPENSTATES_API_KEY }}
+      CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+      FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
+      COURTLISTENER_API_TOKEN: ${{ secrets.COURTLISTENER_API_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Determine sync scope
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "scope=${{ github.event.inputs.scope }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 8 1 * *" ]; then
+            echo "scope=monthly" >> "$GITHUB_OUTPUT"
+          else
+            echo "scope=weekly" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Weekly Sync — Active Federal & State Bills
+        if: steps.mode.outputs.scope == 'weekly' || steps.mode.outputs.scope == 'full'
+        run: npm run ingest:active-bills
+
+      - name: Weekly Sync — Governor Signed & Vetoed Bills
+        if: (steps.mode.outputs.scope == 'weekly' || steps.mode.outputs.scope == 'full') && env.OPENSTATES_API_KEY != ''
+        run: npm run ingest:governor-actions
+
+      - name: Monthly Sync — Statewide Executives & Constitutional Officers
+        if: steps.mode.outputs.scope == 'monthly' || steps.mode.outputs.scope == 'full'
+        run: |
+          npm run ingest:state-executives
+          npm run ingest:officers
+          npm run ingest:state-supreme-courts
+
+      - name: Monthly Sync — Contact Addresses, Socials & Mayor Elections
+        if: steps.mode.outputs.scope == 'monthly' || steps.mode.outputs.scope == 'full'
+        run: |
+          npm run ingest:contact-enrichment
+          npm run ingest:mayor-elections
+
+      - name: Optional — Judicial Opinions (when CourtListener token configured)
+        if: (steps.mode.outputs.scope == 'monthly' || steps.mode.outputs.scope == 'full') && env.COURTLISTENER_API_TOKEN != ''
+        run: npm run ingest:judicial-opinions
