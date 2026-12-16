@@ -19,6 +19,7 @@ import {
   formatTermWindow,
 } from "@/lib/format";
 import { getPartyStyle } from "@/lib/party-styles";
+import { RoleDefinitionPopover } from "./RoleDefinitionPopover";
 
 const STATEWIDE_EXEC_CATEGORIES = new Set([
   "us_president",
@@ -95,9 +96,11 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
                 {official.full_name}
               </Link>
             </h3>
-            <p className="text-sm font-medium text-slate-700 dark:text-neutral-300 leading-snug break-words">
-              {official.role_title}
-            </p>
+            <RoleDefinitionPopover
+              category={official.category}
+              roleTitle={official.role_title}
+              size="card"
+            />
             {!(
               isJudicial ||
               isCounty ||

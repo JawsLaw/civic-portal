@@ -102,6 +102,7 @@ export async function ingestJudicialOpinions(
   let statesSynced = 0;
   const matchedJustices = new Set<number>();
   let opinionsUpserted = 0;
+  let consecutiveRateLimits = 0;
 
   // Sort US (SCOTUS) first, then states alphabetically
   const orderedEntries = Array.from(byState.entries()).sort(([a], [b]) => {
@@ -114,9 +115,9 @@ export async function ingestJudicialOpinions(
     const courtId = COURTLISTENER_COURT_BY_STATE[stateCode];
     if (!courtId) continue;
 
-    // Query authenticated CourtListener v4 Search index (fast Solr-backed, ~500ms/page)
+    // Query authenticated CourtListener v4 Search index (1 page per state, 2 for SCOTUS — ~52 requests total)
     const results: CourtListenerSearchResult[] = [];
-    const maxPages = stateCode === "US" ? 4 : 2;
+    const maxPages = stateCode === "US" ? 2 : 1;
     let nextUrl: string | null =
       `https://www.courtlistener.com/api/rest/v4/search/?type=o&court=${encodeURIComponent(
         courtId
@@ -124,7 +125,7 @@ export async function ingestJudicialOpinions(
 
     for (let page = 0; page < maxPages && nextUrl; page++) {
       let res: Response | null = null;
-      for (let attempt = 0; attempt < 3; attempt++) {
+      for (let attempt = 0; attempt < 2; attempt++) {
         try {
           res = await fetch(nextUrl, {
             headers: {
@@ -142,9 +143,9 @@ export async function ingestJudicialOpinions(
           res = null;
           break;
         }
-        if (res.status === 429 && attempt < 2) {
+        if (res.status === 429 && attempt < 1) {
           const retryAfter = Number(res.headers.get("retry-after")) || 10;
-          const waitMs = Math.min(25000, Math.max(3000, retryAfter * 1000));
+          const waitMs = Math.min(20000, Math.max(4000, retryAfter * 1000));
           await new Promise((r) => setTimeout(r, waitMs));
           continue;
         }
@@ -153,16 +154,25 @@ export async function ingestJudicialOpinions(
       if (!res || !res.ok) {
         if (res) {
           console.warn(`CourtListener ${stateCode} (${courtId}) HTTP ${res.status}`);
+          if (res.status === 429) {
+            consecutiveRateLimits++;
+          }
         }
         break;
       }
+      consecutiveRateLimits = 0;
       const data = (await res.json()) as {
         next?: string | null;
         results?: CourtListenerSearchResult[];
       };
       results.push(...(data.results ?? []));
       nextUrl = data.next ?? null;
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => setTimeout(r, 400));
+    }
+
+    if (consecutiveRateLimits >= 3) {
+      console.warn("CourtListener rate limit reached; stopping early so partial progress is preserved cleanly.");
+      break;
     }
 
     if (results.length === 0) continue;

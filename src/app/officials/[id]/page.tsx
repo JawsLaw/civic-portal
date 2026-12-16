@@ -40,6 +40,7 @@ import { ExpandableActiveBillsList } from "@/components/ExpandableActiveBillsLis
 import { ExpandableGovernorActionsList } from "@/components/ExpandableGovernorActionsList";
 import { ExpandableJudicialOpinionsList } from "@/components/ExpandableJudicialOpinionsList";
 import { DojMentionsDisclosure } from "@/components/DojMentionsDisclosure";
+import { RoleDefinitionPopover } from "@/components/RoleDefinitionPopover";
 import { STATE_EXECUTIVE_PORTALS } from "@/lib/state-executive-portals";
 import { getPartyStyle } from "@/lib/party-styles";
 
@@ -190,15 +191,20 @@ export default async function OfficialDetailPage({
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug text-slate-900 dark:text-neutral-100 break-words">
               {official.full_name}
             </h1>
-            <p className="text-base font-medium leading-snug text-slate-700 dark:text-neutral-300 break-words">
-              {isJudicialRole ||
-              isCountyRole ||
-              official.category === "police_chief" ||
-              (STATEWIDE_EXEC_CATEGORIES.has(official.category) &&
-                /\bof\b/i.test(official.role_title))
-                ? official.role_title
-                : `${official.role_title} · ${official.jurisdiction_name}`}
-            </p>
+            <RoleDefinitionPopover
+              category={official.category}
+              roleTitle={official.role_title}
+              suffixText={
+                isJudicialRole ||
+                isCountyRole ||
+                official.category === "police_chief" ||
+                (STATEWIDE_EXEC_CATEGORIES.has(official.category) &&
+                  /\bof\b/i.test(official.role_title))
+                  ? null
+                  : official.jurisdiction_name
+              }
+              size="profile"
+            />
             {(() => {
               if (!official.term_start && !official.term_end) {
                 return null;

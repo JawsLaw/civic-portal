@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "clickable-role-glossary-popovers",
+    date: "Dec 15, 2026",
+    category: "UX / Mobile",
+    title: "Clickable Civic Role Definitions on All Cards & Profiles",
+    summary:
+      "Made official job titles clickable (with a subtle '?' icon) across lookup cards and profile headers to open a plain-English explanation of what each office does — covering all 19 federal, state, judicial, county, and municipal roles (including Comptroller, State Auditor, Treasurer, Secretary of State, and District Attorney).",
+  },
+  {
     id: "alpha-release-opinions-accessibility-caching-privacy",
     date: "Dec 15, 2026",
     category: "Feature",
