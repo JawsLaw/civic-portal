@@ -194,6 +194,8 @@ export default async function OfficialDetailPage({
             <RoleDefinitionPopover
               category={official.category}
               roleTitle={official.role_title}
+              stateCode={official.state_code}
+              governanceNote={official.governance_note}
               suffixText={
                 isJudicialRole ||
                 isCountyRole ||

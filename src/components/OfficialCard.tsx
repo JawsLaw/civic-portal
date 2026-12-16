@@ -99,6 +99,8 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
             <RoleDefinitionPopover
               category={official.category}
               roleTitle={official.role_title}
+              stateCode={official.state_code}
+              governanceNote={official.governance_note}
               size="card"
             />
             {!(

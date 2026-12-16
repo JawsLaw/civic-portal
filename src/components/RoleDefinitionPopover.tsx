@@ -7,6 +7,8 @@ import { getRoleDefinition } from "@/lib/role-glossary";
 interface RoleDefinitionPopoverProps {
   category: string;
   roleTitle: string;
+  stateCode?: string | null;
+  governanceNote?: string | null;
   suffixText?: string | null;
   size?: "card" | "profile";
 }
@@ -14,13 +16,20 @@ interface RoleDefinitionPopoverProps {
 export function RoleDefinitionPopover({
   category,
   roleTitle,
+  stateCode,
+  governanceNote,
   suffixText,
   size = "card",
 }: RoleDefinitionPopoverProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const dialogId = useId();
-  const definition = getRoleDefinition(category, roleTitle);
+  const definition = getRoleDefinition(
+    category,
+    roleTitle,
+    stateCode,
+    governanceNote
+  );
 
   useEffect(() => {
     if (!open) return;
