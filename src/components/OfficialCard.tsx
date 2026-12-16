@@ -55,6 +55,14 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
     official.category === "us_supreme_court";
   const isCounty = COUNTY_CATEGORIES.has(official.category);
   const isPoliceChief = official.category === "police_chief";
+  const isPostElectionTransition =
+    !official.is_incoming &&
+    !official.is_outgoing &&
+    Boolean(official.term_end) &&
+    Boolean(official.next_election?.election_date) &&
+    new Date(official.next_election!.election_date).getTime() -
+      new Date(official.term_end!).getTime() >
+      180 * 86_400_000;
 
   return (
     <article
@@ -208,44 +216,54 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
               </dd>
             </div>
           ) : (
-            <div className="flex items-center justify-between gap-2">
-              <dt className="text-slate-500 dark:text-neutral-400 flex items-center gap-1">
-                <Calendar
-                  className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500"
-                  aria-hidden="true"
-                />
-                {official.is_outgoing
-                  ? "Term Status"
-                  : official.selection_method === "retention"
-                    ? "Retention Election"
-                    : "Next Election"}
-              </dt>
-              <dd className="text-right">
-                {official.is_outgoing ? (
-                  <span className="font-medium text-slate-700 dark:text-neutral-300">
-                    Leaving office{" "}
-                    {official.term_end
-                      ? formatShortDate(official.term_end)
-                      : ""}
-                  </span>
-                ) : official.next_election ? (
-                  <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-neutral-200">
-                    <span className="rounded border border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300 px-1.5 py-0.5 text-[11px] font-medium">
-                      {formatElectionStatus(official.next_election.status)}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-slate-500 dark:text-neutral-400 flex items-center gap-1">
+                  <Calendar
+                    className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500"
+                    aria-hidden="true"
+                  />
+                  {official.is_outgoing
+                    ? "Term Status"
+                    : official.selection_method === "retention"
+                      ? "Retention Election"
+                      : isPostElectionTransition
+                        ? "Next Seat Election"
+                        : "Next Election"}
+                </dt>
+                <dd className="text-right">
+                  {official.is_outgoing ? (
+                    <span className="font-medium text-slate-700 dark:text-neutral-300">
+                      Leaving office{" "}
+                      {official.term_end
+                        ? formatShortDate(official.term_end)
+                        : ""}
                     </span>
-                    <span>
-                      {formatShortDate(official.next_election.election_date)}
+                  ) : official.next_election ? (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-neutral-200">
+                      <span className="rounded border border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300 px-1.5 py-0.5 text-[11px] font-medium">
+                        {formatElectionStatus(official.next_election.status)}
+                      </span>
+                      <span>
+                        {formatShortDate(official.next_election.election_date)}
+                      </span>
+                      <span className="sr-only">
+                        ({formatElectionType(official.next_election.election_type)})
+                      </span>
                     </span>
-                    <span className="sr-only">
-                      ({formatElectionType(official.next_election.election_type)})
+                  ) : (
+                    <span className="text-slate-500 dark:text-neutral-400">
+                      Not yet scheduled
                     </span>
-                  </span>
-                ) : (
-                  <span className="text-slate-500 dark:text-neutral-400">
-                    Not yet scheduled
-                  </span>
-                )}
-              </dd>
+                  )}
+                </dd>
+              </div>
+              {isPostElectionTransition && official.term_end && (
+                <p className="text-right text-[11px] text-slate-600 dark:text-neutral-400">
+                  Post-election term transition takes effect{" "}
+                  {formatShortDate(official.term_end)}
+                </p>
+              )}
             </div>
           )}
         </dl>

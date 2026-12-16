@@ -644,27 +644,43 @@ export default async function OfficialDetailPage({
               )}
             </div>
           ) : upcomingElections.length > 0 ? (
-            <ul className="space-y-3">
-              {upcomingElections.map((elec) => (
-                <li
-                  key={elec.id}
-                  className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-slate-50/70 dark:bg-[#141416] p-4 flex items-center justify-between gap-3"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
-                      {formatShortDate(elec.election_date)}
-                    </p>
-                    <p className="text-xs text-slate-600 dark:text-neutral-400 mt-0.5">
-                      {formatElectionType(elec.election_type)} ·{" "}
-                      {official.jurisdiction_name}
-                    </p>
+            <div className="space-y-3">
+              {official.term_end &&
+                !official.is_incoming &&
+                new Date(upcomingElections[0].election_date).getTime() -
+                  new Date(official.term_end).getTime() >
+                  180 * 86_400_000 && (
+                  <div className="rounded-lg border border-amber-200/80 dark:border-amber-500/25 bg-amber-50/60 dark:bg-amber-500/[0.06] px-3.5 py-2.5 text-xs text-slate-700 dark:text-neutral-300 leading-relaxed">
+                    Current term ends{" "}
+                    <strong className="font-semibold text-slate-900 dark:text-neutral-100">
+                      {formatShortDate(official.term_end)}
+                    </strong>
+                    . The election below is the next scheduled cycle for this
+                    office following the recent election.
                   </div>
-                  <span className="inline-flex items-center rounded-md border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
-                    {formatElectionStatus(elec.status)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                )}
+              <ul className="space-y-3">
+                {upcomingElections.map((elec) => (
+                  <li
+                    key={elec.id}
+                    className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-slate-50/70 dark:bg-[#141416] p-4 flex items-center justify-between gap-3"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
+                        {formatShortDate(elec.election_date)}
+                      </p>
+                      <p className="text-xs text-slate-600 dark:text-neutral-400 mt-0.5">
+                        {formatElectionType(elec.election_type)} ·{" "}
+                        {official.jurisdiction_name}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center rounded-md border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
+                      {formatElectionStatus(elec.status)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : (
             <p className="text-sm text-slate-600 dark:text-neutral-400">
               No upcoming scheduled or projected election date is currently
