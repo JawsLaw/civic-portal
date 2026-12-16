@@ -21,6 +21,7 @@
     "ingest:doj-mentions": "tsx scripts/ingest/run-doj-mentions.ts",
     "ingest:state-executives": "tsx scripts/ingest/run-state-executives.ts",
     "ingest:state-executives-2026": "tsx scripts/ingest/run-state-executives-2026.ts",
+    "ingest:backfill-alpha-gaps": "tsx scripts/ingest/run-backfill-alpha-gaps.ts",
     "ingest:state-supreme-courts": "tsx scripts/ingest/run-state-supreme-courts.ts",
     "ingest:county-officials": "tsx scripts/ingest/run-county-officials.ts",
     "ingest:police-chiefs": "tsx scripts/ingest/run-police-chiefs.ts",

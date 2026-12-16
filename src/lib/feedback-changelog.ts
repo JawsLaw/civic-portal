@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "nationwide-alpha-data-gap-backfill",
+    date: "Dec 16, 2026",
+    category: "Data Fix",
+    title: "50-State Coverage Backfill: State Executives, Joint-Ticket Lt. Governors, 50-State Mayors & 120th Congress",
+    summary:
+      "Completed an 8-point nationwide completeness backfill: added all missing Secretaries of State (48/48 jurisdictions), Attorneys General (51/51), and Lieutenant Governors (46/46, including Arizona's inaugural Lt. Governor-elect); synced all 19 joint-ticket 2026 Lieutenant Governor outcomes; added official .gov portals for all 51 State Treasurers; backfilled 228 executive and judicial birth dates; added largest-city Mayors with Census ZIP mappings for the final 10 states (50/50 state coverage); resolved the final 6 U.S. House redistricting/runoff seats (0 unresolved); added Nevada active bills (49/50 states); and synced additional CourtListener opinions for KY, LA, and WA.",
+  },
+  {
     id: "2026-downballot-executives-and-appointed-cleanup",
     date: "Dec 16, 2026",
     category: "Data Fix",
