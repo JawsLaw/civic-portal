@@ -1,9 +1,16 @@
 import { notFound } from "next/navigation";
+import { unstable_cache } from "next/cache";
 import { getBillDetailBySlug } from "@/lib/votes-service";
 import { buildJurisdictionParam, parseJurisdictionParam } from "@/lib/format";
 import { BillRollCallView } from "@/components/BillRollCallView";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+const getCachedBillDetailBySlug = unstable_cache(
+  async (slug: string) => getBillDetailBySlug(slug),
+  ["bill-detail-slug-v1"],
+  { revalidate: 3600 }
+);
 
 interface BillDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -20,7 +27,7 @@ export default async function BillDetailPage({
     ? resolvedSearchParams.from[0]
     : resolvedSearchParams.from;
 
-  const bill = await getBillDetailBySlug(slug);
+  const bill = await getCachedBillDetailBySlug(slug);
   if (!bill) {
     notFound();
   }

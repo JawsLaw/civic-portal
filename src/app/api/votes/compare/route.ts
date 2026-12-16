@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { parseOfficialIdsParam } from "@/lib/format";
 import { compareOfficialsVotes } from "@/lib/votes-service";
+import { recordDailyTrafficMetric } from "@/lib/traffic-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,9 @@ export async function GET(request: Request) {
     const officialIds = parseOfficialIdsParam(searchParams.get("o"), 6);
 
     const result = await compareOfficialsVotes(officialIds);
+    if (officialIds.length > 0) {
+      recordDailyTrafficMetric("votes_compare");
+    }
 
     return NextResponse.json(result, {
       headers: {

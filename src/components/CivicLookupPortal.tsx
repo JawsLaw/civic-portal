@@ -97,6 +97,7 @@ export function CivicLookupPortal({
   const [showScotus, setShowScotus] = useState(false);
   const [showBrowseMap, setShowBrowseMap] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [liveAnnouncement, setLiveAnnouncement] = useState("");
 
   const handleCopyShareLink = async () => {
     try {
@@ -105,6 +106,7 @@ export function CivicLookupPortal({
         : window.location.href;
       await navigator.clipboard.writeText(shareUrl);
       setShareCopied(true);
+      setLiveAnnouncement("Shareable officials link copied to clipboard.");
       setTimeout(() => setShareCopied(false), 2400);
     } catch {
       // Clipboard unavailable; ignore silently
@@ -229,6 +231,13 @@ export function CivicLookupPortal({
       };
       setResults(enriched);
       setActiveParam(param);
+      const totalLoaded =
+        enriched.groups.federal.length +
+        enriched.groups.state.length +
+        enriched.groups.municipal.length;
+      setLiveAnnouncement(
+        `Loaded ${totalLoaded} public officials for ${enriched.areaSummary}.`
+      );
       setShowAllJustices(false);
       setResolvedViaNote(
         viaTransientAddress
@@ -458,6 +467,11 @@ export function CivicLookupPortal({
           onClose={() => setShowBrowseMap(false)}
         />
       )}
+
+      {/* Screen-reader live status announcements */}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {liveAnnouncement}
+      </div>
 
       {/* Clear Purpose & Capabilities Overview (shown on initial landing state) */}
       {!results && !ambiguousState && !notFoundState && (
@@ -1324,7 +1338,7 @@ export function CivicLookupPortal({
                     <p className="leading-relaxed">
                       Some unincorporated communities do not have an incorporated
                       mayor, and county/municipal offices are being added
-                      incrementally during pre-alpha testing. You can locate local
+                      incrementally during Alpha. You can locate local
                       city, county, or town offices through the official USA.gov
                       directory.
                     </p>
@@ -1335,6 +1349,7 @@ export function CivicLookupPortal({
                       className="inline-flex items-center gap-1 font-medium text-slate-900 dark:text-neutral-100 hover:underline pt-1"
                     >
                       <span>USA.gov Local Government Directory</span>
+                      <span className="sr-only"> (opens in new tab)</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>

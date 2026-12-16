@@ -20,7 +20,12 @@ export async function GET(request: NextRequest) {
     }
 
     const data = await getOfficialsByJurisdictionIds(ids);
-    return NextResponse.json(data, { status: 200 });
+    return NextResponse.json(data, {
+      status: 200,
+      headers: {
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    });
   } catch {
     return NextResponse.json(
       { error: "Unable to load officials for the requested jurisdictions." },

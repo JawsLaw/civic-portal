@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { searchOfficialsByName } from "@/lib/civic-service";
+import { recordDailyTrafficMetric } from "@/lib/traffic-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,9 @@ export async function GET(request: Request) {
 
     // Zero user data logged or stored; numeric/address inputs return empty results.
     const results = await searchOfficialsByName(q, 8);
+    if (q.trim().length >= 3) {
+      recordDailyTrafficMetric("official_search");
+    }
 
     return NextResponse.json(
       { results },

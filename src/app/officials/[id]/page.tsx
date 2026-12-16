@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { unstable_cache } from "next/cache";
+import { recordDailyTrafficMetric } from "@/lib/traffic-stats";
 import {
   Building2,
   Calendar,
@@ -41,7 +43,13 @@ import { DojMentionsDisclosure } from "@/components/DojMentionsDisclosure";
 import { STATE_EXECUTIVE_PORTALS } from "@/lib/state-executive-portals";
 import { getPartyStyle } from "@/lib/party-styles";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+const getCachedOfficialDetail = unstable_cache(
+  async (id: number) => getOfficialDetail(id),
+  ["official-detail-v1"],
+  { revalidate: 3600 }
+);
 
 const STATEWIDE_EXEC_CATEGORIES = new Set([
   "us_president",
@@ -80,10 +88,11 @@ export default async function OfficialDetailPage({
     notFound();
   }
 
-  const detail = await getOfficialDetail(officialId);
+  const detail = await getCachedOfficialDetail(officialId);
   if (!detail) {
     notFound();
   }
+  recordDailyTrafficMetric("official_profile");
 
   const {
     official,

@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "alpha-release-opinions-accessibility-caching-privacy",
+    date: "Dec 15, 2026",
+    category: "Feature",
+    title: "Alpha Release: Live Judicial Opinions, VIP Polling Lookup, Accessibility Polish & Privacy Page",
+    summary:
+      "Graduated from Pre-Alpha to Alpha! Backfilled published appellate opinions from CourtListener for U.S. Supreme Court and State Supreme Court Justices, activated live VIP Polling Place & Sample Ballot lookup, patched Georgia U.S. Senate runoff election records (Ossoff & Warnock), added WCAG AA keyboard/screen-reader accessibility upgrades (skip link, live announcements, contrast & reduced-motion), enabled 1-hour Edge ISR caching on profiles and votes, hardened database access to a least-privilege role, and added a dedicated Privacy & Data Sources page.",
+  },
+  {
     id: "state-county-map-scotus-and-mobile-polling-fix",
     date: "Dec 12, 2026",
     category: "Feature",

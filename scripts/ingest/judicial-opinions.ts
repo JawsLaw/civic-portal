@@ -1,10 +1,11 @@
 import type { Client } from "pg";
 
 /**
- * CourtListener court IDs for all 50 U.S. State Supreme Courts.
+ * CourtListener court IDs for SCOTUS + all 50 U.S. State Supreme Courts.
  * Docs: https://www.courtlistener.com/api/rest/v4/courts/
  */
 const COURTLISTENER_COURT_BY_STATE: Record<string, string> = {
+  US: "scotus",
   AL: "ala", AK: "alaska", AZ: "ariz", AR: "ark", CA: "cal",
   CO: "colo", CT: "conn", DE: "del", FL: "fla", GA: "ga",
   HI: "haw", ID: "idaho", IL: "ill", IN: "ind", IA: "iowa",
@@ -17,16 +18,16 @@ const COURTLISTENER_COURT_BY_STATE: Record<string, string> = {
   VA: "va", WA: "wash", WV: "wva", WI: "wis", WY: "wyo",
 };
 
-interface CourtListenerCluster {
-  id: number;
-  case_name?: string;
-  case_name_short?: string;
-  date_filed?: string;
-  judges?: string;
+interface CourtListenerSearchResult {
+  cluster_id?: number;
+  caseName?: string;
+  caseNameFull?: string;
+  dateFiled?: string;
+  judge?: string;
   syllabus?: string;
-  headnotes?: string;
+  citation?: string[];
   absolute_url?: string;
-  citations?: Array<{ volume?: number; reporter?: string; page?: string }>;
+  opinions?: Array<{ snippet?: string }>;
 }
 
 function normalizeSurname(fullName: string): string {
@@ -41,24 +42,19 @@ function normalizeFirstName(fullName: string): string {
   return (fullName.trim().split(/\s+/)[0] ?? "").toLowerCase().replace(/\.$/, "");
 }
 
-function formatCitation(
-  citations?: Array<{ volume?: number; reporter?: string; page?: string }>
-): string | null {
-  if (!citations || citations.length === 0) return null;
-  const c = citations[0];
-  if (c.volume && c.reporter && c.page) {
-    return `${c.volume} ${c.reporter} ${c.page}`;
-  }
-  return null;
-}
-
 function cleanSnippet(raw?: string | null): string | null {
   if (!raw) return null;
   const cleaned = raw
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  if (!cleaned || cleaned.length < 12) return null;
+  if (
+    !cleaned ||
+    cleaned.length < 20 ||
+    /^\(Slip Opinion\)|^PRELIMINARY PRINT/i.test(cleaned)
+  ) {
+    return null;
+  }
   return cleaned.length > 260 ? `${cleaned.slice(0, 257)}...` : cleaned;
 }
 
@@ -76,7 +72,7 @@ export async function ingestJudicialOpinions(
     `SELECT o.id, o.full_name, TRIM(j.state_code) AS state_code, o.term_start
      FROM officials o
      JOIN jurisdictions j ON j.id = o.jurisdiction_id
-     WHERE j.category = 'state_supreme_court'
+     WHERE j.category IN ('state_supreme_court', 'us_supreme_court')
      ORDER BY TRIM(j.state_code), o.id`
   );
 
@@ -107,39 +103,69 @@ export async function ingestJudicialOpinions(
   const matchedJustices = new Set<number>();
   let opinionsUpserted = 0;
 
-  for (const [stateCode, justices] of byState.entries()) {
+  // Sort US (SCOTUS) first, then states alphabetically
+  const orderedEntries = Array.from(byState.entries()).sort(([a], [b]) => {
+    if (a === "US") return -1;
+    if (b === "US") return 1;
+    return a.localeCompare(b);
+  });
+
+  for (const [stateCode, justices] of orderedEntries) {
     const courtId = COURTLISTENER_COURT_BY_STATE[stateCode];
     if (!courtId) continue;
 
-    // Fetch up to 2 pages (~40-60 recent published clusters) for this State Supreme Court
-    const clusters: CourtListenerCluster[] = [];
+    // Query authenticated CourtListener v4 Search index (fast Solr-backed, ~500ms/page)
+    const results: CourtListenerSearchResult[] = [];
+    const maxPages = stateCode === "US" ? 4 : 2;
     let nextUrl: string | null =
-      `https://www.courtlistener.com/api/rest/v4/clusters/?docket__court=${encodeURIComponent(
+      `https://www.courtlistener.com/api/rest/v4/search/?type=o&court=${encodeURIComponent(
         courtId
-      )}&order_by=-date_filed&date_filed__gte=2020-01-01`;
+      )}&order_by=dateFiled+desc&filed_after=2022-01-01`;
 
-    for (let page = 0; page < 3 && nextUrl; page++) {
-      const res = await fetch(nextUrl, {
-        headers: {
-          Authorization: `Token ${apiToken}`,
-          "User-Agent": "CivicLookupPortal/0.1 (nonpartisan civic lookup)",
-          Accept: "application/json",
-        },
-      });
-      if (!res.ok) {
-        console.warn(`CourtListener ${stateCode} (${courtId}) HTTP ${res.status}`);
+    for (let page = 0; page < maxPages && nextUrl; page++) {
+      let res: Response | null = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          res = await fetch(nextUrl, {
+            headers: {
+              Authorization: `Token ${apiToken}`,
+              "User-Agent": "CivicLookupPortal/0.1 (nonpartisan civic lookup)",
+              Accept: "application/json",
+            },
+            signal: AbortSignal.timeout(20000),
+          });
+        } catch (err) {
+          console.warn(
+            `CourtListener ${stateCode} (${courtId}) timeout/error:`,
+            (err as Error).message
+          );
+          res = null;
+          break;
+        }
+        if (res.status === 429 && attempt < 2) {
+          const retryAfter = Number(res.headers.get("retry-after")) || 10;
+          const waitMs = Math.min(25000, Math.max(3000, retryAfter * 1000));
+          await new Promise((r) => setTimeout(r, waitMs));
+          continue;
+        }
+        break;
+      }
+      if (!res || !res.ok) {
+        if (res) {
+          console.warn(`CourtListener ${stateCode} (${courtId}) HTTP ${res.status}`);
+        }
         break;
       }
       const data = (await res.json()) as {
         next?: string | null;
-        results?: CourtListenerCluster[];
+        results?: CourtListenerSearchResult[];
       };
-      clusters.push(...(data.results ?? []));
+      results.push(...(data.results ?? []));
       nextUrl = data.next ?? null;
-      await new Promise((r) => setTimeout(r, 150));
+      await new Promise((r) => setTimeout(r, 350));
     }
 
-    if (clusters.length === 0) continue;
+    if (results.length === 0) continue;
     statesSynced++;
 
     // Detect duplicate surnames on the same bench (so we disambiguate with first name)
@@ -148,33 +174,52 @@ export async function ingestJudicialOpinions(
       surnameCounts.set(j.surname, (surnameCounts.get(j.surname) ?? 0) + 1);
     }
 
-    for (const cl of clusters) {
-      const caseName = (cl.case_name ?? cl.case_name_short ?? "").trim();
-      const dateFiled = cl.date_filed?.slice(0, 10) ?? "";
-      const judgesRaw = (cl.judges ?? "").trim();
+    const rowsToInsert: Array<
+      [number, string, string, string | null, string, string | null, string]
+    > = [];
+    const seenKeys = new Set<string>();
+
+    for (const item of results) {
+      const caseName = (item.caseName ?? item.caseNameFull ?? "").trim();
+      const dateFiled = item.dateFiled?.slice(0, 10) ?? "";
+      const judgesRaw = (item.judge ?? "").trim();
       if (!caseName || !/^\d{4}-\d{2}-\d{2}$/.test(dateFiled) || !judgesRaw) {
         continue;
       }
 
       const judgesLower = judgesRaw.toLowerCase();
-      const citation = formatCitation(cl.citations);
-      const summary = cleanSnippet(cl.syllabus) ?? cleanSnippet(cl.headnotes);
-      const sourceUrl = cl.absolute_url
-        ? cl.absolute_url.startsWith("http")
-          ? cl.absolute_url
-          : `https://www.courtlistener.com${cl.absolute_url}`
-        : `https://www.courtlistener.com/opinion/${cl.id}/`;
+      const citation =
+        Array.isArray(item.citation) && item.citation.length > 0
+          ? String(item.citation[0]).trim() || null
+          : null;
+      const summary =
+        cleanSnippet(item.syllabus) ??
+        cleanSnippet(item.opinions?.[0]?.snippet);
+      const sourceUrl = item.absolute_url
+        ? item.absolute_url.startsWith("http")
+          ? item.absolute_url
+          : `https://www.courtlistener.com${item.absolute_url}`
+        : item.cluster_id
+          ? `https://www.courtlistener.com/opinion/${item.cluster_id}/`
+          : "https://www.courtlistener.com/";
 
       for (const j of justices) {
         if (j.termStart && dateFiled < j.termStart) continue;
         if (j.surname.length < 3) continue;
 
-        const surnameRegex = new RegExp(`\\b${j.surname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+        const surnameRegex = new RegExp(
+          `\\b${j.surname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
+          "i"
+        );
         if (!surnameRegex.test(judgesLower)) continue;
 
         if ((surnameCounts.get(j.surname) ?? 0) > 1 && j.firstName.length >= 2) {
           if (!judgesLower.includes(j.firstName)) continue;
         }
+
+        const dedupeKey = `${j.id}|${caseName}|${dateFiled}`;
+        if (seenKeys.has(dedupeKey)) continue;
+        seenKeys.add(dedupeKey);
 
         const opinionType = /per\s+curiam/i.test(judgesRaw)
           ? "per_curiam"
@@ -184,29 +229,52 @@ export async function ingestJudicialOpinions(
               ? "concurrence"
               : "authored";
 
-        await client.query(
-          `INSERT INTO judicial_opinions (
-             official_id, case_name, date_filed, citation, opinion_type,
-             summary, source_url, last_synced_at
-           ) VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
-           ON CONFLICT (official_id, case_name, date_filed)
-           DO UPDATE SET
-             citation = COALESCE(EXCLUDED.citation, judicial_opinions.citation),
-             opinion_type = EXCLUDED.opinion_type,
-             summary = COALESCE(EXCLUDED.summary, judicial_opinions.summary),
-             source_url = COALESCE(EXCLUDED.source_url, judicial_opinions.source_url),
-             last_synced_at = NOW()`,
-          [j.id, caseName, dateFiled, citation, opinionType, summary, sourceUrl]
-        );
-
+        rowsToInsert.push([
+          j.id,
+          caseName,
+          dateFiled,
+          citation,
+          opinionType,
+          summary,
+          sourceUrl,
+        ]);
         matchedJustices.add(j.id);
-        opinionsUpserted++;
       }
     }
+
+    if (rowsToInsert.length > 0) {
+      const vals: string[] = [];
+      const params: unknown[] = [];
+      rowsToInsert.forEach((r, idx) => {
+        const b = idx * 7;
+        vals.push(
+          `($${b + 1}, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6}, $${b + 7}, NOW())`
+        );
+        params.push(...r);
+      });
+      await client.query(
+        `INSERT INTO judicial_opinions (
+           official_id, case_name, date_filed, citation, opinion_type,
+           summary, source_url, last_synced_at
+         ) VALUES ${vals.join(", ")}
+         ON CONFLICT (official_id, case_name, date_filed)
+         DO UPDATE SET
+           citation = COALESCE(EXCLUDED.citation, judicial_opinions.citation),
+           opinion_type = EXCLUDED.opinion_type,
+           summary = COALESCE(EXCLUDED.summary, judicial_opinions.summary),
+           source_url = COALESCE(EXCLUDED.source_url, judicial_opinions.source_url),
+           last_synced_at = NOW()`,
+        params
+      );
+      opinionsUpserted += rowsToInsert.length;
+    }
+    console.log(
+      `  [${stateCode}] ${courtId}: ${results.length} results -> ${rowsToInsert.length} opinions`
+    );
   }
 
   console.log(
-    `✓ Synced Judicial Opinions: ${statesSynced} state courts, ${matchedJustices.size} justices matched, ${opinionsUpserted} opinions upserted.`
+    `✓ Synced Judicial Opinions: ${statesSynced} courts, ${matchedJustices.size} justices matched, ${opinionsUpserted} opinions upserted.`
   );
   return {
     statesSynced,

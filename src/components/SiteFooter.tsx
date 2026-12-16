@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface SiteFooterProps {
   dbMode: "postgres" | "pglite-dry-run";
   prealphaLoggingEnabled?: boolean;
@@ -9,37 +11,53 @@ export function SiteFooter({
 }: SiteFooterProps) {
   return (
     <footer className="border-t border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0c] mt-12 transition-colors">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-600 dark:text-neutral-400 space-y-2">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-600 dark:text-neutral-300 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-medium text-slate-800 dark:text-neutral-200">
+          <p className="font-semibold text-slate-800 dark:text-neutral-100">
             Civic Lookup Portal —{" "}
-            {prealphaLoggingEnabled ? "Pre-Alpha Test Build" : "Local Dry-Run Prototype"}
+            {prealphaLoggingEnabled ? "Alpha Release" : "Local Development"}
           </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {prealphaLoggingEnabled && (
-              <span className="inline-flex items-center rounded border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-[#141416] px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-neutral-300">
-                Anonymous Technical Error Logging: Active
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-4 text-xs font-medium"
+          >
+            <Link
+              href="/privacy"
+              className="text-teal-700 dark:text-teal-300 hover:underline"
+            >
+              Privacy &amp; Data Sources
+            </Link>
+            <Link
+              href="/updates"
+              className="text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:underline"
+            >
+              Updates &amp; Changelog
+            </Link>
+            <Link
+              href="/votes"
+              className="text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:underline"
+            >
+              Compare Votes
+            </Link>
+            {dbMode === "pglite-dry-run" && (
+              <span className="inline-flex items-center rounded border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-[#141416] px-2 py-0.5 text-xs text-slate-600 dark:text-neutral-300">
+                Local PGlite Mode
               </span>
             )}
-            <span className="inline-flex items-center rounded border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-[#141416] px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-neutral-300">
-              Database:{" "}
-              {dbMode === "postgres"
-                ? "PostgreSQL (DATABASE_URL)"
-                : "Embedded PostgreSQL (PGlite Dry Run)"}
-            </span>
-          </div>
+          </nav>
         </div>
-        <p>
+        <p className="leading-relaxed">
           Zero user data retained or sold. Search inputs, street addresses, and IP
-          addresses are never stored in any database or URL. Coverage in v1 is
-          limited to Federal, State, and top-level Municipal (Mayor) offices.
-          {prealphaLoggingEnabled &&
-            " During pre-alpha testing, scrubbed client crash and hydration stacks (without IPs, locations, or search inputs) are logged to help fix display bugs."}
+          addresses are never stored in any database or URL, and zero third-party
+          analytics scripts or tracking cookies are loaded. Coverage includes
+          Federal (Congress, Executive, Supreme Court), State (Executives,
+          Legislatures, Supreme Courts), County Leadership, and Major City
+          Mayors &amp; Police Chiefs.
         </p>
-        <p className="text-slate-500 dark:text-neutral-500">
-          Sample dry-run public records are displayed uniformly across offices and
-          affiliations for local verification. Always consult official government
-          portals for certified ballots and legislative transcripts.
+        <p className="text-slate-600 dark:text-neutral-400 leading-relaxed">
+          Public records are displayed uniformly across all offices and
+          affiliations. Always consult official government election portals for
+          certified ballots and legislative transcripts.
         </p>
       </div>
     </footer>

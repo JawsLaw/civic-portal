@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { lookupVoterInfoTransient } from "@/lib/voter-info";
+import { recordDailyTrafficMetric } from "@/lib/traffic-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -59,6 +60,7 @@ export async function POST(request: NextRequest) {
     }
 
     const result = await lookupVoterInfoTransient(rawAddress);
+    recordDailyTrafficMetric("voter_info");
     return NextResponse.json(result, { status: 200, headers: NO_STORE_HEADERS });
   } catch {
     return NextResponse.json(

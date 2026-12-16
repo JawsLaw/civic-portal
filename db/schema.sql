@@ -193,3 +193,11 @@ CREATE TABLE IF NOT EXISTS active_bills (
 
 CREATE INDEX IF NOT EXISTS idx_active_bills_lookup
   ON active_bills(level, state_code, chamber, latest_action_date DESC, id DESC);
+
+-- Strictly aggregate-only daily integer counters (zero IPs, zero cookies, zero ZIPs, zero user IDs).
+CREATE TABLE IF NOT EXISTS daily_traffic_counts (
+  day DATE NOT NULL,
+  metric TEXT NOT NULL,
+  count INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, metric)
+);

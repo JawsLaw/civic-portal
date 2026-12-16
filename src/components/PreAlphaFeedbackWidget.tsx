@@ -245,7 +245,7 @@ export function PreAlphaFeedbackWidget({
       {open && (
         <div
           role="dialog"
-          aria-label="Pre-alpha feedback"
+          aria-label="Alpha feedback"
           className="mb-3 w-[calc(100vw-2.5rem)] max-w-[350px] rounded-xl border-2 border-[#0F172A] dark:border-neutral-700 bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-neutral-100 shadow-[4px_4px_0_#0F172A] dark:shadow-[0_14px_40px_rgba(0,0,0,0.85)] overflow-hidden"
         >
           <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 bg-[#FEF9C3] dark:bg-[#141417] px-4 py-2.5">
@@ -254,7 +254,7 @@ export function PreAlphaFeedbackWidget({
                 <MessageSquare className="h-3 w-3" aria-hidden="true" />
               </span>
               <span className="text-xs font-bold tracking-tight text-[#0F172A] dark:text-[#FACC15]">
-                Pre-Alpha Feedback
+                Alpha Feedback
               </span>
             </div>
             <button
@@ -461,8 +461,8 @@ export function PreAlphaFeedbackWidget({
           if (status === "sent") setStatus("idle");
         }}
         aria-expanded={open}
-        aria-label="Open pre-alpha feedback form"
-        title="Send anonymous pre-alpha feedback"
+        aria-label="Open alpha feedback form"
+        title="Send anonymous feedback"
         className={`inline-flex h-[38px] items-center justify-center rounded-[10px_10px_2px_10px] border-2 border-[#0F172A] bg-[#FACC15] hover:bg-[#FDE047] text-xs font-bold text-[#0F172A] shadow-[2px_2px_0_#0F172A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0_#0F172A] transition-all duration-300 ease-out ${
           isCompact
             ? "px-2.5 md:px-3.5 opacity-90 hover:opacity-100 md:opacity-100"

@@ -142,9 +142,9 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
             <span className="block text-base font-semibold tracking-tight leading-tight">
               Civic Lookup Portal
             </span>
-            <span className="block text-xs text-slate-500 dark:text-neutral-400">
+            <span className="block text-xs text-slate-600 dark:text-neutral-400">
               Nonpartisan Public Official Records ·{" "}
-              {prealphaLoggingEnabled ? "Pre-Alpha Test Build" : "Local Dry Run"}
+              {prealphaLoggingEnabled ? "Alpha Release" : "Local Mode"}
             </span>
           </div>
         </Link>
@@ -175,13 +175,16 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
             />
             <span>Updates</span>
           </Link>
-          <div className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/80 dark:bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-800 dark:text-emerald-300 shrink-0">
+          <Link
+            href="/privacy"
+            className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/80 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 px-2.5 py-1 text-xs font-medium text-emerald-800 dark:text-emerald-300 transition-colors shrink-0"
+          >
             <ShieldCheck
               className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
               aria-hidden="true"
             />
             <span>Zero Data Retained</span>
-          </div>
+          </Link>
           <button
             type="button"
             onClick={togglePin}

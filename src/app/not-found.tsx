@@ -8,8 +8,8 @@ export default function NotFound() {
         Public Record Not Found
       </h1>
       <p className="text-sm text-slate-600 dark:text-neutral-400">
-        The requested official profile or page does not exist in this local
-        dry-run dataset.
+        The requested official profile or page could not be found in our public
+        civic directory.
       </p>
       <div>
         <Link

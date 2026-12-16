@@ -256,7 +256,7 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
                 {formatCurrency(official.aipac_fec_total)}
               </strong>
             </span>
-            <div className="inline-flex items-center gap-2.5 text-[11px]">
+            <div className="inline-flex items-center gap-2.5 text-xs">
               <a
                 href={
                   official.fec_candidate_id
@@ -265,19 +265,21 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-medium text-slate-600 dark:text-neutral-400 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                className="inline-flex items-center gap-0.5 font-medium text-slate-600 dark:text-neutral-300 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
               >
                 <span>FEC</span>
-                <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                <span className="sr-only"> (opens in new tab)</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
               <a
                 href="https://www.trackaipac.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-medium text-slate-600 dark:text-neutral-400 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                className="inline-flex items-center gap-0.5 font-medium text-slate-600 dark:text-neutral-300 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
               >
                 <span>Track AIPAC</span>
-                <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                <span className="sr-only"> (opens in new tab)</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -309,8 +311,9 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
                 aria-hidden="true"
               />
               <span>Official Site</span>
+              <span className="sr-only"> (opens in new tab)</span>
               <ExternalLink
-                className="h-3 w-3 text-slate-400 dark:text-neutral-500"
+                className="h-3 w-3 text-slate-400 dark:text-neutral-400"
                 aria-hidden="true"
               />
             </a>
@@ -327,12 +330,13 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
                   className="inline-flex items-center gap-1 text-slate-700 dark:text-neutral-300 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
                 >
                   <Mail
-                    className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500"
+                    className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-400"
                     aria-hidden="true"
                   />
                   <span>Contact Form</span>
+                  <span className="sr-only"> (opens in new tab)</span>
                   <ExternalLink
-                    className="h-3 w-3 text-slate-400 dark:text-neutral-500"
+                    className="h-3 w-3 text-slate-400 dark:text-neutral-400"
                     aria-hidden="true"
                   />
                 </a>

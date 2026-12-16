@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { parseOfficialIdsParam } from "@/lib/format";
 import {
   compareOfficialsVotes,
@@ -6,7 +7,19 @@ import {
 } from "@/lib/votes-service";
 import { VoteExplorerClient } from "@/components/VoteExplorerClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+const getCachedComparableLegislators = unstable_cache(
+  async () => listComparableLegislators(),
+  ["votes-comparable-legislators-v1"],
+  { revalidate: 3600 }
+);
+
+const getCachedRecentBills = unstable_cache(
+  async () => listRecentBills({ limit: 200 }),
+  ["votes-recent-bills-v1"],
+  { revalidate: 3600 }
+);
 
 interface VotesPageProps {
   searchParams: Promise<{
@@ -23,9 +36,9 @@ export default async function VotesPage({ searchParams }: VotesPageProps) {
   const officialIds = parseOfficialIdsParam(rawO, 6);
 
   const [directoryRes, comparisonRes, billsRes] = await Promise.all([
-    listComparableLegislators(),
+    getCachedComparableLegislators(),
     compareOfficialsVotes(officialIds),
-    listRecentBills({ limit: 200 }),
+    getCachedRecentBills(),
   ]);
 
   const initialTab: "compare" | "bills" =

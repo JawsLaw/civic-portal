@@ -21,7 +21,7 @@
     --surface-subtle: #141417;
     --border-subtle: #242428;
     --text-primary: #ededed;
-    --text-secondary: #a1a1aa;
+    --text-secondary: #b4b4bd;
     --focus-ring: #2dd4bf;
   }
 }
@@ -64,5 +64,19 @@
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

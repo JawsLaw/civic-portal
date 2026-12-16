@@ -30,6 +30,7 @@
     "ingest:ids": "tsx scripts/ingest/run-external-ids.ts",
     "prealpha:errors": "tsx scripts/view-prealpha-errors.ts",
     "prealpha:feedback": "tsx scripts/view-prealpha-feedback.ts",
+    "stats:traffic": "tsx scripts/view-traffic-stats.ts",
     "test:prealpha": "tsx scripts/verify-prealpha.ts"
   },
   "dependencies": {

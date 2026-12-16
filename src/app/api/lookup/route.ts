@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { lookupJurisdictions } from "@/lib/civic-service";
+import { recordDailyTrafficMetric } from "@/lib/traffic-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +56,13 @@ export async function POST(request: NextRequest) {
     }
 
     const result = await lookupJurisdictions(rawInput, scopedZip);
+    if (result.status === "resolved" || result.status === "ambiguous") {
+      recordDailyTrafficMetric(
+        result.status === "resolved" && result.resolvedVia === "transient_address"
+          ? "lookup_address"
+          : "lookup_zip"
+      );
+    }
     return NextResponse.json(result, { status: 200, headers: NO_STORE_HEADERS });
   } catch {
     return NextResponse.json(

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
+import { recordDailyTrafficMetric } from "@/lib/traffic-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -156,6 +157,8 @@ export async function GET(request: NextRequest) {
       ),
       counties,
     };
+
+    recordDailyTrafficMetric("map_browse");
 
     return NextResponse.json(payload, {
       status: 200,

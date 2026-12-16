@@ -37,6 +37,13 @@ function isHydrationErrorText(text: string): boolean {
   );
 }
 
+function isThirdPartyWebViewNoise(message: string, stack?: string): boolean {
+  const combined = `${message}\n${stack ?? ""}`;
+  return /iabjs:\/\/|Java object is gone|navigation_performance_logger|chrome-extension:\/\/|moz-extension:\/\//i.test(
+    combined
+  );
+}
+
 const sentSignatures = new Set<string>();
 
 function sendAnonymizedError(
@@ -127,7 +134,7 @@ class NeutralErrorBoundary extends React.Component<
           <p className="text-sm text-slate-600 dark:text-neutral-400">
             This page encountered a rendering error.{" "}
             {this.props.enabled
-              ? "An anonymous technical stack trace (with zero location or personal data) was logged for pre-alpha debugging."
+              ? "An anonymous technical stack trace (with zero location or personal data) was logged for alpha debugging."
               : "Please reload the page to try again."}
           </p>
           <button
@@ -158,8 +165,11 @@ export function PreAlphaErrorReporter({
       const msg = event.message || event.error?.message || "Runtime error";
       const stack =
         event.error instanceof Error ? event.error.stack : undefined;
-      // Ignore generic cross-origin browser extension noise ("Script error." with no stack)
-      if (!stack && /^script error\.?$/i.test(msg.trim())) {
+      // Ignore generic cross-origin browser extension noise and Android in-app WebView scripts
+      if (
+        (!stack && /^script error\.?$/i.test(msg.trim())) ||
+        isThirdPartyWebViewNoise(msg, stack)
+      ) {
         return;
       }
       const kind: PreAlphaErrorKind = isHydrationErrorText(msg)
@@ -177,6 +187,9 @@ export function PreAlphaErrorReporter({
             ? reason
             : "Unhandled promise rejection";
       const stack = reason instanceof Error ? reason.stack : undefined;
+      if (isThirdPartyWebViewNoise(msg, stack)) {
+        return;
+      }
       sendAnonymizedError(enabled, "unhandled_rejection", msg, stack);
     };
 

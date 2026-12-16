@@ -24,6 +24,7 @@ async function run() {
     "bills_and_votes",
     "campaign_finance",
     "campaign_finance_pacs",
+    "daily_traffic_counts",
     "doj_record_mentions",
     "elections",
     "governor_bill_actions",
@@ -33,7 +34,7 @@ async function run() {
     "officials",
     "zip_jurisdiction_map",
   ]);
-  console.log("✓ Schema privacy check passed (12 public tables only, zero user/log tables)");
+  console.log("✓ Schema privacy check passed (13 public/aggregate tables only, zero user/log tables)");
 
   // 2. Unambiguous ZIP lookup (97209)
   const zip97209 = await lookupJurisdictions("97209");
