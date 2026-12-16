@@ -74,6 +74,13 @@ export function checkGlobalErrorRateLimit(): boolean {
 
 async function ensureErrorTable(): Promise<void> {
   if (tableInitialized) return;
+  const check = await query<{ rel: string | null }>(
+    `SELECT to_regclass('public.prealpha_error_logs') AS rel`
+  );
+  if (check[0]?.rel) {
+    tableInitialized = true;
+    return;
+  }
   for (const stmt of PREALPHA_ERROR_TABLE_STATEMENTS) {
     await query(stmt);
   }

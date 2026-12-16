@@ -559,7 +559,34 @@ export default async function OfficialDetailPage({
         </a>
       </nav>
 
-      {/* Elections Section: Split Clearly into Upcoming & Most Recent Completed Races */}
+      {/* Elections / Selection Section */}
+      {official.selection_method === "appointed" && pastElectionRaces.length === 0 ? (
+        <section
+          id="elections"
+          className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 flex items-start gap-3"
+        >
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] shrink-0 mt-0.5">
+            <UserCheck
+              className="h-4 w-4 text-slate-600 dark:text-neutral-300"
+              aria-hidden="true"
+            />
+          </span>
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
+              Appointed Office
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
+              {official.category === "us_supreme_court"
+                ? official.appointed_by
+                  ? `Nominated by ${official.appointed_by} to a lifetime Article III appointment rather than a direct ballot election.`
+                  : "Filled by presidential nomination and Senate confirmation under Article III (lifetime appointment)."
+                : official.appointed_by
+                  ? `Selected by ${official.appointed_by} rather than a direct ballot election.`
+                  : "This office is filled by appointment rather than a direct ballot election."}
+            </p>
+          </div>
+        </section>
+      ) : (
       <section
         id="elections"
         className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6"
@@ -956,6 +983,7 @@ export default async function OfficialDetailPage({
           )}
         </div>
       </section>
+      )}
 
       {/* Campaign Finance Summary (Official FEC Filings — Federal Officials) */}
       {official.level === "federal" && campaignFinance.length > 0 && (() => {

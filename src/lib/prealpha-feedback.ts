@@ -62,6 +62,13 @@ export function checkGlobalFeedbackRateLimit(): boolean {
 
 async function ensureFeedbackTable(): Promise<void> {
   if (feedbackTableReady) return;
+  const check = await query<{ rel: string | null }>(
+    `SELECT to_regclass('public.prealpha_feedback') AS rel`
+  );
+  if (check[0]?.rel) {
+    feedbackTableReady = true;
+    return;
+  }
   for (const stmt of PREALPHA_FEEDBACK_STATEMENTS) {
     await query(stmt);
   }
