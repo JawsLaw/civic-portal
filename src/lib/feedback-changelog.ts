@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "2026-downballot-executives-and-appointed-cleanup",
+    date: "Dec 16, 2026",
+    category: "Data Fix",
+    title: "2026 Re-Elections & Incoming Successors for AGs, Lt. Governors & Secretaries of State",
+    summary:
+      "Synced all 66 November 2026 statewide Attorney General, Lieutenant Governor, and Secretary of State election results — extending re-elected incumbents' terms through 2031, marking outgoing incumbents, and adding incoming officeholders-elect. Also simplified appointed official profiles into a single Appointed Office card and fixed 'Unknown' start-date formatting on cards.",
+  },
+  {
     id: "clickable-role-glossary-popovers",
     date: "Dec 15, 2026",
     category: "UX / Mobile",

@@ -21,7 +21,8 @@ export function formatTermWindow(
   termEnd: string | null
 ): string {
   if (!termStart && !termEnd) return "Term dates not listed";
-  const start = termStart ? formatMonthYear(termStart) : "Unknown";
+  if (!termStart && termEnd) return formatMonthYear(termEnd);
+  const start = formatMonthYear(termStart!);
   const end = termEnd ? formatMonthYear(termEnd) : "Present";
   return `${start} – ${end}`;
 }

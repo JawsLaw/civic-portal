@@ -145,18 +145,20 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
                   ? "Upcoming Term"
                   : isJudicial
                     ? "On the Bench"
-                    : !official.term_end ||
-                        (official.term_start &&
-                          Number.parseInt(official.term_end.slice(0, 4), 10) -
-                            Number.parseInt(
-                              official.term_start.slice(0, 4),
-                              10
-                            ) >
-                            (STATEWIDE_EXEC_CATEGORIES.has(official.category)
-                              ? 4
-                              : 6))
-                      ? "In Office"
-                      : "Current Term"}
+                    : !official.term_start && official.term_end
+                      ? "Term Through"
+                      : !official.term_end ||
+                          (official.term_start &&
+                            Number.parseInt(official.term_end.slice(0, 4), 10) -
+                              Number.parseInt(
+                                official.term_start.slice(0, 4),
+                                10
+                              ) >
+                              (STATEWIDE_EXEC_CATEGORIES.has(official.category)
+                                ? 4
+                                : 6))
+                        ? "In Office"
+                        : "Current Term"}
               </dt>
               <dd className="font-medium text-slate-800 dark:text-neutral-200">
                 {formatTermWindow(official.term_start, official.term_end)}
