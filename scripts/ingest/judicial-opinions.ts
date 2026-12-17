@@ -292,3 +292,184 @@ export async function ingestJudicialOpinions(
     opinionsUpserted,
   };
 }
+
+/**
+ * Targeted per-justice CourtListener pass for sitting justices who currently have 0 opinions
+ * in `judicial_opinions` (e.g. justices who didn't author one of the 20 newest cases on their court).
+ */
+export async function ingestPerJusticeOpinions(
+  client: Client,
+  apiToken: string,
+  stateFilter?: Set<string>,
+  maxJustices = 120
+): Promise<{ justicesQueried: number; justicesMatched: number; opinionsUpserted: number }> {
+  const missingRows = await client.query<{
+    id: number;
+    full_name: string;
+    state_code: string;
+    term_start: unknown;
+  }>(
+    `SELECT o.id, o.full_name, TRIM(j.state_code) AS state_code, o.term_start
+     FROM officials o
+     JOIN jurisdictions j ON j.id = o.jurisdiction_id
+     WHERE j.category IN ('state_supreme_court', 'us_supreme_court')
+       AND NOT EXISTS (
+         SELECT 1 FROM judicial_opinions jo WHERE jo.official_id = o.id
+       )
+     ORDER BY CASE WHEN TRIM(j.state_code) = 'IL' THEN 0 ELSE 1 END, TRIM(j.state_code), o.id`
+  );
+
+  const targets = missingRows.rows
+    .filter((r) => !stateFilter || stateFilter.has(r.state_code))
+    .slice(0, maxJustices);
+
+  let justicesQueried = 0;
+  let justicesMatched = 0;
+  let opinionsUpserted = 0;
+  let consecutiveErrors = 0;
+
+  for (const r of targets) {
+    const courtId = COURTLISTENER_COURT_BY_STATE[r.state_code];
+    if (!courtId) continue;
+
+    const surname = normalizeSurname(r.full_name);
+    if (surname.length < 3) continue;
+    const termStart =
+      r.term_start instanceof Date
+        ? r.term_start.toISOString().slice(0, 10)
+        : r.term_start
+          ? String(r.term_start).slice(0, 10)
+          : null;
+
+    const url = `https://www.courtlistener.com/api/rest/v4/search/?type=o&court=${encodeURIComponent(
+      courtId
+    )}&judge=${encodeURIComponent(surname)}&order_by=dateFiled+desc&filed_after=2018-01-01`;
+
+    justicesQueried++;
+    let res: Response | null = null;
+    try {
+      res = await fetch(url, {
+        headers: {
+          Authorization: `Token ${apiToken}`,
+          "User-Agent": "CivicLookupPortal/0.1 (nonpartisan civic lookup)",
+          Accept: "application/json",
+        },
+        signal: AbortSignal.timeout(18000),
+      });
+    } catch {
+      consecutiveErrors++;
+      if (consecutiveErrors >= 6) {
+        console.warn("CourtListener per-justice pass stopped early due to repeated timeouts.");
+        break;
+      }
+      continue;
+    }
+
+    if (res.status === 429) {
+      consecutiveErrors++;
+      if (consecutiveErrors >= 3) {
+        console.warn("CourtListener rate limit reached; stopping per-justice pass cleanly.");
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 6000));
+      continue;
+    }
+    if (!res.ok) {
+      consecutiveErrors++;
+      continue;
+    }
+    consecutiveErrors = 0;
+
+    const data = (await res.json()) as { results?: CourtListenerSearchResult[] };
+    const surnameRegex = new RegExp(
+      `\\b${surname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
+      "i"
+    );
+
+    const rowsToInsert: Array<
+      [number, string, string, string | null, string, string | null, string]
+    > = [];
+    const seenKeys = new Set<string>();
+
+    for (const item of data.results ?? []) {
+      const caseName = (item.caseName ?? item.caseNameFull ?? "").trim();
+      const dateFiled = item.dateFiled?.slice(0, 10) ?? "";
+      const judgesRaw = (item.judge ?? "").trim();
+      if (!caseName || !/^\d{4}-\d{2}-\d{2}$/.test(dateFiled) || !judgesRaw) continue;
+      if (termStart && dateFiled < termStart) continue;
+      if (!surnameRegex.test(judgesRaw)) continue;
+
+      const dedupeKey = `${r.id}|${caseName}|${dateFiled}`;
+      if (seenKeys.has(dedupeKey)) continue;
+      seenKeys.add(dedupeKey);
+
+      const citation =
+        Array.isArray(item.citation) && item.citation.length > 0
+          ? String(item.citation[0]).trim() || null
+          : null;
+      const summary =
+        cleanSnippet(item.syllabus) ?? cleanSnippet(item.opinions?.[0]?.snippet);
+      const sourceUrl = item.absolute_url
+        ? item.absolute_url.startsWith("http")
+          ? item.absolute_url
+          : `https://www.courtlistener.com${item.absolute_url}`
+        : item.cluster_id
+          ? `https://www.courtlistener.com/opinion/${item.cluster_id}/`
+          : "https://www.courtlistener.com/";
+      const opinionType = /per\s+curiam/i.test(judgesRaw)
+        ? "per_curiam"
+        : /dissent/i.test(judgesRaw)
+          ? "dissent"
+          : /concur/i.test(judgesRaw)
+            ? "concurrence"
+            : "authored";
+
+      rowsToInsert.push([
+        Number(r.id),
+        caseName,
+        dateFiled,
+        citation,
+        opinionType,
+        summary,
+        sourceUrl,
+      ]);
+      if (rowsToInsert.length >= 10) break;
+    }
+
+    if (rowsToInsert.length > 0) {
+      const vals: string[] = [];
+      const params: unknown[] = [];
+      rowsToInsert.forEach((row, idx) => {
+        const b = idx * 7;
+        vals.push(
+          `($${b + 1}, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6}, $${b + 7}, NOW())`
+        );
+        params.push(...row);
+      });
+      await client.query(
+        `INSERT INTO judicial_opinions (
+           official_id, case_name, date_filed, citation, opinion_type,
+           summary, source_url, last_synced_at
+         ) VALUES ${vals.join(", ")}
+         ON CONFLICT (official_id, case_name, date_filed)
+         DO UPDATE SET
+           citation = COALESCE(EXCLUDED.citation, judicial_opinions.citation),
+           opinion_type = EXCLUDED.opinion_type,
+           summary = COALESCE(EXCLUDED.summary, judicial_opinions.summary),
+           source_url = COALESCE(EXCLUDED.source_url, judicial_opinions.source_url),
+           last_synced_at = NOW()`,
+        params
+      );
+      justicesMatched++;
+      opinionsUpserted += rowsToInsert.length;
+      console.log(`  [${r.state_code}] ${r.full_name}: +${rowsToInsert.length} opinions`);
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+  }
+
+  console.log(
+    `✓ Per-justice CourtListener sync: ${justicesQueried} queried, ${justicesMatched} newly matched, ${opinionsUpserted} opinions added.`
+  );
+  return { justicesQueried, justicesMatched, opinionsUpserted };
+}

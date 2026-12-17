@@ -38,11 +38,17 @@ export function loadLocalEnvFiles(): void {
 
 /**
  * Returns the direct/unpooled URL for migrations and bulk ingestion when available,
- * falling back to DATABASE_URL.
+ * falling back to DATABASE_URL. Pass `--staging` (or set USE_STAGING_DB=1) to target
+ * DATABASE_URL_STAGING safely without modifying production.
  */
 export function getDirectDatabaseUrl(): string | null {
-  const unpooled = process.env.DATABASE_URL_UNPOOLED?.trim();
-  const raw = unpooled || process.env.DATABASE_URL?.trim() || null;
+  const useStaging =
+    process.argv.includes("--staging") || process.env.USE_STAGING_DB === "1";
+  const raw = useStaging
+    ? process.env.DATABASE_URL_STAGING?.trim() || null
+    : process.env.DATABASE_URL_UNPOOLED?.trim() ||
+      process.env.DATABASE_URL?.trim() ||
+      null;
   if (!raw) return null;
   if (raw.includes("sslmode=require") && !raw.includes("uselibpqcompat=")) {
     return raw.replace(/sslmode=require\b/g, "sslmode=verify-full");
