@@ -1,6 +1,9 @@
 import { Client } from "pg";
 import { getDirectDatabaseUrl, loadLocalEnvFiles } from "./load-env";
-import { ingestJudicialOpinions } from "./judicial-opinions";
+import {
+  ingestJudicialOpinions,
+  ingestPerJusticeOpinions,
+} from "./judicial-opinions";
 
 async function main() {
   loadLocalEnvFiles();
@@ -29,11 +32,18 @@ async function main() {
           .filter(Boolean)
       )
     : undefined;
+  const perJustice = process.argv.includes("--per-justice");
+  const limitArg = process.argv.find((a) => a.startsWith("--limit="));
+  const limit = limitArg ? Number.parseInt(limitArg.slice("--limit=".length), 10) || 120 : 120;
 
   const client = new Client({ connectionString: databaseUrl });
   await client.connect();
   try {
-    await ingestJudicialOpinions(client, apiToken, stateFilter);
+    if (perJustice) {
+      await ingestPerJusticeOpinions(client, apiToken, stateFilter, limit);
+    } else {
+      await ingestJudicialOpinions(client, apiToken, stateFilter);
+    }
   } finally {
     await client.end();
   }

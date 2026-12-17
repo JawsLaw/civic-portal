@@ -39,7 +39,11 @@ import { ExpandableVoteList } from "@/components/ExpandableVoteList";
 import { ExpandableActiveBillsList } from "@/components/ExpandableActiveBillsList";
 import { ExpandableGovernorActionsList } from "@/components/ExpandableGovernorActionsList";
 import { ExpandableJudicialOpinionsList } from "@/components/ExpandableJudicialOpinionsList";
-import { DojMentionsDisclosure } from "@/components/DojMentionsDisclosure";
+import { OfficialBioSection } from "@/components/OfficialBioSection";
+import { ExpandableExecutiveOrdersList } from "@/components/ExpandableExecutiveOrdersList";
+import { ExpandableSponsoredBillsList } from "@/components/ExpandableSponsoredBillsList";
+import { ExpandableStockDisclosuresList } from "@/components/ExpandableStockDisclosuresList";
+import { PrimarySourcesAccordion } from "@/components/PrimarySourcesAccordion";
 import { RoleDefinitionPopover } from "@/components/RoleDefinitionPopover";
 import { STATE_EXECUTIVE_PORTALS } from "@/lib/state-executive-portals";
 import { getPartyStyle } from "@/lib/party-styles";
@@ -48,7 +52,7 @@ export const revalidate = 3600;
 
 const getCachedOfficialDetail = unstable_cache(
   async (id: number) => getOfficialDetail(id),
-  ["official-detail-v1"],
+  ["official-detail-v2"],
   { revalidate: 3600 }
 );
 
@@ -97,12 +101,16 @@ export default async function OfficialDetailPage({
 
   const {
     official,
+    bio,
     coverageSummary,
     upcomingElections,
     pastElectionRaces,
     votes,
     activeBills,
+    sponsoredBills,
     governorActions,
+    executiveOrders,
+    stockDisclosures,
     judicialOpinions,
     dojMentions,
     campaignFinance,
@@ -480,6 +488,9 @@ export default async function OfficialDetailPage({
             )}
         </div>
 
+        {/* Neutral Biography, Education & Prior Public Service */}
+        <OfficialBioSection bio={bio} />
+
         {/* Areas & ZIP Codes Represented */}
         {coverageSummary && (
           <CoverageAreasCard
@@ -527,11 +538,31 @@ export default async function OfficialDetailPage({
           <span>
             {isJudicialRole
               ? "Published Opinions"
-              : isExecutiveRole
-                ? "Executive Role"
-                : "Voting Record"}
+              : official.category === "us_president" && executiveOrders.length > 0
+                ? `Executive Orders (${executiveOrders.length})`
+                : isExecutiveRole
+                  ? "Executive Role"
+                  : "Voting Record"}
           </span>
         </a>
+        {(bio.committees.length > 0 || sponsoredBills.length > 0) && (
+          <a
+            href="#committees-legislation"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+          >
+            <FileText className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
+            <span>Committees &amp; Sponsored Bills</span>
+          </a>
+        )}
+        {stockDisclosures.length > 0 && (
+          <a
+            href="#stock-disclosures"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+          >
+            <FileText className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
+            <span>STOCK Act Filings ({stockDisclosures.length})</span>
+          </a>
+        )}
         {activeBills.length > 0 && (
           <a
             href="#upcoming-legislation"
@@ -547,7 +578,7 @@ export default async function OfficialDetailPage({
             className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
           >
             <ShieldCheck className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
-            <span>Disclosures &amp; Trackers</span>
+            <span>Verify Sources</span>
           </a>
         )}
         <a
@@ -1652,6 +1683,23 @@ export default async function OfficialDetailPage({
               )}
             </div>
 
+            {official.category === "us_president" && executiveOrders.length > 0 && (
+              <div className="space-y-3 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
+                    Recent Signed Executive Orders ({executiveOrders.length})
+                  </h3>
+                  <span className="text-xs text-slate-500 dark:text-neutral-400">
+                    Source: National Archives Federal Register
+                  </span>
+                </div>
+                <ExpandableExecutiveOrdersList
+                  orders={executiveOrders}
+                  initialCount={6}
+                />
+              </div>
+            )}
+
             {official.category === "governor" && governorActions.length > 0 && (
               <div className="space-y-3 pt-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1683,151 +1731,31 @@ export default async function OfficialDetailPage({
         )}
       </section>
 
-      {/* Public Disclosures & External Trackers */}
-      {publicRecordLinks.length > 0 && (() => {
-        const stockLinks = publicRecordLinks.filter(
-          (l) => l.category === "Financial & Stock Disclosures"
-        );
-        const otherLinks = publicRecordLinks.filter(
-          (l) => l.category !== "Financial & Stock Disclosures"
-        );
+      {/* On-Site Committee Assignments & Sponsored Legislation */}
+      {(bio.committees.length > 0 || sponsoredBills.length > 0) && (
+        <ExpandableSponsoredBillsList
+          committees={bio.committees}
+          sponsoredBills={sponsoredBills}
+          initialCount={5}
+        />
+      )}
 
-        return (
-          <section
-            id="disclosures"
-            className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 space-y-5"
-          >
-            <div className="flex items-center gap-2 border-b border-slate-200 dark:border-neutral-800 pb-3">
-              <ShieldCheck
-                className="h-5 w-5 text-slate-600 dark:text-neutral-400"
-                aria-hidden="true"
-              />
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-                Public Disclosures &amp; External Trackers
-              </h2>
-            </div>
+      {/* On-Site STOCK Act PTR Filings */}
+      {stockDisclosures.length > 0 && (
+        <ExpandableStockDisclosuresList
+          disclosures={stockDisclosures}
+          chamberLabel={official.category === "us_senate" ? "Senate" : "House"}
+          initialCount={6}
+        />
+      )}
 
-            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-              Direct links to primary government disclosure portals (marked{" "}
-              <strong className="font-semibold text-slate-800 dark:text-neutral-200">
-                Official
-              </strong>
-              ) and established third-party public-record trackers (marked{" "}
-              <strong className="font-semibold text-slate-800 dark:text-neutral-200">
-                Independent
-              </strong>
-              ). External sites are independently operated and not endorsed by
-              this portal.
-            </p>
-
-            {/* Dedicated STOCK Act Financial & Stock Disclosures Callout (Federal) */}
-            {stockLinks.length > 0 && (
-              <div className="rounded-lg border border-teal-200/80 dark:border-teal-500/25 bg-teal-50/40 dark:bg-teal-500/[0.05] p-4 sm:p-5 space-y-3">
-                <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
-                    Financial &amp; Stock Trade Disclosures (STOCK Act PTRs)
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-neutral-300 leading-relaxed">
-                    Under the STOCK Act, members of Congress file Periodic
-                    Transaction Reports (PTRs) and annual financial disclosures
-                    directly with their chamber. Search official filings or
-                    browse independent public indexes below:
-                  </p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  {stockLinks.map((item) => (
-                    <a
-                      key={`${item.name}-${item.url}`}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-white dark:bg-[#111114] p-3.5 hover:border-teal-400 dark:hover:border-teal-500/50 transition-colors flex flex-col justify-between gap-2"
-                    >
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-                              item.sourceType === "official"
-                                ? "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300"
-                                : "border-slate-200 bg-slate-100 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-300"
-                            }`}
-                          >
-                            {item.sourceType === "official"
-                              ? "Official PTR Portal"
-                              : "Public Tracker"}
-                          </span>
-                          <ExternalLink
-                            className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500 shrink-0"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <p className="text-xs font-semibold text-slate-900 dark:text-neutral-100">
-                          {item.name}
-                        </p>
-                        <p className="text-[11px] text-slate-600 dark:text-neutral-400 leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {otherLinks.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {otherLinks.map((item) => (
-                  <a
-                    key={`${item.name}-${item.url}`}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-white dark:bg-[#141416]/60 p-4 hover:border-teal-400 dark:hover:border-teal-500/50 hover:bg-slate-50/70 dark:hover:bg-[#1c1c1f] transition-colors flex flex-col justify-between gap-2"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span
-                            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-                              item.sourceType === "official"
-                                ? "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300"
-                                : "border-slate-200 bg-slate-100 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-300"
-                            }`}
-                          >
-                            {item.sourceType === "official"
-                              ? "Official"
-                              : "Independent"}
-                          </span>
-                          <span className="text-[11px] font-medium text-slate-500 dark:text-neutral-400">
-                            {item.category}
-                          </span>
-                        </div>
-                        <ExternalLink
-                          className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <p className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
-                        {item.name}
-                      </p>
-                      <p className="text-xs text-slate-600 dark:text-neutral-300 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            )}
-
-            {dojMentions && dojMentions.document_count > 0 && (
-              <DojMentionsDisclosure
-                officialName={official.full_name}
-                mentions={dojMentions}
-              />
-            )}
-          </section>
-        );
-      })()}
+      {/* Collapsible Primary Sources & External Trackers Drawer */}
+      <PrimarySourcesAccordion
+        officialName={official.full_name}
+        links={publicRecordLinks}
+        dojMentions={dojMentions}
+        hasOnSiteStockFilings={stockDisclosures.length > 0}
+      />
 
       {/* Off-Platform Organizing & Community Pointers */}
       <section

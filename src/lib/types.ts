@@ -254,6 +254,58 @@ export interface JudicialOpinionRecord {
   source_url: string | null;
 }
 
+export interface CommitteeAssignment {
+  name: string;
+  role: string | null;
+  chamber: string | null;
+  url: string | null;
+}
+
+export interface SponsoredBillRecord {
+  id: number;
+  bill_number: string;
+  title: string;
+  introduced_date: string | null;
+  latest_action: string | null;
+  latest_action_date: string | null;
+  policy_area: string | null;
+  source_url: string | null;
+}
+
+export interface ExecutiveOrderRecord {
+  id: number;
+  document_number: string;
+  executive_order_number: string | null;
+  document_type: string;
+  title: string;
+  signing_date: string | null;
+  publication_date: string;
+  abstract: string | null;
+  source_url: string;
+}
+
+export interface StockDisclosureRecord {
+  id: number;
+  chamber: "House" | "Senate";
+  filing_id: string;
+  filing_date: string;
+  transaction_date: string | null;
+  asset_description: string;
+  ticker: string | null;
+  transaction_type: string | null;
+  amount_range: string | null;
+  owner: string | null;
+  source_url: string;
+}
+
+export interface OfficialBioSummary {
+  bio_summary: string | null;
+  education: string[];
+  prior_offices: string[];
+  bio_source_url: string | null;
+  committees: CommitteeAssignment[];
+}
+
 export interface DojRecordMentionSummary {
   document_count: number;
   email_count: number;
@@ -279,13 +331,17 @@ export interface JurisdictionCoverageSummary {
 
 export interface OfficialDetailResponse {
   official: OfficialCardItem;
+  bio: OfficialBioSummary;
   coverageSummary: JurisdictionCoverageSummary | null;
   upcomingElections: ElectionRecord[];
   pastElections: ElectionRecord[];
   pastElectionRaces: PastElectionRaceGroup[];
   votes: RollCallVoteRecord[];
   activeBills: ActiveBillRecord[];
+  sponsoredBills: SponsoredBillRecord[];
   governorActions: GovernorBillActionRecord[];
+  executiveOrders: ExecutiveOrderRecord[];
+  stockDisclosures: StockDisclosureRecord[];
   judicialOpinions: JudicialOpinionRecord[];
   dojMentions: DojRecordMentionSummary | null;
   campaignFinance: CampaignFinanceSummary[];

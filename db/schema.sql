@@ -41,6 +41,11 @@ CREATE TABLE IF NOT EXISTS officials (
   selection_method TEXT NOT NULL DEFAULT 'elected' CHECK (selection_method IN ('elected', 'retention', 'appointed')),
   appointed_by TEXT,
   birth_date DATE,
+  bio_summary TEXT,
+  education JSONB,
+  prior_offices JSONB,
+  bio_source_url TEXT,
+  committees JSONB,
   external_ids JSONB,
   last_synced_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -201,3 +206,59 @@ CREATE TABLE IF NOT EXISTS daily_traffic_counts (
   count INT NOT NULL DEFAULT 0,
   PRIMARY KEY (day, metric)
 );
+
+CREATE TABLE IF NOT EXISTS sponsored_bills (
+  id SERIAL PRIMARY KEY,
+  official_id INT NOT NULL REFERENCES officials(id) ON DELETE CASCADE,
+  bill_number TEXT NOT NULL,
+  title TEXT NOT NULL,
+  introduced_date DATE,
+  latest_action TEXT,
+  latest_action_date DATE,
+  policy_area TEXT,
+  source_url TEXT,
+  last_synced_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (official_id, bill_number)
+);
+
+CREATE INDEX IF NOT EXISTS idx_sponsored_bills_official_date
+  ON sponsored_bills(official_id, COALESCE(latest_action_date, introduced_date) DESC NULLS LAST, id DESC);
+
+CREATE TABLE IF NOT EXISTS executive_orders (
+  id SERIAL PRIMARY KEY,
+  official_id INT NOT NULL REFERENCES officials(id) ON DELETE CASCADE,
+  document_number TEXT NOT NULL,
+  executive_order_number TEXT,
+  document_type TEXT NOT NULL DEFAULT 'Executive Order',
+  title TEXT NOT NULL,
+  signing_date DATE,
+  publication_date DATE NOT NULL,
+  abstract TEXT,
+  source_url TEXT NOT NULL,
+  last_synced_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (official_id, document_number)
+);
+
+CREATE INDEX IF NOT EXISTS idx_executive_orders_official_date
+  ON executive_orders(official_id, COALESCE(signing_date, publication_date) DESC, id DESC);
+
+CREATE TABLE IF NOT EXISTS stock_disclosures (
+  id SERIAL PRIMARY KEY,
+  official_id INT NOT NULL REFERENCES officials(id) ON DELETE CASCADE,
+  chamber TEXT NOT NULL CHECK (chamber IN ('House', 'Senate')),
+  entry_key TEXT NOT NULL,
+  filing_id TEXT NOT NULL,
+  filing_date DATE NOT NULL,
+  transaction_date DATE,
+  asset_description TEXT NOT NULL,
+  ticker TEXT,
+  transaction_type TEXT,
+  amount_range TEXT,
+  owner TEXT,
+  source_url TEXT NOT NULL,
+  last_synced_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (official_id, entry_key)
+);
+
+CREATE INDEX IF NOT EXISTS idx_stock_disclosures_official_date
+  ON stock_disclosures(official_id, COALESCE(transaction_date, filing_date) DESC, id DESC);

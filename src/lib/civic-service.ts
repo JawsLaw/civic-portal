@@ -14,10 +14,12 @@ import type {
   ActiveBillRecord,
   AreaPresetOption,
   CampaignFinanceSummary,
+  CommitteeAssignment,
   DisambiguationGroup,
   DisambiguationOption,
   DojRecordMentionSummary,
   ElectionRecord,
+  ExecutiveOrderRecord,
   GovernorBillActionRecord,
   GroupedOfficialsResponse,
   JudicialOpinionRecord,
@@ -26,6 +28,7 @@ import type {
   JurisdictionRecord,
   LookupResponse,
   NextElectionSummary,
+  OfficialBioSummary,
   OfficialCardItem,
   OfficialDetailResponse,
   OfficialSearchResult,
@@ -34,6 +37,8 @@ import type {
   RollCallVoteRecord,
   SelectionMethod,
   SocialLinks,
+  SponsoredBillRecord,
+  StockDisclosureRecord,
 } from "./types";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -873,7 +878,7 @@ export async function getOfficialDetail(
     !isJudicialCategory &&
     (row.category !== "us_senate" || termEndingSoon);
 
-  // Run all independent profile queries in parallel (cuts 8-12 sequential round-trips down to 1 batch)
+  // Run all independent profile queries in parallel (cuts 8-14 sequential round-trips down to 1 batch)
   const [
     electionRows,
     voteRows,
@@ -884,6 +889,10 @@ export async function getOfficialDetail(
     judicialOpinions,
     dojMentions,
     coverageSummary,
+    bioBundle,
+    sponsoredBills,
+    executiveOrders,
+    stockDisclosures,
   ] = await Promise.all([
     query<{
       id: number;
@@ -1380,6 +1389,202 @@ export async function getOfficialDetail(
         return null;
       }
     })(),
+    (async (): Promise<OfficialBioSummary> => {
+      try {
+        const bRows = await query<{
+          bio_summary: string | null;
+          education: unknown;
+          prior_offices: unknown;
+          bio_source_url: string | null;
+          committees: unknown;
+        }>(
+          `SELECT bio_summary, education, prior_offices, bio_source_url, committees
+           FROM officials
+           WHERE id = $1
+           LIMIT 1`,
+          [officialId]
+        );
+        const r = bRows[0];
+        if (!r) {
+          return {
+            bio_summary: null,
+            education: [],
+            prior_offices: [],
+            bio_source_url: null,
+            committees: [],
+          };
+        }
+        const parseStrArr = (val: unknown): string[] => {
+          if (Array.isArray(val)) return val.map((x) => String(x)).filter(Boolean);
+          if (typeof val === "string") {
+            try {
+              const parsed = JSON.parse(val);
+              return Array.isArray(parsed) ? parsed.map((x) => String(x)).filter(Boolean) : [];
+            } catch {
+              return [];
+            }
+          }
+          return [];
+        };
+        const parseComms = (val: unknown): CommitteeAssignment[] => {
+          const raw =
+            Array.isArray(val)
+              ? val
+              : typeof val === "string"
+                ? (() => {
+                    try {
+                      return JSON.parse(val);
+                    } catch {
+                      return [];
+                    }
+                  })()
+                : [];
+          if (!Array.isArray(raw)) return [];
+          return raw
+            .filter((x) => x && typeof x === "object" && typeof (x as { name?: unknown }).name === "string")
+            .map((x) => {
+              const obj = x as { name: string; role?: string | null; chamber?: string | null; url?: string | null };
+              return {
+                name: obj.name,
+                role: obj.role ?? null,
+                chamber: obj.chamber ?? null,
+                url: obj.url ?? null,
+              };
+            });
+        };
+        return {
+          bio_summary: r.bio_summary ?? null,
+          education: parseStrArr(r.education),
+          prior_offices: parseStrArr(r.prior_offices),
+          bio_source_url: r.bio_source_url ?? null,
+          committees: parseComms(r.committees),
+        };
+      } catch {
+        return {
+          bio_summary: null,
+          education: [],
+          prior_offices: [],
+          bio_source_url: null,
+          committees: [],
+        };
+      }
+    })(),
+    isLegislativeCategory && !isIncoming
+      ? (async (): Promise<SponsoredBillRecord[]> => {
+          try {
+            const sbRows = await query<{
+              id: number;
+              bill_number: string;
+              title: string;
+              introduced_date: unknown;
+              latest_action: string | null;
+              latest_action_date: unknown;
+              policy_area: string | null;
+              source_url: string | null;
+            }>(
+              `SELECT id, bill_number, title, introduced_date, latest_action,
+                      latest_action_date, policy_area, source_url
+               FROM sponsored_bills
+               WHERE official_id = $1
+               ORDER BY COALESCE(latest_action_date, introduced_date) DESC NULLS LAST, id DESC
+               LIMIT 15`,
+              [officialId]
+            );
+            return sbRows.map((b) => ({
+              id: Number(b.id),
+              bill_number: b.bill_number,
+              title: b.title,
+              introduced_date: formatDateValue(b.introduced_date),
+              latest_action: b.latest_action,
+              latest_action_date: formatDateValue(b.latest_action_date),
+              policy_area: b.policy_area,
+              source_url: b.source_url,
+            }));
+          } catch {
+            return [];
+          }
+        })()
+      : Promise.resolve([] as SponsoredBillRecord[]),
+    row.category === "us_president" && !isIncoming
+      ? (async (): Promise<ExecutiveOrderRecord[]> => {
+          try {
+            const eoRows = await query<{
+              id: number;
+              document_number: string;
+              executive_order_number: string | null;
+              document_type: string;
+              title: string;
+              signing_date: unknown;
+              publication_date: unknown;
+              abstract: string | null;
+              source_url: string;
+            }>(
+              `SELECT id, document_number, executive_order_number, document_type,
+                      title, signing_date, publication_date, abstract, source_url
+               FROM executive_orders
+               WHERE official_id = $1
+               ORDER BY COALESCE(signing_date, publication_date) DESC, id DESC
+               LIMIT 40`,
+              [officialId]
+            );
+            return eoRows.map((eo) => ({
+              id: Number(eo.id),
+              document_number: eo.document_number,
+              executive_order_number: eo.executive_order_number,
+              document_type: eo.document_type,
+              title: eo.title,
+              signing_date: formatDateValue(eo.signing_date),
+              publication_date: formatDateValue(eo.publication_date) ?? "",
+              abstract: eo.abstract,
+              source_url: eo.source_url,
+            }));
+          } catch {
+            return [];
+          }
+        })()
+      : Promise.resolve([] as ExecutiveOrderRecord[]),
+    (row.category === "us_house" || row.category === "us_senate") && !isIncoming
+      ? (async (): Promise<StockDisclosureRecord[]> => {
+          try {
+            const sdRows = await query<{
+              id: number;
+              chamber: "House" | "Senate";
+              filing_id: string;
+              filing_date: unknown;
+              transaction_date: unknown;
+              asset_description: string;
+              ticker: string | null;
+              transaction_type: string | null;
+              amount_range: string | null;
+              owner: string | null;
+              source_url: string;
+            }>(
+              `SELECT id, chamber, filing_id, filing_date, transaction_date,
+                      asset_description, ticker, transaction_type, amount_range, owner, source_url
+               FROM stock_disclosures
+               WHERE official_id = $1
+               ORDER BY COALESCE(transaction_date, filing_date) DESC, id DESC
+               LIMIT 25`,
+              [officialId]
+            );
+            return sdRows.map((sd) => ({
+              id: Number(sd.id),
+              chamber: sd.chamber,
+              filing_id: sd.filing_id,
+              filing_date: formatDateValue(sd.filing_date) ?? "",
+              transaction_date: formatDateValue(sd.transaction_date),
+              asset_description: sd.asset_description,
+              ticker: sd.ticker,
+              transaction_type: sd.transaction_type,
+              amount_range: sd.amount_range,
+              owner: sd.owner,
+              source_url: sd.source_url,
+            }));
+          } catch {
+            return [];
+          }
+        })()
+      : Promise.resolve([] as StockDisclosureRecord[]),
   ]);
 
   const { campaignFinance, topPacContributions, aipacFecTotal } = financeBundle;
@@ -1608,13 +1813,17 @@ export async function getOfficialDetail(
 
   return {
     official,
+    bio: bioBundle,
     coverageSummary,
     upcomingElections: effectiveUpcomingElections,
     pastElections,
     pastElectionRaces,
     votes,
     activeBills,
+    sponsoredBills,
     governorActions,
+    executiveOrders,
+    stockDisclosures,
     judicialOpinions,
     dojMentions,
     campaignFinance,

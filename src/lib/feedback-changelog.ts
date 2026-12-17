@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "on-site-profile-depth-and-collapsible-sources",
+    date: "Dec 17, 2026",
+    category: "Feature",
+    title: "Richer On-Site Official Profiles: Neutral Bios, Committees, Executive Orders, STOCK Act Filings & Collapsible Sources",
+    summary:
+      "Reduced off-site hops by adding neutral Wikipedia/Wikidata biographies with education and prior public service across 1,400+ officials, 50-state Supreme Court clerk phone numbers and courthouse addresses (328 justices), targeted per-justice CourtListener opinion syncing, Congressional standing committee assignments, sponsored legislation, 40 Federal Register Presidential Executive Orders, and official 2025–2026 U.S. House Clerk STOCK Act PTR filings. Also moved external disclosure links into a clean collapsible 'Verify on Official Primary Sources' drawer.",
+  },
+  {
     id: "nationwide-alpha-data-gap-backfill",
     date: "Dec 16, 2026",
     category: "Data Fix",
