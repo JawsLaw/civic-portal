@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "2026-ca-ny-house-certified-votes-backfill",
+    date: "Dec 17, 2026",
+    category: "Data Fix",
+    title: "2026 Vote Counts & Percentages Backfilled for CA, NY & LA House Races",
+    summary:
+      "Backfilled missing November/December 2026 vote counts and vote shares across California (51 districts), New York (26 districts), and Louisiana runoff U.S. House races, cleaned uncontested Attorney General entries (AR, SD) and WY Senate non-candidate rows, and hid empty Share columns when certified totals are still pending.",
+  },
+  {
     id: "on-site-profile-depth-and-collapsible-sources",
     date: "Dec 17, 2026",
     category: "Feature",

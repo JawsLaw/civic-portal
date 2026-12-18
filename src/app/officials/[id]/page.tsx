@@ -790,6 +790,9 @@ export default async function OfficialDetailPage({
                   (c) => c.is_incumbent === true
                 );
                 const isUncontested = race.candidates.length === 1;
+                const hasAnyShare = race.candidates.some(
+                  (c) => c.vote_share_pct != null && c.vote_share_pct !== ""
+                );
                 const hasConcurrentGeneralAndSpecial =
                   (race.election_type === "general" &&
                     pastElectionRaces.some(
@@ -842,8 +845,10 @@ export default async function OfficialDetailPage({
                             <span>
                               {formatNumber(race.total_votes)} reported votes
                             </span>
-                          ) : (
+                          ) : hasAnyShare ? (
                             <span>Reported vote shares (certified counts pending)</span>
+                          ) : (
+                            <span>Election outcome recorded (certified vote totals pending)</span>
                           )}
                           {isUncontested && (
                             <span> · Uncontested general election</span>
@@ -888,9 +893,11 @@ export default async function OfficialDetailPage({
                                 Votes
                               </th>
                             )}
-                            <th className="py-2 font-medium text-right w-28">
-                              Share
-                            </th>
+                            {hasAnyShare && (
+                              <th className="py-2 font-medium text-right w-28">
+                                Share
+                              </th>
+                            )}
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200/70 dark:divide-neutral-700/60 text-slate-800 dark:text-neutral-200">
@@ -978,23 +985,25 @@ export default async function OfficialDetailPage({
                                     {formatNumber(cand.vote_count)}
                                   </td>
                                 )}
-                                <td className="py-2.5 text-right tabular-nums">
-                                  <div className="space-y-1">
-                                    <span className="block font-medium">
-                                      {cand.vote_share_pct
-                                        ? `${cand.vote_share_pct}%`
-                                        : "—"}
-                                    </span>
-                                    {cand.vote_share_pct && (
-                                      <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-neutral-800 overflow-hidden">
-                                        <div
-                                          className={`h-full rounded-full ${candPartyStyle.barFill}`}
-                                          style={{ width: `${pctNum}%` }}
-                                        />
-                                      </div>
-                                    )}
-                                  </div>
-                                </td>
+                                {hasAnyShare && (
+                                  <td className="py-2.5 text-right tabular-nums">
+                                    <div className="space-y-1">
+                                      <span className="block font-medium">
+                                        {cand.vote_share_pct
+                                          ? `${cand.vote_share_pct}%`
+                                          : "—"}
+                                      </span>
+                                      {cand.vote_share_pct && (
+                                        <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-neutral-800 overflow-hidden">
+                                          <div
+                                            className={`h-full rounded-full ${candPartyStyle.barFill}`}
+                                            style={{ width: `${pctNum}%` }}
+                                          />
+                                        </div>
+                                      )}
+                                    </div>
+                                  </td>
+                                )}
                               </tr>
                             );
                           })}
