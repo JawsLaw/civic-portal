@@ -34,10 +34,12 @@ import { InteractiveUsMap } from "./InteractiveUsMap";
 const SESSION_STORAGE_KEY = "civic_portal_public_jurisdictions";
 const PENDING_ZIP_STORAGE_KEY = "civic_portal_pending_zip";
 const ACTIVE_TAB_STORAGE_KEY = "civic_portal_active_level_tab_v2";
+const FEDERAL_SUB_TAB_STORAGE_KEY = "civic_portal_active_federal_subtab";
 const STATE_SUB_TAB_STORAGE_KEY = "civic_portal_active_state_subtab";
 const LOCAL_SUB_TAB_STORAGE_KEY = "civic_portal_active_local_subtab";
 
 type ResultsLevelTab = "all" | "federal" | "state" | "local";
+type FederalSubTab = "all" | "congress" | "executive" | "scotus" | "circuit";
 type StateSubTab = "all" | "executives" | "legislature" | "court";
 type LocalSubTab = "all" | "county" | "city";
 
@@ -91,6 +93,7 @@ export function CivicLookupPortal({
   const [isLoading, setIsLoading] = useState(false);
   const [addressError, setAddressError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<ResultsLevelTab>("all");
+  const [federalSubTab, setFederalSubTab] = useState<FederalSubTab>("all");
   const [stateSubTab, setStateSubTab] = useState<StateSubTab>("all");
   const [localSubTab, setLocalSubTab] = useState<LocalSubTab>("all");
   const [showAllJustices, setShowAllJustices] = useState(false);
@@ -124,6 +127,18 @@ export function CivicLookupPortal({
         saved === "all"
       ) {
         setActiveTab(saved);
+      }
+      const savedFedSub = window.sessionStorage.getItem(
+        FEDERAL_SUB_TAB_STORAGE_KEY
+      );
+      if (
+        savedFedSub === "all" ||
+        savedFedSub === "congress" ||
+        savedFedSub === "executive" ||
+        savedFedSub === "scotus" ||
+        savedFedSub === "circuit"
+      ) {
+        setFederalSubTab(savedFedSub);
       }
       const savedSub = window.sessionStorage.getItem(STATE_SUB_TAB_STORAGE_KEY);
       if (
@@ -161,6 +176,15 @@ export function CivicLookupPortal({
     setActiveTab(tab);
     try {
       window.sessionStorage.setItem(ACTIVE_TAB_STORAGE_KEY, tab);
+    } catch {
+      // Ignore storage restrictions
+    }
+  };
+
+  const handleFederalSubTabSelect = (sub: FederalSubTab) => {
+    setFederalSubTab(sub);
+    try {
+      window.sessionStorage.setItem(FEDERAL_SUB_TAB_STORAGE_KEY, sub);
     } catch {
       // Ignore storage restrictions
     }
@@ -779,6 +803,83 @@ export function CivicLookupPortal({
               (federalExecutive.length > 0 ? 1 : 0) +
               (federalCourt.length > 0 ? 1 : 0) +
               (federalCircuitCourt.length > 0 ? 1 : 0);
+
+            const federalSubTabs: Array<{
+              id: FederalSubTab;
+              label: string;
+              count: number;
+            }> = [
+              {
+                id: "all",
+                label: "All Federal",
+                count: results.groups.federal.length,
+              },
+              ...(federalCongress.length > 0
+                ? [
+                    {
+                      id: "congress" as const,
+                      label: "Congress",
+                      count: federalCongress.length,
+                    },
+                  ]
+                : []),
+              ...(federalExecutive.length > 0
+                ? [
+                    {
+                      id: "executive" as const,
+                      label: "Executive",
+                      count: federalExecutive.length,
+                    },
+                  ]
+                : []),
+              ...(federalCourt.length > 0
+                ? [
+                    {
+                      id: "scotus" as const,
+                      label: "Supreme Court",
+                      count: federalCourt.length,
+                    },
+                  ]
+                : []),
+              ...(federalCircuitCourt.length > 0
+                ? [
+                    {
+                      id: "circuit" as const,
+                      label: "Circuit Court",
+                      count: federalCircuitCourt.length,
+                    },
+                  ]
+                : []),
+            ];
+
+            const effectiveFederalSubTab: FederalSubTab =
+              effectiveTab !== "federal"
+                ? "all"
+                : federalSubTabs.some((t) => t.id === federalSubTab)
+                  ? federalSubTab
+                  : "all";
+
+            const showFedCongress =
+              federalCongress.length > 0 &&
+              (effectiveFederalSubTab === "all" ||
+                effectiveFederalSubTab === "congress");
+            const showFedExec =
+              federalExecutive.length > 0 &&
+              (effectiveFederalSubTab === "all" ||
+                effectiveFederalSubTab === "executive");
+            const showFedScotus =
+              federalCourt.length > 0 &&
+              (effectiveFederalSubTab === "all" ||
+                effectiveFederalSubTab === "scotus");
+            const showFedCircuit =
+              federalCircuitCourt.length > 0 &&
+              (effectiveFederalSubTab === "all" ||
+                effectiveFederalSubTab === "circuit");
+
+            const scotusExpanded =
+              effectiveFederalSubTab === "scotus" || showScotus;
+            const circuitExpanded =
+              effectiveFederalSubTab === "circuit" || showCircuitCourt;
             const sittingFederalIds = federalCongress
               .filter(
                 (o) =>
@@ -817,7 +918,45 @@ export function CivicLookupPortal({
 
                 {federalSubGroupCount > 1 ? (
                   <div className="space-y-6">
-                    {federalCongress.length > 0 && (
+                    {effectiveTab === "federal" && (
+                      <div
+                        role="tablist"
+                        aria-label="Filter federal officials by branch"
+                        className="flex flex-wrap items-center gap-1.5"
+                      >
+                        {federalSubTabs.map((sub) => {
+                          const isSubSelected =
+                            effectiveFederalSubTab === sub.id;
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={isSubSelected}
+                              onClick={() => handleFederalSubTabSelect(sub.id)}
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                                isSubSelected
+                                  ? "border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200 font-semibold"
+                                  : "border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-400 hover:border-slate-300 dark:hover:border-neutral-700 hover:text-slate-900 dark:hover:text-neutral-200"
+                              }`}
+                            >
+                              <span>{sub.label}</span>
+                              <span
+                                className={`tabular-nums text-[11px] ${
+                                  isSubSelected
+                                    ? "text-teal-700 dark:text-teal-300"
+                                    : "text-slate-400 dark:text-neutral-500"
+                                }`}
+                              >
+                                {sub.count}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {showFedCongress && (
                       <div className="space-y-3">
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                           Your U.S. Congressional Delegation ({federalCongress.length})
@@ -834,8 +973,14 @@ export function CivicLookupPortal({
                       </div>
                     )}
 
-                    {federalExecutive.length > 0 && (
-                      <div className="space-y-3 pt-2 border-t border-slate-200/80 dark:border-neutral-800/80">
+                    {showFedExec && (
+                      <div
+                        className={`space-y-3 ${
+                          effectiveFederalSubTab === "all"
+                            ? "pt-2 border-t border-slate-200/80 dark:border-neutral-800/80"
+                            : ""
+                        }`}
+                      >
                         <div className="flex flex-wrap items-center gap-2">
                           <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                             National Executive ({federalExecutive.length})
@@ -856,8 +1001,14 @@ export function CivicLookupPortal({
                       </div>
                     )}
 
-                    {federalCourt.length > 0 && (
-                      <div className="space-y-3 pt-2 border-t border-slate-200/80 dark:border-neutral-800/80">
+                    {showFedScotus && (
+                      <div
+                        className={`space-y-3 ${
+                          effectiveFederalSubTab === "all"
+                            ? "pt-2 border-t border-slate-200/80 dark:border-neutral-800/80"
+                            : ""
+                        }`}
+                      >
                         <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
@@ -873,33 +1024,37 @@ export function CivicLookupPortal({
                               Nationwide · Lifetime appointment
                             </span>
                           </div>
-                          <button
-                            type="button"
-                            aria-expanded={showScotus}
-                            onClick={() => setShowScotus((prev) => !prev)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:bg-slate-50 dark:hover:bg-[#222228] px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
-                          >
-                            {showScotus ? (
-                              <>
-                                <span>Hide justices</span>
-                                <ChevronUp
-                                  className="h-3.5 w-3.5"
-                                  aria-hidden="true"
-                                />
-                              </>
-                            ) : (
-                              <>
-                                <span>Show all {federalCourt.length} justices</span>
-                                <ChevronDown
-                                  className="h-3.5 w-3.5"
-                                  aria-hidden="true"
-                                />
-                              </>
-                            )}
-                          </button>
+                          {effectiveFederalSubTab === "all" && (
+                            <button
+                              type="button"
+                              aria-expanded={scotusExpanded}
+                              onClick={() => setShowScotus((prev) => !prev)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:bg-slate-50 dark:hover:bg-[#222228] px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+                            >
+                              {scotusExpanded ? (
+                                <>
+                                  <span>Hide justices</span>
+                                  <ChevronUp
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </>
+                              ) : (
+                                <>
+                                  <span>
+                                    Show all {federalCourt.length} justices
+                                  </span>
+                                  <ChevronDown
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </>
+                              )}
+                            </button>
+                          )}
                         </div>
 
-                        {showScotus && (
+                        {scotusExpanded && (
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {federalCourt.map((official) => (
                               <OfficialCard
@@ -913,8 +1068,14 @@ export function CivicLookupPortal({
                       </div>
                     )}
 
-                    {federalCircuitCourt.length > 0 && (
-                      <div className="space-y-3 pt-2 border-t border-slate-200/80 dark:border-neutral-800/80">
+                    {showFedCircuit && (
+                      <div
+                        className={`space-y-3 ${
+                          effectiveFederalSubTab === "all"
+                            ? "pt-2 border-t border-slate-200/80 dark:border-neutral-800/80"
+                            : ""
+                        }`}
+                      >
                         <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
@@ -932,35 +1093,39 @@ export function CivicLookupPortal({
                               Regional Federal Appeals · Active Judges
                             </span>
                           </div>
-                          <button
-                            type="button"
-                            aria-expanded={showCircuitCourt}
-                            onClick={() => setShowCircuitCourt((prev) => !prev)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:bg-slate-50 dark:hover:bg-[#222228] px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
-                          >
-                            {showCircuitCourt ? (
-                              <>
-                                <span>Hide judges</span>
-                                <ChevronUp
-                                  className="h-3.5 w-3.5"
-                                  aria-hidden="true"
-                                />
-                              </>
-                            ) : (
-                              <>
-                                <span>
-                                  Show all {federalCircuitCourt.length} judges
-                                </span>
-                                <ChevronDown
-                                  className="h-3.5 w-3.5"
-                                  aria-hidden="true"
-                                />
-                              </>
-                            )}
-                          </button>
+                          {effectiveFederalSubTab === "all" && (
+                            <button
+                              type="button"
+                              aria-expanded={circuitExpanded}
+                              onClick={() =>
+                                setShowCircuitCourt((prev) => !prev)
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:bg-slate-50 dark:hover:bg-[#222228] px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+                            >
+                              {circuitExpanded ? (
+                                <>
+                                  <span>Hide judges</span>
+                                  <ChevronUp
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </>
+                              ) : (
+                                <>
+                                  <span>
+                                    Show all {federalCircuitCourt.length} judges
+                                  </span>
+                                  <ChevronDown
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </>
+                              )}
+                            </button>
+                          )}
                         </div>
 
-                        {showCircuitCourt && (
+                        {circuitExpanded && (
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {federalCircuitCourt.map((official) => (
                               <OfficialCard
