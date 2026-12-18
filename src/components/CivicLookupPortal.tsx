@@ -141,6 +141,11 @@ export function CivicLookupPortal({
         savedAllBranch === "judicial"
       ) {
         setAllBranchTab(savedAllBranch);
+        if (savedAllBranch === "judicial") {
+          setShowScotus(true);
+          setShowCircuitCourt(true);
+          setShowAllJustices(true);
+        }
       }
       const savedFedSub = window.sessionStorage.getItem(
         FEDERAL_SUB_TAB_STORAGE_KEY
@@ -188,6 +193,15 @@ export function CivicLookupPortal({
 
   const handleTabSelect = (tab: ResultsLevelTab) => {
     setActiveTab(tab);
+    if (tab === "all") {
+      const expandCourts = allBranchTab === "judicial";
+      setShowScotus(expandCourts);
+      setShowCircuitCourt(expandCourts);
+      setShowAllJustices(expandCourts);
+    } else if (tab === "federal") {
+      setShowScotus(false);
+      setShowCircuitCourt(false);
+    }
     try {
       window.sessionStorage.setItem(ACTIVE_TAB_STORAGE_KEY, tab);
     } catch {
@@ -197,6 +211,10 @@ export function CivicLookupPortal({
 
   const handleAllBranchTabSelect = (sub: AllBranchSubTab) => {
     setAllBranchTab(sub);
+    const expandCourts = sub === "judicial";
+    setShowScotus(expandCourts);
+    setShowCircuitCourt(expandCourts);
+    setShowAllJustices(expandCourts);
     try {
       window.sessionStorage.setItem(ALL_BRANCH_STORAGE_KEY, sub);
     } catch {
@@ -286,7 +304,10 @@ export function CivicLookupPortal({
       setLiveAnnouncement(
         `Loaded ${totalLoaded} public officials for ${enriched.areaSummary}.`
       );
-      setShowAllJustices(false);
+      const expandCourts = activeTab === "all" && allBranchTab === "judicial";
+      setShowAllJustices(expandCourts);
+      setShowScotus(expandCourts);
+      setShowCircuitCourt(expandCourts);
       setResolvedViaNote(
         viaTransientAddress
           ? "Matched transiently in memory. Your street address was immediately discarded and is not stored in the URL or database."
@@ -1039,13 +1060,9 @@ export function CivicLookupPortal({
                   effectiveFederalSubTab === "circuit");
 
             const scotusExpanded =
-              effectiveFederalSubTab === "scotus" ||
-              effectiveAllBranch === "judicial" ||
-              showScotus;
+              effectiveFederalSubTab === "scotus" || showScotus;
             const circuitExpanded =
-              effectiveFederalSubTab === "circuit" ||
-              effectiveAllBranch === "judicial" ||
-              showCircuitCourt;
+              effectiveFederalSubTab === "circuit" || showCircuitCourt;
             const sittingFederalIds = federalCongress
               .filter(
                 (o) =>
@@ -1420,11 +1437,9 @@ export function CivicLookupPortal({
                     : effectiveStateSubTab === "all" ||
                       effectiveStateSubTab === "court");
 
-                // Show full bench immediately when narrowed to Supreme Court or Judicial branch; compact top 3 on All / All State
+                // Show full bench immediately when narrowed to State Supreme Court; toggleable on All / Judicial / All State
                 const justicesExpanded =
-                  effectiveStateSubTab === "court" ||
-                  effectiveAllBranch === "judicial" ||
-                  showAllJustices;
+                  effectiveStateSubTab === "court" || showAllJustices;
                 const visibleJustices = justicesExpanded
                   ? stateCourt
                   : stateCourt.slice(0, 3);
