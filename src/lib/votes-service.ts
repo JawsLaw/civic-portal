@@ -7,9 +7,13 @@ import type {
   BillDirectoryItem,
   BillMemberVote,
   BillPartyBreakdown,
+  ChecksAndBalancesFeed,
+  ChecksBalancesSplitRulingItem,
+  ChecksBalancesVetoItem,
   ComparableOfficialOption,
   ComparisonBillRow,
   ComparisonBillVoteCell,
+  JurisdictionLevel,
   PairwiseAgreementStat,
   VoteComparisonResponse,
   VotePosition,
@@ -104,6 +108,10 @@ export async function listRecentBills(
     present_count: number;
     not_voting_count: number;
     total_votes: number;
+    dem_yea: number;
+    dem_nay: number;
+    rep_yea: number;
+    rep_nay: number;
   }>(
     `SELECT
        bv.id AS roll_call_id,
@@ -118,9 +126,14 @@ export async function listRecentBills(
        COUNT(ov.id) FILTER (WHERE ov.position = 'nay')::int AS nay_count,
        COUNT(ov.id) FILTER (WHERE ov.position = 'present')::int AS present_count,
        COUNT(ov.id) FILTER (WHERE ov.position = 'not_voting')::int AS not_voting_count,
-       COUNT(ov.id)::int AS total_votes
+       COUNT(ov.id)::int AS total_votes,
+       COUNT(ov.id) FILTER (WHERE ov.position = 'yea' AND o.party ILIKE '%democrat%')::int AS dem_yea,
+       COUNT(ov.id) FILTER (WHERE ov.position = 'nay' AND o.party ILIKE '%democrat%')::int AS dem_nay,
+       COUNT(ov.id) FILTER (WHERE ov.position = 'yea' AND o.party ILIKE '%republican%')::int AS rep_yea,
+       COUNT(ov.id) FILTER (WHERE ov.position = 'nay' AND o.party ILIKE '%republican%')::int AS rep_nay
      FROM bills_and_votes bv
      LEFT JOIN official_votes ov ON ov.roll_call_id = bv.id
+     LEFT JOIN officials o ON o.id = ov.official_id
      GROUP BY bv.id
      ORDER BY bv.vote_date DESC, bv.id DESC`
   );
@@ -161,17 +174,42 @@ export async function listRecentBills(
 
     // Keep the most recent roll call per chamber (rows are already sorted DESC)
     if (!acc.byChamber.has(row.chamber)) {
+      const yea = Number(row.yea_count) || 0;
+      const nay = Number(row.nay_count) || 0;
+      const decided = yea + nay;
+      const margin = Math.abs(yea - nay);
+      const marginPct =
+        decided > 0 ? Math.round((margin / decided) * 1000) / 10 : null;
+      const isClose =
+        decided >= 20 &&
+        (margin <= 12 || (marginPct != null && marginPct <= 6.0));
+      const demYea = Number(row.dem_yea) || 0;
+      const demNay = Number(row.dem_nay) || 0;
+      const repYea = Number(row.rep_yea) || 0;
+      const repNay = Number(row.rep_nay) || 0;
+      const demCross = demYea > 0 && demNay > 0 ? Math.min(demYea, demNay) : 0;
+      const repCross = repYea > 0 && repNay > 0 ? Math.min(repYea, repNay) : 0;
+      const crossoverCount = demCross + repCross;
+      const isVetoOverride =
+        /\b(?:veto|overrid)/i.test(row.title) ||
+        /\b(?:veto|overrid)/i.test(row.result ?? "");
+
       acc.byChamber.set(row.chamber, {
         roll_call_id: row.roll_call_id,
         chamber: row.chamber,
         vote_date: row.vote_date,
         result: row.result,
         source_url: row.source_url,
-        yea_count: Number(row.yea_count) || 0,
-        nay_count: Number(row.nay_count) || 0,
+        yea_count: yea,
+        nay_count: nay,
         present_count: Number(row.present_count) || 0,
         not_voting_count: Number(row.not_voting_count) || 0,
         total_votes: Number(row.total_votes) || 0,
+        margin,
+        margin_pct: marginPct,
+        is_close_margin: isClose,
+        crossover_count: crossoverCount,
+        is_veto_override: isVetoOverride,
       });
     }
   }
@@ -181,6 +219,15 @@ export async function listRecentBills(
       compareChamberNames(a.chamber, b.chamber)
     );
     const chambers = rollCalls.map((r) => r.chamber);
+    const marginPcts = rollCalls
+      .map((r) => r.margin_pct)
+      .filter((m): m is number => m != null);
+    const minMarginPct =
+      marginPcts.length > 0 ? Math.min(...marginPcts) : null;
+    const totalCrossovers = rollCalls.reduce(
+      (sum, r) => sum + (r.crossover_count ?? 0),
+      0
+    );
     return {
       bill_key: acc.bill_key,
       bill_number: acc.bill_number,
@@ -190,6 +237,10 @@ export async function listRecentBills(
       latest_vote_date: acc.latest_vote_date,
       chambers,
       is_cross_chamber: chambers.length >= 2,
+      is_close_margin: rollCalls.some((r) => r.is_close_margin),
+      min_margin_pct: minMarginPct,
+      crossover_count: totalCrossovers,
+      is_veto_override: rollCalls.some((r) => r.is_veto_override),
       roll_calls: rollCalls,
     };
   });
@@ -746,4 +797,106 @@ export async function compareOfficialsVotes(
     pairwise_agreement: pairwiseAgreement,
     dbMode,
   };
+}
+
+/**
+ * Loads purely procedural Checks & Balances records across branches:
+ * - State Governor Vetoes & Line-Item Vetoes (`governor_bill_actions`)
+ * - Split Supreme Court Rulings with recorded dissents/concurrences (`judicial_opinions`)
+ */
+export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed> {
+  const [vetoes, splitRulings] = await Promise.all([
+    (async (): Promise<ChecksBalancesVetoItem[]> => {
+      try {
+        const rows = await query<{
+          id: number;
+          official_id: number;
+          governor_name: string;
+          party: string | null;
+          state_code: string;
+          bill_number: string;
+          title: string;
+          action_type: "vetoed" | "line_item_veto";
+          action_date: string;
+          action_description: string | null;
+          source_url: string | null;
+        }>(
+          `SELECT g.id, g.official_id, o.full_name AS governor_name, o.party,
+                  TRIM(j.state_code) AS state_code, g.bill_number, g.title,
+                  g.action_type, TO_CHAR(g.action_date, 'YYYY-MM-DD') AS action_date,
+                  g.action_description, g.source_url
+           FROM governor_bill_actions g
+           JOIN officials o ON o.id = g.official_id
+           JOIN jurisdictions j ON j.id = g.jurisdiction_id
+           WHERE g.action_type IN ('vetoed', 'line_item_veto')
+           ORDER BY g.action_date DESC, g.id DESC
+           LIMIT 90`
+        );
+        return rows.map((r) => ({
+          id: Number(r.id),
+          official_id: Number(r.official_id),
+          governor_name: r.governor_name,
+          party: r.party,
+          state_code: r.state_code,
+          bill_number: r.bill_number,
+          title: r.title,
+          action_type: r.action_type,
+          action_date: r.action_date,
+          action_description: r.action_description,
+          source_url: r.source_url,
+        }));
+      } catch {
+        return [];
+      }
+    })(),
+    (async (): Promise<ChecksBalancesSplitRulingItem[]> => {
+      try {
+        const rows = await query<{
+          id: number;
+          official_id: number;
+          justice_name: string;
+          court_name: string;
+          state_code: string;
+          level: JurisdictionLevel;
+          case_name: string;
+          date_filed: string;
+          citation: string | null;
+          opinion_type: "dissent" | "concurrence";
+          summary: string | null;
+          source_url: string | null;
+        }>(
+          `SELECT jo.id, jo.official_id, o.full_name AS justice_name,
+                  j.name AS court_name, TRIM(j.state_code) AS state_code, j.level,
+                  jo.case_name, TO_CHAR(jo.date_filed, 'YYYY-MM-DD') AS date_filed,
+                  jo.citation, jo.opinion_type, jo.summary, jo.source_url
+           FROM judicial_opinions jo
+           JOIN officials o ON o.id = jo.official_id
+           JOIN jurisdictions j ON j.id = o.jurisdiction_id
+           WHERE jo.opinion_type IN ('dissent', 'concurrence')
+             AND j.category IN ('us_supreme_court', 'state_supreme_court')
+           ORDER BY CASE WHEN j.category = 'us_supreme_court' THEN 0 ELSE 1 END,
+                    jo.date_filed DESC, jo.id DESC
+           LIMIT 60`
+        );
+        return rows.map((r) => ({
+          id: Number(r.id),
+          official_id: Number(r.official_id),
+          justice_name: r.justice_name,
+          court_name: r.court_name,
+          state_code: r.state_code,
+          level: r.level,
+          case_name: r.case_name,
+          date_filed: r.date_filed,
+          citation: r.citation,
+          opinion_type: r.opinion_type,
+          summary: r.summary,
+          source_url: r.source_url,
+        }));
+      } catch {
+        return [];
+      }
+    })(),
+  ]);
+
+  return { vetoes, splitRulings };
 }

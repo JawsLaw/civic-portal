@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { parseOfficialIdsParam } from "@/lib/format";
 import {
   compareOfficialsVotes,
+  getChecksAndBalancesFeed,
   listComparableLegislators,
   listRecentBills,
 } from "@/lib/votes-service";
@@ -17,7 +18,13 @@ const getCachedComparableLegislators = unstable_cache(
 
 const getCachedRecentBills = unstable_cache(
   async () => listRecentBills({ limit: 200 }),
-  ["votes-recent-bills-v1"],
+  ["votes-recent-bills-v2"],
+  { revalidate: 3600 }
+);
+
+const getCachedChecksAndBalances = unstable_cache(
+  async () => getChecksAndBalancesFeed(),
+  ["votes-checks-balances-v1"],
   { revalidate: 3600 }
 );
 
@@ -35,14 +42,15 @@ export default async function VotesPage({ searchParams }: VotesPageProps) {
 
   const officialIds = parseOfficialIdsParam(rawO, 6);
 
-  const [directoryRes, comparisonRes, billsRes] = await Promise.all([
+  const [directoryRes, comparisonRes, billsRes, checksRes] = await Promise.all([
     getCachedComparableLegislators(),
     compareOfficialsVotes(officialIds),
     getCachedRecentBills(),
+    getCachedChecksAndBalances(),
   ]);
 
-  const initialTab: "compare" | "bills" =
-    rawTab === "bills" ? "bills" : "compare";
+  const initialTab: "compare" | "bills" | "checks" =
+    rawTab === "bills" ? "bills" : rawTab === "checks" ? "checks" : "compare";
 
   return (
     <VoteExplorerClient
@@ -51,6 +59,7 @@ export default async function VotesPage({ searchParams }: VotesPageProps) {
       initialBills={billsRes.bills}
       totalBillsCount={billsRes.totalBills}
       crossChamberBillsCount={billsRes.crossChamberCount}
+      checksAndBalances={checksRes}
       initialTab={initialTab}
     />
   );

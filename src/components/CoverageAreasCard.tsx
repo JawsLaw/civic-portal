@@ -59,6 +59,7 @@ export function CoverageAreasCard({
 
   if (coverage.is_statewide) {
     const isNational = stateCode.trim().toUpperCase() === "US";
+    const isCircuit = /court of appeals/i.test(jurisdictionName);
     return (
       <div className="pt-4 border-t border-slate-200 dark:border-neutral-800 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-neutral-400">
@@ -68,7 +69,14 @@ export function CoverageAreasCard({
               aria-hidden="true"
             />
             <span>
-              {isNational ? (
+              {isCircuit ? (
+                <>
+                  Federal appellate jurisdiction:{" "}
+                  <strong className="font-medium text-slate-800 dark:text-neutral-200">
+                    {jurisdictionName}
+                  </strong>
+                </>
+              ) : isNational ? (
                 <>
                   Represents the entire{" "}
                   <strong className="font-medium text-slate-800 dark:text-neutral-200">

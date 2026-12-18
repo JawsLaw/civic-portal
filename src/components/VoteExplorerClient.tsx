@@ -7,12 +7,15 @@ import {
   ArrowLeft,
   ArrowRight,
   Building2,
+  ExternalLink,
   FileText,
   GitCompareArrows,
   Loader2,
   MapPin,
   Plus,
+  Scale,
   Search,
+  ShieldAlert,
   Sparkles,
   X,
 } from "lucide-react";
@@ -24,6 +27,7 @@ import {
 import { getPartyStyle, getVotePositionBadgeStyle } from "@/lib/party-styles";
 import type {
   BillDirectoryItem,
+  ChecksAndBalancesFeed,
   ComparableOfficialOption,
   VoteComparisonResponse,
 } from "@/lib/types";
@@ -37,7 +41,8 @@ interface VoteExplorerClientProps {
   initialBills: BillDirectoryItem[];
   totalBillsCount: number;
   crossChamberBillsCount: number;
-  initialTab: "compare" | "bills";
+  checksAndBalances: ChecksAndBalancesFeed;
+  initialTab: "compare" | "bills" | "checks";
 }
 
 export function VoteExplorerClient({
@@ -46,10 +51,13 @@ export function VoteExplorerClient({
   initialBills,
   totalBillsCount,
   crossChamberBillsCount,
+  checksAndBalances,
   initialTab,
 }: VoteExplorerClientProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<"compare" | "bills">(initialTab);
+  const [activeTab, setActiveTab] = useState<"compare" | "bills" | "checks">(
+    initialTab
+  );
 
   // Comparator state
   const [selectedIds, setSelectedIds] = useState<number[]>(() =>
@@ -74,8 +82,10 @@ export function VoteExplorerClient({
   // Bill directory filters
   const [billQuery, setBillQuery] = useState("");
   const [billChamberFilter, setBillChamberFilter] = useState<
-    "all" | "both" | "U.S. House" | "U.S. Senate"
+    "all" | "both" | "U.S. House" | "U.S. Senate" | "close" | "crossovers" | "veto_override"
   >("all");
+  const [vetoStateFilter, setVetoStateFilter] = useState<string>("all");
+  const [checksSubView, setChecksSubView] = useState<"all" | "margins" | "vetoes" | "courts">("all");
 
   // Optional looked-up delegation from sessionStorage (public jurisdiction IDs only)
   const [sessionDelegationOfficials, setSessionDelegationOfficials] = useState<
@@ -250,11 +260,56 @@ export function VoteExplorerClient({
     onlyDifferences,
   ]);
 
+  const closeMarginBills = useMemo(
+    () =>
+      initialBills
+        .filter((b) => b.is_close_margin)
+        .sort(
+          (a, b) =>
+            (a.min_margin_pct ?? 999) - (b.min_margin_pct ?? 999) ||
+            b.latest_vote_date.localeCompare(a.latest_vote_date)
+        ),
+    [initialBills]
+  );
+
+  const crossoverBillsCount = useMemo(
+    () => initialBills.filter((b) => (b.crossover_count ?? 0) > 0).length,
+    [initialBills]
+  );
+
+  const vetoOverrideBills = useMemo(
+    () => initialBills.filter((b) => b.is_veto_override),
+    [initialBills]
+  );
+
+  const vetoStateOptions = useMemo(
+    () =>
+      Array.from(
+        new Set(checksAndBalances.vetoes.map((v) => v.state_code))
+      ).sort(),
+    [checksAndBalances.vetoes]
+  );
+
+  const filteredVetoes = useMemo(
+    () =>
+      vetoStateFilter === "all"
+        ? checksAndBalances.vetoes
+        : checksAndBalances.vetoes.filter(
+            (v) => v.state_code === vetoStateFilter
+          ),
+    [checksAndBalances.vetoes, vetoStateFilter]
+  );
+
   // Filtered bill directory
   const filteredDirectoryBills = useMemo(() => {
     const q = billQuery.trim().toLowerCase();
-    return initialBills.filter((b) => {
+    const list = initialBills.filter((b) => {
       if (billChamberFilter === "both" && !b.is_cross_chamber) return false;
+      if (billChamberFilter === "close" && !b.is_close_margin) return false;
+      if (billChamberFilter === "crossovers" && (b.crossover_count ?? 0) === 0)
+        return false;
+      if (billChamberFilter === "veto_override" && !b.is_veto_override)
+        return false;
       if (
         (billChamberFilter === "U.S. House" ||
           billChamberFilter === "U.S. Senate") &&
@@ -269,6 +324,17 @@ export function VoteExplorerClient({
       }
       return true;
     });
+    if (billChamberFilter === "close") {
+      return [...list].sort(
+        (a, b) => (a.min_margin_pct ?? 999) - (b.min_margin_pct ?? 999)
+      );
+    }
+    if (billChamberFilter === "crossovers") {
+      return [...list].sort(
+        (a, b) => (b.crossover_count ?? 0) - (a.crossover_count ?? 0)
+      );
+    }
+    return list;
   }, [initialBills, billQuery, billChamberFilter]);
 
   const hasMultipleChambersSelected = useMemo(() => {
@@ -350,6 +416,20 @@ export function VoteExplorerClient({
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Browse Bills ({totalBillsCount})</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "checks"}
+              onClick={() => setActiveTab("checks")}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                activeTab === "checks"
+                  ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm"
+                  : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100"
+              }`}
+            >
+              <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Checks &amp; Balances</span>
             </button>
           </div>
         </div>
@@ -862,6 +942,16 @@ export function VoteExplorerClient({
                     id: "both",
                     label: `Both Chambers (${crossChamberBillsCount})`,
                   },
+                  { id: "close", label: `Close Margins (${closeMarginBills.length})` },
+                  { id: "crossovers", label: `Party Crossovers (${crossoverBillsCount})` },
+                  ...(vetoOverrideBills.length > 0
+                    ? [
+                        {
+                          id: "veto_override" as const,
+                          label: `Veto Overrides (${vetoOverrideBills.length})`,
+                        },
+                      ]
+                    : []),
                   { id: "U.S. House", label: "U.S. House" },
                   { id: "U.S. Senate", label: "U.S. Senate" },
                 ] as const
@@ -906,6 +996,21 @@ export function VoteExplorerClient({
                       ) : (
                         <span className="text-[11px] text-slate-500 dark:text-neutral-400">
                           {bill.chambers.join(", ")}
+                        </span>
+                      )}
+                      {bill.is_veto_override && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-800 dark:text-rose-300">
+                          Veto Override
+                        </span>
+                      )}
+                      {bill.is_close_margin && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                          Close Margin{bill.min_margin_pct != null ? ` (${bill.min_margin_pct}%)` : ""}
+                        </span>
+                      )}
+                      {(bill.crossover_count ?? 0) > 0 && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-neutral-700 bg-slate-100 dark:bg-neutral-800/80 px-2 py-0.5 text-[10px] font-medium text-slate-700 dark:text-neutral-300">
+                          {bill.crossover_count} Cross-Party
                         </span>
                       )}
                       <span className="text-[11px] text-slate-400 dark:text-neutral-500">
@@ -955,6 +1060,295 @@ export function VoteExplorerClient({
             </p>
           )}
         </section>
+      )}
+
+      {/* TAB 3: CHECKS & BALANCES (PURELY PROCEDURAL CONSTITUTIONAL SIGNALS) */}
+      {activeTab === "checks" && (
+        <div className="space-y-6">
+          <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-neutral-100">
+                  <Scale className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                  <span>Checks &amp; Balances — Procedural Constitutional Highlights</span>
+                </h2>
+                <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+                  Automatically surfaced by procedural criteria alone — close legislative margins,
+                  executive vetoes &amp; overrides, and split appellate court rulings across branches and parties.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    { id: "all", label: "All Signals" },
+                    { id: "margins", label: `Close Margins (${closeMarginBills.length})` },
+                    { id: "vetoes", label: `Vetoes (${checksAndBalances.vetoes.length})` },
+                    { id: "courts", label: `Split Rulings (${checksAndBalances.splitRulings.length})` },
+                  ] as const
+                ).map((sub) => (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => setChecksSubView(sub.id)}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      checksSubView === sub.id
+                        ? "border-slate-900 bg-slate-900 text-white dark:border-neutral-200 dark:bg-neutral-100 dark:text-neutral-950"
+                        : "border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-[#1c1c20]"
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 1. Close-Margin & Veto-Override Congressional Roll Calls */}
+          {(checksSubView === "all" || checksSubView === "margins") && (
+            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-neutral-800 pb-3">
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
+                    Closest Congressional Roll-Call Margins &amp; Veto Overrides
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+                    Roll calls decided by ≤ 6% margin or ≤ 12 votes — open any bill to filter Party Crossovers.
+                  </p>
+                </div>
+              </div>
+
+              {closeMarginBills.length > 0 || vetoOverrideBills.length > 0 ? (
+                <div className="divide-y divide-slate-100 dark:divide-neutral-800/80">
+                  {Array.from(
+                    new Map(
+                      [...vetoOverrideBills, ...closeMarginBills].map((b) => [b.bill_key, b])
+                    ).values()
+                  )
+                    .slice(0, checksSubView === "margins" ? 30 : 8)
+                    .map((bill) => (
+                      <Link
+                        key={bill.bill_key}
+                        href={`/bills/${encodeURIComponent(bill.slug)}`}
+                        className="py-3.5 first:pt-0 last:pb-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3 group"
+                      >
+                        <div className="space-y-1 max-w-2xl">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-xs font-semibold text-slate-900 dark:text-neutral-100 group-hover:text-teal-700 dark:group-hover:text-teal-300">
+                              {bill.bill_number}
+                            </span>
+                            {bill.is_veto_override && (
+                              <span className="rounded-full border border-rose-200 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-800 dark:text-rose-300">
+                                Veto Override
+                              </span>
+                            )}
+                            {bill.min_margin_pct != null && (
+                              <span className="rounded-full border border-amber-200 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                                {bill.min_margin_pct}% margin
+                              </span>
+                            )}
+                            {(bill.crossover_count ?? 0) > 0 && (
+                              <span className="rounded-full border border-slate-200 dark:border-neutral-700 bg-slate-100 dark:bg-neutral-800/80 px-2 py-0.5 text-[10px] font-medium text-slate-700 dark:text-neutral-300">
+                                {bill.crossover_count} cross-party
+                              </span>
+                            )}
+                            <span className="text-[11px] text-slate-400 dark:text-neutral-500">
+                              · {formatShortDate(bill.latest_vote_date)}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-neutral-200 leading-snug">
+                            {bill.title}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          {bill.roll_calls.map((rc) => (
+                            <div
+                              key={rc.roll_call_id}
+                              className="rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-[#141416] px-2.5 py-1 text-[11px]"
+                            >
+                              <span className="font-semibold text-slate-700 dark:text-neutral-300 mr-1.5">
+                                {rc.chamber === "U.S. House" ? "House" : rc.chamber === "U.S. Senate" ? "Senate" : rc.chamber}
+                              </span>
+                              <span className="font-mono text-emerald-700 dark:text-emerald-300 font-semibold">
+                                {rc.yea_count}Y
+                              </span>
+                              <span className="text-slate-400 mx-0.5">–</span>
+                              <span className="font-mono text-rose-700 dark:text-rose-300 font-semibold">
+                                {rc.nay_count}N
+                              </span>
+                            </div>
+                          ))}
+                          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-teal-600" aria-hidden="true" />
+                        </div>
+                      </Link>
+                    ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-500 dark:text-neutral-400">
+                  No close-margin roll calls recorded in the current dataset yet.
+                </p>
+              )}
+            </section>
+          )}
+
+          {/* 2. Executive Vetoes Across the States */}
+          {(checksSubView === "all" || checksSubView === "vetoes") && (
+            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-3">
+                <div>
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-neutral-100">
+                    <ShieldAlert className="h-4 w-4 text-rose-600 dark:text-rose-400" aria-hidden="true" />
+                    <span>Executive Vetoes &amp; Line-Item Vetoes ({filteredVetoes.length})</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+                    Recent gubernatorial vetoes recorded from official state legislative action feeds.
+                  </p>
+                </div>
+                {vetoStateOptions.length > 1 && (
+                  <select
+                    aria-label="Filter vetoes by state"
+                    value={vetoStateFilter}
+                    onChange={(e) => setVetoStateFilter(e.target.value)}
+                    className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100"
+                  >
+                    <option value="all">All States ({vetoStateOptions.length})</option>
+                    {vetoStateOptions.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+
+              {filteredVetoes.length > 0 ? (
+                <ul className="divide-y divide-slate-100 dark:divide-neutral-800/80">
+                  {filteredVetoes
+                    .slice(0, checksSubView === "vetoes" ? 45 : 10)
+                    .map((v) => (
+                      <li key={v.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded border border-slate-300 dark:border-neutral-700 bg-slate-100 dark:bg-[#141416] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-900 dark:text-neutral-100">
+                              {v.state_code} · {v.bill_number}
+                            </span>
+                            <span className="rounded-full border border-rose-200 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-800 dark:text-rose-300">
+                              {v.action_type === "line_item_veto" ? "Line-Item Veto" : "Vetoed"}
+                            </span>
+                            <Link
+                              href={`/officials/${v.official_id}`}
+                              className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                            >
+                              Gov. {v.governor_name}
+                            </Link>
+                            <span className="text-[11px] text-slate-400 dark:text-neutral-500">
+                              · {formatShortDate(v.action_date)}
+                            </span>
+                          </div>
+                          {v.source_url && (
+                            <a
+                              href={v.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline shrink-0"
+                            >
+                              <span>Official Bill</span>
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                        <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-neutral-200 leading-snug">
+                          {v.title}
+                        </p>
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <p className="text-xs text-slate-500 dark:text-neutral-400">
+                  No veto records match the selected state.
+                </p>
+              )}
+            </section>
+          )}
+
+          {/* 3. Split Supreme Court Rulings (Dissents & Concurrences) */}
+          {(checksSubView === "all" || checksSubView === "courts") && (
+            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+              <div className="border-b border-slate-100 dark:border-neutral-800 pb-3">
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-neutral-100">
+                  <Scale className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                  <span>Split Supreme Court Decisions — Recorded Dissents &amp; Concurrences ({checksAndBalances.splitRulings.length})</span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+                  Published U.S. Supreme Court and State Supreme Court rulings where justices filed dissenting or separate concurring opinions.
+                </p>
+              </div>
+
+              {checksAndBalances.splitRulings.length > 0 ? (
+                <ul className="divide-y divide-slate-100 dark:divide-neutral-800/80">
+                  {checksAndBalances.splitRulings
+                    .slice(0, checksSubView === "courts" ? 40 : 10)
+                    .map((sr) => (
+                      <li key={sr.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded border border-slate-200 dark:border-neutral-700 bg-slate-100 dark:bg-[#141416] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700 dark:text-neutral-300">
+                              {sr.state_code === "US" ? "SCOTUS" : `${sr.state_code} Supreme Court`}
+                            </span>
+                            <span
+                              className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                                sr.opinion_type === "dissent"
+                                  ? "border-rose-200 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300"
+                                  : "border-amber-200 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300"
+                              }`}
+                            >
+                              {sr.opinion_type === "dissent" ? "Dissenting Opinion" : "Concurring Opinion"}
+                            </span>
+                            <Link
+                              href={`/officials/${sr.official_id}`}
+                              className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                            >
+                              Justice {sr.justice_name}
+                            </Link>
+                            <span className="text-[11px] text-slate-400 dark:text-neutral-500">
+                              · {formatShortDate(sr.date_filed)}
+                            </span>
+                          </div>
+                          {sr.source_url && (
+                            <a
+                              href={sr.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline shrink-0"
+                            >
+                              <span>Read Opinion</span>
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                        <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-neutral-100 leading-snug">
+                          {sr.case_name}
+                          {sr.citation && (
+                            <span className="ml-2 font-mono text-[11px] font-normal text-slate-500 dark:text-neutral-400">
+                              {sr.citation}
+                            </span>
+                          )}
+                        </p>
+                        {sr.summary && (
+                          <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                            {sr.summary}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <p className="text-xs text-slate-500 dark:text-neutral-400">
+                  No split Supreme Court rulings synced yet.
+                </p>
+              )}
+            </section>
+          )}
+        </div>
       )}
     </div>
   );

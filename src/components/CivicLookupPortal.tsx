@@ -95,6 +95,7 @@ export function CivicLookupPortal({
   const [localSubTab, setLocalSubTab] = useState<LocalSubTab>("all");
   const [showAllJustices, setShowAllJustices] = useState(false);
   const [showScotus, setShowScotus] = useState(false);
+  const [showCircuitCourt, setShowCircuitCourt] = useState(false);
   const [showBrowseMap, setShowBrowseMap] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
@@ -761,7 +762,8 @@ export function CivicLookupPortal({
             const federalCongress = results.groups.federal.filter(
               (o) =>
                 !FEDERAL_EXEC_CATEGORIES.has(o.category) &&
-                o.category !== "us_supreme_court"
+                o.category !== "us_supreme_court" &&
+                o.category !== "us_circuit_court"
             );
             const federalExecutive = results.groups.federal.filter((o) =>
               FEDERAL_EXEC_CATEGORIES.has(o.category)
@@ -769,10 +771,14 @@ export function CivicLookupPortal({
             const federalCourt = results.groups.federal.filter(
               (o) => o.category === "us_supreme_court"
             );
+            const federalCircuitCourt = results.groups.federal.filter(
+              (o) => o.category === "us_circuit_court"
+            );
             const federalSubGroupCount =
               (federalCongress.length > 0 ? 1 : 0) +
               (federalExecutive.length > 0 ? 1 : 0) +
-              (federalCourt.length > 0 ? 1 : 0);
+              (federalCourt.length > 0 ? 1 : 0) +
+              (federalCircuitCourt.length > 0 ? 1 : 0);
             const sittingFederalIds = federalCongress
               .filter(
                 (o) =>
@@ -896,6 +902,67 @@ export function CivicLookupPortal({
                         {showScotus && (
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {federalCourt.map((official) => (
+                              <OfficialCard
+                                key={official.id}
+                                official={official}
+                                fromParam={activeParam}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {federalCircuitCourt.length > 0 && (
+                      <div className="space-y-3 pt-2 border-t border-slate-200/80 dark:border-neutral-800/80">
+                        <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
+                              <Scale
+                                className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
+                                aria-hidden="true"
+                              />
+                              <span>
+                                {federalCircuitCourt[0]?.jurisdiction_name ??
+                                  "U.S. Court of Appeals"}{" "}
+                                ({federalCircuitCourt.length})
+                              </span>
+                            </h4>
+                            <span className="rounded-full border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] px-2 py-0.5 text-[11px] text-slate-600 dark:text-neutral-400">
+                              Regional Federal Appeals · Active Judges
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            aria-expanded={showCircuitCourt}
+                            onClick={() => setShowCircuitCourt((prev) => !prev)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:bg-slate-50 dark:hover:bg-[#222228] px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+                          >
+                            {showCircuitCourt ? (
+                              <>
+                                <span>Hide judges</span>
+                                <ChevronUp
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              </>
+                            ) : (
+                              <>
+                                <span>
+                                  Show all {federalCircuitCourt.length} judges
+                                </span>
+                                <ChevronDown
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              </>
+                            )}
+                          </button>
+                        </div>
+
+                        {showCircuitCourt && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {federalCircuitCourt.map((official) => (
                               <OfficialCard
                                 key={official.id}
                                 official={official}

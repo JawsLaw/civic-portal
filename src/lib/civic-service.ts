@@ -45,6 +45,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   us_president: "President of the United States",
   us_vice_president: "Vice President of the United States",
   us_supreme_court: "U.S. Supreme Court",
+  us_circuit_court: "U.S. Court of Appeals (Circuit Court)",
   us_senate: "U.S. Senate",
   us_house: "U.S. House of Representatives",
   governor: "State Governor",
@@ -76,6 +77,7 @@ const CATEGORY_ORDER: Record<string, number> = {
   us_president: 10,
   us_vice_president: 11,
   us_supreme_court: 12,
+  us_circuit_court: 12.5,
   governor: 13,
   lieutenant_governor: 14,
   attorney_general: 15,
@@ -582,7 +584,12 @@ export async function getOfficialsByJurisdictionIds(
   }
 
   const federalOfficialIds = rows
-    .filter((r) => r.level === "federal" && r.category !== "us_supreme_court")
+    .filter(
+      (r) =>
+        r.level === "federal" &&
+        r.category !== "us_supreme_court" &&
+        r.category !== "us_circuit_court"
+    )
     .map((r) => Number(r.id));
 
   const fecIdByOfficial = new Map<number, string>();
@@ -684,6 +691,7 @@ export async function getOfficialsByJurisdictionIds(
       selectionMethod !== "appointed" &&
       row.category !== "state_supreme_court" &&
       row.category !== "us_supreme_court" &&
+      row.category !== "us_circuit_court" &&
       (singleSeatHasSuccessor ||
         senateSeatHasSuccessor ||
         termEndingWithoutReelection);
@@ -721,7 +729,8 @@ export async function getOfficialsByJurisdictionIds(
         isOutgoing || selectionMethod === "appointed"
           ? null
           : row.category === "state_supreme_court" ||
-              row.category === "us_supreme_court"
+              row.category === "us_supreme_court" ||
+              row.category === "us_circuit_court"
             ? (nextByOfficial.get(officialId) ?? null)
             : (nextByOfficial.get(officialId) ??
               nextByJurisdiction.get(jurisdictionId) ??
@@ -849,6 +858,7 @@ export async function getOfficialDetail(
     "us_president",
     "us_vice_president",
     "us_supreme_court",
+    "us_circuit_court",
     "us_senate",
     "governor",
     "lieutenant_governor",
@@ -869,9 +879,12 @@ export async function getOfficialDetail(
     row.category === "state_house";
   const isJudicialCategory =
     row.category === "state_supreme_court" ||
-    row.category === "us_supreme_court";
+    row.category === "us_supreme_court" ||
+    row.category === "us_circuit_court";
   const hasFederalFinance =
-    row.level === "federal" && row.category !== "us_supreme_court";
+    row.level === "federal" &&
+    row.category !== "us_supreme_court" &&
+    row.category !== "us_circuit_court";
   const needSuccessorCheck =
     !isIncoming &&
     selectionMethod !== "appointed" &&

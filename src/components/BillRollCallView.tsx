@@ -35,6 +35,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
   const [selectedState, setSelectedState] = useState<string>("all");
   const [selectedParty, setSelectedParty] = useState<string>("all");
   const [selectedPosition, setSelectedPosition] = useState<string>("all");
+  const [onlyCrossovers, setOnlyCrossovers] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>("");
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [delegationJurisdictionIds, setDelegationJurisdictionIds] = useState<
@@ -63,6 +64,27 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
 
   const allVotes = useMemo<BillMemberVote[]>(() => {
     return bill.chambers.flatMap((c) => c.votes);
+  }, [bill.chambers]);
+
+  // Compute each chamber's party majority position (Democratic / Republican) for purely mathematical crossover detection
+  const crossoverKeySet = useMemo(() => {
+    const keys = new Set<string>();
+    for (const chamber of bill.chambers) {
+      const majByParty = new Map<string, "yea" | "nay">();
+      for (const pb of chamber.party_breakdown) {
+        if (pb.party !== "Democratic" && pb.party !== "Republican") continue;
+        if (pb.yea > pb.nay) majByParty.set(pb.party, "yea");
+        else if (pb.nay > pb.yea) majByParty.set(pb.party, "nay");
+      }
+      for (const mv of chamber.votes) {
+        if (mv.position !== "yea" && mv.position !== "nay") continue;
+        const maj = mv.party ? majByParty.get(mv.party) : undefined;
+        if (maj && mv.position !== maj) {
+          keys.add(`${mv.chamber}|${mv.official_id}`);
+        }
+      }
+    }
+    return keys;
   }, [bill.chambers]);
 
   const stateOptions = useMemo(() => {
@@ -98,6 +120,9 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
       if (selectedPosition !== "all" && v.position !== selectedPosition) {
         return false;
       }
+      if (onlyCrossovers && !crossoverKeySet.has(`${v.chamber}|${v.official_id}`)) {
+        return false;
+      }
       if (q) {
         const hay =
           `${v.full_name} ${v.jurisdiction_name} ${v.state_code} ${v.role_title}`.toLowerCase();
@@ -111,6 +136,8 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
     selectedState,
     selectedParty,
     selectedPosition,
+    onlyCrossovers,
+    crossoverKeySet,
     searchText,
   ]);
 
@@ -634,6 +661,21 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
               </button>
             );
           })}
+
+          {crossoverKeySet.size > 0 && (
+            <button
+              type="button"
+              aria-pressed={onlyCrossovers}
+              onClick={() => setOnlyCrossovers((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                onlyCrossovers
+                  ? "border-amber-500/60 bg-amber-500/15 text-amber-800 dark:border-amber-400/50 dark:bg-amber-400/15 dark:text-amber-200"
+                  : "border-amber-300/70 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 text-amber-900 dark:text-amber-300 hover:bg-amber-100/80 dark:hover:bg-amber-500/20"
+              }`}
+            >
+              <span>Party Crossovers Only ({crossoverKeySet.size})</span>
+            </button>
+          )}
         </div>
 
         {/* Member Table */}
@@ -661,12 +703,22 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
                       className="hover:bg-slate-50/70 dark:hover:bg-[#141416]/70 transition-colors"
                     >
                       <td className="py-2.5 pr-3 whitespace-nowrap">
-                        <Link
-                          href={`/officials/${mv.official_id}${officialDetailSuffix}`}
-                          className="font-semibold text-slate-900 dark:text-neutral-100 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
-                        >
-                          {mv.full_name}
-                        </Link>
+                        <div className="flex items-center gap-1.5">
+                          <Link
+                            href={`/officials/${mv.official_id}${officialDetailSuffix}`}
+                            className="font-semibold text-slate-900 dark:text-neutral-100 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                          >
+                            {mv.full_name}
+                          </Link>
+                          {crossoverKeySet.has(`${mv.chamber}|${mv.official_id}`) && (
+                            <span
+                              title="Voted opposite their party's chamber majority on this roll call"
+                              className="rounded border border-amber-300/70 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300"
+                            >
+                              Cross-Party
+                            </span>
+                          )}
+                        </div>
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-neutral-400">
                         {mv.chamber}

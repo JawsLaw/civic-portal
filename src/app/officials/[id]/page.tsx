@@ -130,7 +130,8 @@ export default async function OfficialDetailPage({
   const retirementSubtext = formatRetirementSubtext(official.age);
   const isJudicialRole =
     official.category === "state_supreme_court" ||
-    official.category === "us_supreme_court";
+    official.category === "us_supreme_court" ||
+    official.category === "us_circuit_court";
   const isCountyRole = COUNTY_CATEGORIES.has(official.category);
 
   return (
@@ -1560,7 +1561,9 @@ export default async function OfficialDetailPage({
                         )
                       : official.category === "us_supreme_court"
                         ? "Review published opinions, oral arguments, and court dockets through SupremeCourt.gov, Oyez, or CourtListener below."
-                        : "Review published opinions, oral arguments, and court dockets through the official state supreme court portal or CourtListener below."}
+                        : official.category === "us_circuit_court"
+                          ? "Review published federal appellate opinions, oral arguments, and dockets through the official U.S. Court of Appeals portal or CourtListener below."
+                          : "Review published opinions, oral arguments, and court dockets through the official state supreme court portal or CourtListener below."}
                   </p>
                 </div>
               </div>

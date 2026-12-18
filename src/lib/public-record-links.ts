@@ -112,6 +112,48 @@ export function getPublicRecordLinksForOfficial(
       return links;
     }
 
+    if (input.category === "us_circuit_court") {
+      links.push({
+        category: "Legislative & Public Records",
+        sourceType: "official",
+        name: "Federal Judicial Center — Article III Biographical Directory",
+        description:
+          "Official U.S. government biographical record of appointment, Senate confirmation, prior judicial service, and education.",
+        url: `https://www.fjc.gov/history/judges/search/glossary-search?search_api_fulltext=${encodedName}`,
+      });
+
+      links.push({
+        category: "Financial & Stock Disclosures",
+        sourceType: "official",
+        name: "U.S. Courts — Judicial Financial Disclosure Reports",
+        description:
+          "Official federal judiciary database for annual financial disclosure statements and outside income reports filed by federal judges.",
+        url: "https://www.uscourts.gov/rules-policies/judiciary-policies/ethics-policies/financial-disclosure-reports",
+      });
+
+      links.push({
+        category: "Legislative & Public Records",
+        sourceType: "independent",
+        name: "CourtListener — Federal Appellate Opinions & Judge Profile",
+        description:
+          "Free Law Project open archive of authored U.S. Court of Appeals opinions, dissents, concurrences, and judicial records.",
+        url: `https://www.courtlistener.com/?q=${encodedName}&type=o`,
+      });
+
+      links.push({
+        category: "Legislative & Public Records",
+        sourceType: "independent",
+        name: "Ballotpedia Official Profile",
+        description:
+          "Nonpartisan reference covering judicial career history, Senate confirmation votes, and appellate background.",
+        url: ballotpedia
+          ? `https://ballotpedia.org/${encodeURIComponent(ballotpedia.replace(/\s+/g, "_"))}`
+          : `https://ballotpedia.org/wiki/index.php?search=${encodedName}`,
+      });
+
+      return links;
+    }
+
     if (
       input.category === "us_president" ||
       input.category === "us_vice_president"

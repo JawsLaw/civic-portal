@@ -364,6 +364,11 @@ export interface BillChamberRollCallSummary {
   present_count: number;
   not_voting_count: number;
   total_votes: number;
+  margin?: number;
+  margin_pct?: number | null;
+  is_close_margin?: boolean;
+  crossover_count?: number;
+  is_veto_override?: boolean;
 }
 
 export interface BillDirectoryItem {
@@ -375,7 +380,45 @@ export interface BillDirectoryItem {
   latest_vote_date: string;
   chambers: string[];
   is_cross_chamber: boolean;
+  is_close_margin?: boolean;
+  min_margin_pct?: number | null;
+  crossover_count?: number;
+  is_veto_override?: boolean;
   roll_calls: BillChamberRollCallSummary[];
+}
+
+export interface ChecksBalancesVetoItem {
+  id: number;
+  official_id: number;
+  governor_name: string;
+  party: string | null;
+  state_code: string;
+  bill_number: string;
+  title: string;
+  action_type: "vetoed" | "line_item_veto";
+  action_date: string;
+  action_description: string | null;
+  source_url: string | null;
+}
+
+export interface ChecksBalancesSplitRulingItem {
+  id: number;
+  official_id: number;
+  justice_name: string;
+  court_name: string;
+  state_code: string;
+  level: JurisdictionLevel;
+  case_name: string;
+  date_filed: string;
+  citation: string | null;
+  opinion_type: "dissent" | "concurrence";
+  summary: string | null;
+  source_url: string | null;
+}
+
+export interface ChecksAndBalancesFeed {
+  vetoes: ChecksBalancesVetoItem[];
+  splitRulings: ChecksBalancesSplitRulingItem[];
 }
 
 export interface BillPartyBreakdown {

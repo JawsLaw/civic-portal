@@ -96,6 +96,22 @@ export function getRoleDefinition(
       };
     }
 
+    case "us_circuit_court": {
+      const isChief = /\bchief\s+judge\b/i.test(roleTitle);
+      return {
+        heading: isChief
+          ? "Chief Judge, U.S. Court of Appeals"
+          : "U.S. Court of Appeals Circuit Judge",
+        summary:
+          "Federal intermediate appellate judge serving an Article III lifetime appointment (nominated by the President and confirmed by the U.S. Senate) between U.S. District Courts and the U.S. Supreme Court.",
+        responsibilities: [
+          "Sits on 3-judge panels (or full-court en banc panels) reviewing federal trial court decisions and agency orders",
+          "Issues binding federal appellate precedent across every state in the Circuit",
+          "Serves as the final appellate review for the vast majority of federal cases",
+        ],
+      };
+    }
+
     case "us_senate":
       return {
         heading: stateName ? `U.S. Senator (${stateName})` : "U.S. Senator",
