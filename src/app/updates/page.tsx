@@ -12,7 +12,7 @@ import { COMPLETED_UPDATES, DEFERRED_UPDATES } from "@/lib/feedback-changelog";
 export const metadata: Metadata = {
   title: "Feedback & Updates — Civic Lookup Portal",
   description:
-    "Public log of completed and deferred pre-alpha tester suggestions, maintained without tracking who submitted feedback.",
+    "Public log of completed and deferred Alpha tester suggestions, maintained without tracking who submitted feedback.",
 };
 
 const CATEGORY_BADGE_CLASSES: Record<
@@ -54,8 +54,8 @@ export default function UpdatesPage() {
           <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
             Because this portal collects zero user accounts, emails, or IP
             addresses, we can&apos;t reply to individual feedback messages. This
-            page tracks completed and deferred pre-alpha suggestions so testers
-            can see what shipped and what we built in place of larger requests.
+            page tracks completed and deferred Alpha suggestions so testers can
+            see what shipped and what we built in place of larger requests.
           </p>
         </div>
       </div>

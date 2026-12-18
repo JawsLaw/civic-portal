@@ -188,7 +188,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-neutral-300 hover:text-slate-950 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Compare Votes &amp; Bills</span>
+            <span>Votes, Bills &amp; Checks</span>
           </Link>
           {fromParam && (
             <Link

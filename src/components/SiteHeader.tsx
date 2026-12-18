@@ -159,7 +159,7 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
               className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
               aria-hidden="true"
             />
-            <span>Compare Votes</span>
+            <span>Votes &amp; Checks</span>
           </Link>
           <Link
             href="/updates"

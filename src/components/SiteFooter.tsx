@@ -37,7 +37,7 @@ export function SiteFooter({
               href="/votes"
               className="text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:underline"
             >
-              Compare Votes
+              Votes &amp; Checks
             </Link>
             {dbMode === "pglite-dry-run" && (
               <span className="inline-flex items-center rounded border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-[#141416] px-2 py-0.5 text-xs text-slate-600 dark:text-neutral-300">
@@ -50,9 +50,9 @@ export function SiteFooter({
           Zero user data retained or sold. Search inputs, street addresses, and IP
           addresses are never stored in any database or URL, and zero third-party
           analytics scripts or tracking cookies are loaded. Coverage includes
-          Federal (Congress, Executive, Supreme Court), State (Executives,
-          Legislatures, Supreme Courts), County Leadership, and Major City
-          Mayors &amp; Police Chiefs.
+          Federal (Congress, Executive, Supreme Court, and all 13 U.S. Courts of
+          Appeals), State (Executives, Legislatures, Supreme Courts), County
+          Leadership, and Major City Mayors &amp; Police Chiefs.
         </p>
         <p className="text-slate-600 dark:text-neutral-400 leading-relaxed">
           Public records are displayed uniformly across all offices and

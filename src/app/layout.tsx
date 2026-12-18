@@ -10,7 +10,7 @@ import { isPreAlphaErrorLoggingEnabled } from "@/lib/prealpha-errors";
 export const metadata: Metadata = {
   title: "Civic Lookup Portal — Neutral Public Official Directory",
   description:
-    "Look up your federal, state, supreme court, county, and municipal officials by ZIP code, transient street address, or state & county map. Zero user data retained or sold.",
+    "Look up your federal, circuit & supreme court, state, county, and municipal officials by ZIP code, transient street address, or map — plus compare roll-call votes, checks & balances, and district maps with zero user data retained.",
 };
 
 // Strictly client-side theme hydration from localStorage (never sent to server; no cookies).

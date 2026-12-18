@@ -17,13 +17,15 @@ export const metadata = {
 
 const DATA_SOURCES = [
   {
-    name: "U.S. Census Bureau Geocoder & ZCTA Crosswalks",
-    scope: "Transient street-address district matching & county/ZIP geography",
+    name: "U.S. Census Bureau Geocoder, ZCTA Crosswalks & TIGERweb",
+    scope:
+      "Transient street-address district matching, county/ZIP geography, and inline district boundary maps",
     url: "https://geocoding.geo.census.gov/",
   },
   {
     name: "Congress.gov & UnitedStates.io Public Legislators",
-    scope: "U.S. Senators, U.S. Representatives, roll-call votes, and active federal bills",
+    scope:
+      "U.S. Senators, U.S. Representatives, committee assignments, sponsored legislation, roll-call votes, and active federal bills",
     url: "https://www.congress.gov/",
   },
   {
@@ -32,8 +34,23 @@ const DATA_SOURCES = [
     url: "https://www.fec.gov/data/",
   },
   {
+    name: "U.S. House Clerk (STOCK Act Financial Disclosures)",
+    scope: "Periodic Transaction Reports (PTRs) for U.S. House members",
+    url: "https://disclosures-clerk.house.gov/",
+  },
+  {
+    name: "Federal Register (National Archives)",
+    scope: "Signed Presidential Executive Orders and official proclamations",
+    url: "https://www.federalregister.gov/",
+  },
+  {
+    name: "Federal Judicial Center (FJC)",
+    scope: "Active judges across all 13 U.S. Courts of Appeals (Federal Circuit Courts)",
+    url: "https://www.fjc.gov/history/judges",
+  },
+  {
     name: "Open States",
-    scope: "50-state legislators, pending state bills, and governor bill actions",
+    scope: "50-state legislators, sponsored & pending state bills, and governor veto actions",
     url: "https://openstates.org/",
   },
   {
@@ -43,13 +60,19 @@ const DATA_SOURCES = [
   },
   {
     name: "CourtListener (Free Law Project)",
-    scope: "Published appellate opinions for State Supreme Court and U.S. Supreme Court Justices",
+    scope:
+      "Published appellate opinions and split rulings for U.S. Supreme Court and State Supreme Court Justices",
     url: "https://www.courtlistener.com/",
   },
   {
     name: "MIT Election Data and Science Lab & State Election Boards",
     scope: "Certified historical election vote shares, margins, and turnout records",
     url: "https://electionlab.mit.edu/",
+  },
+  {
+    name: "Wikipedia & Wikidata (CC BY-SA / CC0)",
+    scope: "Neutral biographical summaries, education history, and prior public offices",
+    url: "https://www.wikidata.org/",
   },
 ];
 

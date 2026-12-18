@@ -525,13 +525,15 @@ export default async function OfficialDetailPage({
                 : "Elections"}
           </span>
         </a>
-        <a
-          href="#campaign-finance"
-          className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50/70 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 font-semibold text-teal-800 dark:text-teal-300 transition-colors"
-        >
-          <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Campaign Finance &amp; Donors</span>
-        </a>
+        {(official.selection_method !== "appointed" || campaignFinance.length > 0) && (
+          <a
+            href="#campaign-finance"
+            className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50/70 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+          >
+            <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Campaign Finance &amp; Donors</span>
+          </a>
+        )}
         <a
           href="#voting-record"
           className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
@@ -613,10 +615,11 @@ export default async function OfficialDetailPage({
               Appointed Office
             </h2>
             <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-              {official.category === "us_supreme_court"
+              {official.category === "us_supreme_court" ||
+              official.category === "us_circuit_court"
                 ? official.appointed_by
-                  ? `Nominated by ${official.appointed_by} to a lifetime Article III appointment rather than a direct ballot election.`
-                  : "Filled by presidential nomination and Senate confirmation under Article III (lifetime appointment)."
+                  ? `Nominated by ${official.appointed_by} to a lifetime Article III federal judicial appointment rather than a direct ballot election.`
+                  : "Filled by presidential nomination and Senate confirmation under Article III (lifetime federal judicial appointment)."
                 : official.appointed_by
                   ? `Selected by ${official.appointed_by} rather than a direct ballot election.`
                   : "This office is filled by appointment rather than a direct ballot election."}
@@ -659,10 +662,11 @@ export default async function OfficialDetailPage({
                 Appointed Office
               </p>
               <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-                {official.category === "us_supreme_court"
+                {official.category === "us_supreme_court" ||
+                official.category === "us_circuit_court"
                   ? official.appointed_by
-                    ? `Nominated by ${official.appointed_by} to a lifetime Article III appointment rather than a public election.`
-                    : "Filled by presidential nomination and Senate confirmation under Article III (lifetime appointment)."
+                    ? `Nominated by ${official.appointed_by} to a lifetime Article III federal judicial appointment rather than a public election.`
+                    : "Filled by presidential nomination and Senate confirmation under Article III (lifetime federal judicial appointment)."
                   : official.appointed_by
                     ? `Selected by ${official.appointed_by} rather than a direct ballot election.`
                     : "This office is filled by appointment rather than a direct ballot election."}
@@ -1333,8 +1337,9 @@ export default async function OfficialDetailPage({
         );
       })()}
 
-      {/* State / Municipal / Unmatched Campaign Finance & Donors Pointer */}
-      {(official.level !== "federal" || campaignFinance.length === 0) && (() => {
+      {/* State / Municipal / Unmatched Campaign Finance & Donors Pointer (omitted for appointed non-campaign offices) */}
+      {official.selection_method !== "appointed" &&
+        (official.level !== "federal" || campaignFinance.length === 0) && (() => {
         const financeLinks = publicRecordLinks.filter(
           (l) => l.category === "Campaign Finance"
         );

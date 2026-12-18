@@ -435,9 +435,10 @@ export function CivicLookupPortal({
           </h1>
           <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
             A nonpartisan public-record lookup built to help voters verify who
-            represents them, inspect roll-call votes and official FEC campaign
-            funding, and track upcoming elections — with zero accounts, trackers,
-            or stored searches.
+            represents them across federal, state, judicial, and local offices —
+            inspect district maps, roll-call votes, checks &amp; balances,
+            campaign finance, and upcoming elections with zero accounts,
+            trackers, or stored searches.
           </p>
         </div>
 
@@ -559,11 +560,11 @@ export function CivicLookupPortal({
               </h2>
             </div>
             <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-              Match your ZIP code or transient street address to your U.S.
-              Senators, U.S. Representative, Governor, Attorney General,
-              Secretary of State, State Legislators, State Supreme Court
-              Justices, County Leaders (Executive, Sheriff, District Attorney),
-              and City Mayor &amp; Police Chief.
+              Match your ZIP code, transient street address, or the state &amp;
+              county map to your U.S. Senators &amp; Representative, Federal
+              Supreme &amp; Circuit Courts, State Executives, Legislators &amp;
+              Supreme Court, County Leaders, and City Mayor &amp; Police Chief —
+              with interactive district boundary maps.
             </p>
           </div>
 
@@ -574,19 +575,25 @@ export function CivicLookupPortal({
                 aria-hidden="true"
               />
               <h2 className="text-sm font-semibold">
-                Compare Roll-Call Votes
+                Votes &amp; Checks &amp; Balances
               </h2>
             </div>
             <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-              See how federal legislators voted on recent bills across both the
-              U.S. House and U.S. Senate, or{" "}
               <Link
                 href="/votes"
                 className="font-semibold text-teal-700 dark:text-teal-300 hover:underline"
               >
-                compare up to 6 officials side-by-side
+                Compare up to 6 legislators side-by-side
               </Link>{" "}
-              ahead of primaries and general elections.
+              across U.S. House and Senate roll calls, or explore{" "}
+              <Link
+                href="/votes?tab=checks"
+                className="font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+              >
+                Checks &amp; Balances
+              </Link>{" "}
+              for razor-thin votes, party crossovers, executive vetoes, and
+              split Supreme Court rulings.
             </p>
           </div>
 
@@ -597,13 +604,14 @@ export function CivicLookupPortal({
                 aria-hidden="true"
               />
               <h2 className="text-sm font-semibold">
-                Inspect Funding &amp; Elections
+                Funding, Disclosures &amp; Records
               </h2>
             </div>
             <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-              Review past election margins, upcoming election dates, official
-              FEC campaign finance totals, top contributing PACs, and direct
-              links to STOCK Act financial disclosure portals.
+              Inspect past election margins, FEC campaign finance totals &amp;
+              top PAC donors, on-site STOCK Act trade filings, Presidential
+              Executive Orders, committee assignments, published court opinions,
+              and official biographies.
             </p>
           </div>
         </section>

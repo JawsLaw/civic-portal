@@ -389,15 +389,14 @@ export function VoteExplorerClient({
         />
 
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
+          <div className="space-y-2 max-w-2xl">
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
-              Cross-Chamber Vote Explorer
+              Votes, Bills &amp; Checks Explorer
             </h1>
             <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
-              Compare how members of the U.S. House and U.S. Senate voted on the
-              same legislation side-by-side, or inspect full chamber and party
-              breakdowns for individual bills. Only public official IDs are used
-              in URLs — zero personal data is stored.
+              Inspect congressional roll calls and cross-branch constitutional
+              signals using strictly public records. Only public official IDs
+              are used in URLs — zero personal data is stored.
             </p>
           </div>
 
@@ -454,6 +453,63 @@ export function VoteExplorerClient({
               <span>Checks &amp; Balances</span>
             </button>
           </div>
+        </div>
+
+        {/* Concise guide explaining each of the three sections */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1 text-xs">
+          <button
+            type="button"
+            onClick={() => setActiveTab("compare")}
+            className={`text-left rounded-lg border px-3.5 py-2.5 transition-colors cursor-pointer ${
+              activeTab === "compare"
+                ? "border-teal-300 dark:border-teal-500/40 bg-teal-50/70 dark:bg-teal-500/10"
+                : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
+            }`}
+          >
+            <span className="block font-semibold text-slate-900 dark:text-neutral-100">
+              Compare Officials
+            </span>
+            <span className="block text-slate-600 dark:text-neutral-400 mt-0.5 leading-snug">
+              Line up 2–6 U.S. House &amp; Senate members side-by-side to see
+              voting agreement and differences.
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("bills")}
+            className={`text-left rounded-lg border px-3.5 py-2.5 transition-colors cursor-pointer ${
+              activeTab === "bills"
+                ? "border-teal-300 dark:border-teal-500/40 bg-teal-50/70 dark:bg-teal-500/10"
+                : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
+            }`}
+          >
+            <span className="block font-semibold text-slate-900 dark:text-neutral-100">
+              Browse Bills
+            </span>
+            <span className="block text-slate-600 dark:text-neutral-400 mt-0.5 leading-snug">
+              Search 119th Congress roll calls and filter by close margins,
+              cross-party votes, or veto overrides.
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("checks")}
+            className={`text-left rounded-lg border px-3.5 py-2.5 transition-colors cursor-pointer ${
+              activeTab === "checks"
+                ? "border-teal-300 dark:border-teal-500/40 bg-teal-50/70 dark:bg-teal-500/10"
+                : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
+            }`}
+          >
+            <span className="block font-semibold text-slate-900 dark:text-neutral-100">
+              Checks &amp; Balances
+            </span>
+            <span className="block text-slate-600 dark:text-neutral-400 mt-0.5 leading-snug">
+              Follow procedural signals across branches: razor-thin votes,
+              governor vetoes, and split Supreme Court rulings.
+            </span>
+          </button>
         </div>
       </section>
 
@@ -941,8 +997,14 @@ export function VoteExplorerClient({
       {/* TAB 2: BROWSE RECENT BILLS */}
       {activeTab === "bills" && (
         <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-4">
-            <div className="relative flex-1 max-w-md">
+          <div className="space-y-3 border-b border-slate-100 dark:border-neutral-800 pb-4">
+            <p className="text-xs text-slate-500 dark:text-neutral-400 leading-relaxed">
+              Open any bill for full chamber tallies, party breakdowns, and individual member votes.{" "}
+              <strong className="font-medium text-slate-700 dark:text-neutral-300">Close Margins</strong> = decided by ≤ 6% or ≤ 12 votes ·{" "}
+              <strong className="font-medium text-slate-700 dark:text-neutral-300">Party Crossovers</strong> = members who voted opposite their party majority.
+            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative flex-1 max-w-md">
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-neutral-500"
                 aria-hidden="true"
@@ -994,6 +1056,7 @@ export function VoteExplorerClient({
                   </button>
                 );
               })}
+            </div>
             </div>
           </div>
 

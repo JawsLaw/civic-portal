@@ -52,7 +52,8 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
   const retirementSubtext = formatRetirementSubtext(official.age);
   const isJudicial =
     official.category === "state_supreme_court" ||
-    official.category === "us_supreme_court";
+    official.category === "us_supreme_court" ||
+    official.category === "us_circuit_court";
   const isCounty = COUNTY_CATEGORIES.has(official.category);
   const isPoliceChief = official.category === "police_chief";
   const isPostElectionTransition =
