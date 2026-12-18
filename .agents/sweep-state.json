@@ -1,0 +1,21 @@
+{
+  "thresholds": {
+    "slowSweepScore": 50,
+    "slowSweepFiles": 15,
+    "slowSweepLines": 1200,
+    "fastSweepIntervalDays": 7
+  },
+  "lastFastSweep": {
+    "date": "2026-12-18",
+    "commitSha": "cde6a69",
+    "branch": "preview/checks-balances-and-circuits",
+    "lastFeedbackIdChecked": 19,
+    "lastErrorLogIdChecked": 3
+  },
+  "lastSlowSweep": {
+    "date": "2026-12-18",
+    "commitSha": "cde6a69",
+    "branch": "preview/checks-balances-and-circuits",
+    "notes": "Pre-publish Phase 1 & 2 slow sweep (21 files, +2193/-247 lines vs main). Pending quick fixes before Production promotion."
+  }
+}

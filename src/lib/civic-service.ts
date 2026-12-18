@@ -536,24 +536,25 @@ export async function getOfficialsByJurisdictionIds(
            WHEN 'us_president' THEN 3
            WHEN 'us_vice_president' THEN 4
            WHEN 'us_supreme_court' THEN 5
-           WHEN 'governor' THEN 6
-           WHEN 'lieutenant_governor' THEN 7
-           WHEN 'attorney_general' THEN 8
-           WHEN 'secretary_of_state' THEN 9
-           WHEN 'state_treasurer' THEN 10
-           WHEN 'state_auditor' THEN 11
-           WHEN 'state_senate' THEN 12
-           WHEN 'state_house' THEN 13
-           WHEN 'state_supreme_court' THEN 14
-           WHEN 'mayor' THEN 15
-           WHEN 'police_chief' THEN 16
-           WHEN 'county_executive' THEN 17
-           WHEN 'county_sheriff' THEN 18
-           WHEN 'district_attorney' THEN 19
-           ELSE 20
+           WHEN 'us_circuit_court' THEN 6
+           WHEN 'governor' THEN 7
+           WHEN 'lieutenant_governor' THEN 8
+           WHEN 'attorney_general' THEN 9
+           WHEN 'secretary_of_state' THEN 10
+           WHEN 'state_treasurer' THEN 11
+           WHEN 'state_auditor' THEN 12
+           WHEN 'state_senate' THEN 13
+           WHEN 'state_house' THEN 14
+           WHEN 'state_supreme_court' THEN 15
+           WHEN 'mayor' THEN 16
+           WHEN 'police_chief' THEN 17
+           WHEN 'county_executive' THEN 18
+           WHEN 'county_sheriff' THEN 19
+           WHEN 'district_attorney' THEN 20
+           ELSE 21
          END,
-         CASE WHEN j.category IN ('state_supreme_court', 'us_supreme_court') AND o.role_title ILIKE 'Chief %' THEN 0 ELSE 1 END,
-         CASE WHEN j.category IN ('state_supreme_court', 'us_supreme_court') THEN o.term_start END ASC NULLS LAST,
+         CASE WHEN j.category IN ('state_supreme_court', 'us_supreme_court', 'us_circuit_court') AND o.role_title ILIKE 'Chief %' THEN 0 ELSE 1 END,
+         CASE WHEN j.category IN ('state_supreme_court', 'us_supreme_court', 'us_circuit_court') THEN o.term_start END ASC NULLS LAST,
          o.id`,
       [queryIds]
     ),

@@ -877,9 +877,12 @@ export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed>
              JOIN jurisdictions j ON j.id = o.jurisdiction_id
              WHERE j.category IN ('us_supreme_court', 'state_supreme_court')
              GROUP BY jo.case_name, jo.date_filed, TRIM(j.state_code)
-             HAVING COUNT(DISTINCT jo.official_id) >= 2
+             HAVING (
+                COUNT(DISTINCT jo.official_id) >= 2
                 OR BOOL_OR(jo.opinion_type IN ('dissent', 'concurrence'))
                 OR BOOL_OR(jo.summary ~* 'dissent|concur|5-4|5–4|6-3|6–3|4-3|4–3')
+             )
+             AND NOT BOOL_OR(jo.summary ~* 'Petition for Leave to Appeal Denied|took no part')
            ),
            ranked_cases AS (
              SELECT jo.id, jo.official_id, o.full_name AS justice_name,

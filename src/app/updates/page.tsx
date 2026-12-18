@@ -124,7 +124,7 @@ export default function UpdatesPage() {
             <span>Deferred</span>
           </h2>
           <span className="text-xs font-medium text-slate-500 dark:text-neutral-400">
-            {DEFERRED_UPDATES.length} deferred for pre-alpha
+            {DEFERRED_UPDATES.length} deferred for Beta
           </span>
         </div>
 

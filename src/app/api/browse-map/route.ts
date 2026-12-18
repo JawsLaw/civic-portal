@@ -12,10 +12,65 @@ const VALID_STATE_CODES = new Set([
   "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
 ]);
 
+const STATE_TO_CIRCUIT_OCD: Record<string, string> = {
+  ME: "ocd-division/country:us/circuit:1st",
+  MA: "ocd-division/country:us/circuit:1st",
+  NH: "ocd-division/country:us/circuit:1st",
+  RI: "ocd-division/country:us/circuit:1st",
+  CT: "ocd-division/country:us/circuit:2nd",
+  NY: "ocd-division/country:us/circuit:2nd",
+  VT: "ocd-division/country:us/circuit:2nd",
+  DE: "ocd-division/country:us/circuit:3rd",
+  NJ: "ocd-division/country:us/circuit:3rd",
+  PA: "ocd-division/country:us/circuit:3rd",
+  MD: "ocd-division/country:us/circuit:4th",
+  NC: "ocd-division/country:us/circuit:4th",
+  SC: "ocd-division/country:us/circuit:4th",
+  VA: "ocd-division/country:us/circuit:4th",
+  WV: "ocd-division/country:us/circuit:4th",
+  LA: "ocd-division/country:us/circuit:5th",
+  MS: "ocd-division/country:us/circuit:5th",
+  TX: "ocd-division/country:us/circuit:5th",
+  KY: "ocd-division/country:us/circuit:6th",
+  MI: "ocd-division/country:us/circuit:6th",
+  OH: "ocd-division/country:us/circuit:6th",
+  TN: "ocd-division/country:us/circuit:6th",
+  IL: "ocd-division/country:us/circuit:7th",
+  IN: "ocd-division/country:us/circuit:7th",
+  WI: "ocd-division/country:us/circuit:7th",
+  AR: "ocd-division/country:us/circuit:8th",
+  IA: "ocd-division/country:us/circuit:8th",
+  MN: "ocd-division/country:us/circuit:8th",
+  MO: "ocd-division/country:us/circuit:8th",
+  NE: "ocd-division/country:us/circuit:8th",
+  ND: "ocd-division/country:us/circuit:8th",
+  SD: "ocd-division/country:us/circuit:8th",
+  AK: "ocd-division/country:us/circuit:9th",
+  AZ: "ocd-division/country:us/circuit:9th",
+  CA: "ocd-division/country:us/circuit:9th",
+  HI: "ocd-division/country:us/circuit:9th",
+  ID: "ocd-division/country:us/circuit:9th",
+  MT: "ocd-division/country:us/circuit:9th",
+  NV: "ocd-division/country:us/circuit:9th",
+  OR: "ocd-division/country:us/circuit:9th",
+  WA: "ocd-division/country:us/circuit:9th",
+  CO: "ocd-division/country:us/circuit:10th",
+  KS: "ocd-division/country:us/circuit:10th",
+  NM: "ocd-division/country:us/circuit:10th",
+  OK: "ocd-division/country:us/circuit:10th",
+  UT: "ocd-division/country:us/circuit:10th",
+  WY: "ocd-division/country:us/circuit:10th",
+  AL: "ocd-division/country:us/circuit:11th",
+  FL: "ocd-division/country:us/circuit:11th",
+  GA: "ocd-division/country:us/circuit:11th",
+  DC: "ocd-division/country:us/circuit:dc",
+};
+
 const STATEWIDE_CATEGORIES = new Set([
   "us_president",
   "us_vice_president",
   "us_supreme_court",
+  "us_circuit_court",
   "us_senate",
   "governor",
   "lieutenant_governor",
@@ -65,6 +120,8 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const circuitOcdId = STATE_TO_CIRCUIT_OCD[rawState] ?? "";
+
   try {
     const rows = await query<{
       id: number;
@@ -77,6 +134,11 @@ export async function GET(request: NextRequest) {
        FROM jurisdictions j
        WHERE (
          (TRIM(j.state_code) = 'US' AND j.category IN ('us_president', 'us_vice_president', 'us_supreme_court'))
+         OR (
+           j.category = 'us_circuit_court'
+           AND $2 <> ''
+           AND j.external_ocd_id = $2
+         )
          OR (
            TRIM(j.state_code) = $1
            AND j.category IN (
@@ -101,7 +163,7 @@ export async function GET(request: NextRequest) {
        )
        AND EXISTS (SELECT 1 FROM officials o WHERE o.jurisdiction_id = j.id)
        ORDER BY j.id`,
-      [rawState]
+      [rawState, circuitOcdId]
     );
 
     const statewideIds: number[] = [];

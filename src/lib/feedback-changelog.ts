@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "checks-balances-federal-circuit-courts-and-bio-modal",
+    date: "Dec 18, 2026",
+    category: "Feature",
+    title: "Checks & Balances Explorer, All 13 Federal Circuit Courts, Branch Submenus & Compact Bio Sheet",
+    summary:
+      "Expanded the Vote Explorer into the Votes, Bills & Checks Explorer with a dedicated Checks & Balances view tracking razor-thin congressional margins (≤ 6% or ≤ 12 votes), party crossovers (with a 'Party Crossovers Only' toggle on bill roll calls), state governor vetoes & line-item vetoes, and chronological Split Supreme Court Decisions (with All / Federal SCOTUS / State filters). Added all 179 active judges across all 13 U.S. Courts of Appeals (Federal Circuit Courts) with regional ZIP and map coverage from the Federal Judicial Center, added Executive / Legislative / Judicial branch submenus on lookup results, tucked official biographies behind a compact Bio modal/sheet button, and hid irrelevant campaign finance sections on appointed offices.",
+  },
+  {
     id: "zero-tracking-district-boundary-maps",
     date: "Dec 17, 2026",
     category: "Feature",
@@ -262,11 +270,11 @@ export const DEFERRED_UPDATES: DeferredUpdateItem[] = [
   },
   {
     id: "native-stock-trade-ledger",
-    date: "Dec 9, 2026",
-    title: "Native In-App Congressional Stock Trade Ledger (STOCK Act PTRs)",
+    date: "Dec 17, 2026",
+    title: "Full Senate eFD & Itemized Congressional Stock Trade Line-Items",
     summary:
-      "Parsing and maintaining individual House XML and Senate eFD PDF/HTML transaction reports natively adds significant ongoing scraper maintenance.",
+      "Parsing individual Senate eFD PDF/HTML transaction tables and per-ticker trade amounts across both chambers adds ongoing scraper maintenance.",
     inPlace:
-      "Added official House Clerk and Senate eFD disclosure search portals plus exact-member deep links to Capitol Trades and Quiver Quantitative on every federal profile.",
+      "Official 2025–2026 U.S. House Clerk Periodic Transaction Reports (934 PTR filings) now appear directly on House profiles, alongside official House/Senate disclosure portals and exact-member links to Capitol Trades and Quiver Quantitative.",
   },
 ];
