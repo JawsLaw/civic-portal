@@ -34,11 +34,13 @@ import { InteractiveUsMap } from "./InteractiveUsMap";
 const SESSION_STORAGE_KEY = "civic_portal_public_jurisdictions";
 const PENDING_ZIP_STORAGE_KEY = "civic_portal_pending_zip";
 const ACTIVE_TAB_STORAGE_KEY = "civic_portal_active_level_tab_v2";
+const ALL_BRANCH_STORAGE_KEY = "civic_portal_active_all_branch_tab";
 const FEDERAL_SUB_TAB_STORAGE_KEY = "civic_portal_active_federal_subtab";
 const STATE_SUB_TAB_STORAGE_KEY = "civic_portal_active_state_subtab";
 const LOCAL_SUB_TAB_STORAGE_KEY = "civic_portal_active_local_subtab";
 
 type ResultsLevelTab = "all" | "federal" | "state" | "local";
+type AllBranchSubTab = "all" | "executive" | "legislative" | "judicial";
 type FederalSubTab = "all" | "congress" | "executive" | "scotus" | "circuit";
 type StateSubTab = "all" | "executives" | "legislature" | "court";
 type LocalSubTab = "all" | "county" | "city";
@@ -93,6 +95,7 @@ export function CivicLookupPortal({
   const [isLoading, setIsLoading] = useState(false);
   const [addressError, setAddressError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<ResultsLevelTab>("all");
+  const [allBranchTab, setAllBranchTab] = useState<AllBranchSubTab>("all");
   const [federalSubTab, setFederalSubTab] = useState<FederalSubTab>("all");
   const [stateSubTab, setStateSubTab] = useState<StateSubTab>("all");
   const [localSubTab, setLocalSubTab] = useState<LocalSubTab>("all");
@@ -127,6 +130,17 @@ export function CivicLookupPortal({
         saved === "all"
       ) {
         setActiveTab(saved);
+      }
+      const savedAllBranch = window.sessionStorage.getItem(
+        ALL_BRANCH_STORAGE_KEY
+      );
+      if (
+        savedAllBranch === "all" ||
+        savedAllBranch === "executive" ||
+        savedAllBranch === "legislative" ||
+        savedAllBranch === "judicial"
+      ) {
+        setAllBranchTab(savedAllBranch);
       }
       const savedFedSub = window.sessionStorage.getItem(
         FEDERAL_SUB_TAB_STORAGE_KEY
@@ -176,6 +190,15 @@ export function CivicLookupPortal({
     setActiveTab(tab);
     try {
       window.sessionStorage.setItem(ACTIVE_TAB_STORAGE_KEY, tab);
+    } catch {
+      // Ignore storage restrictions
+    }
+  };
+
+  const handleAllBranchTabSelect = (sub: AllBranchSubTab) => {
+    setAllBranchTab(sub);
+    try {
+      window.sessionStorage.setItem(ALL_BRANCH_STORAGE_KEY, sub);
     } catch {
       // Ignore storage restrictions
     }
@@ -617,6 +640,25 @@ export function CivicLookupPortal({
         const stateCount = results.groups.state.length;
         const localCount = results.groups.municipal.length;
 
+        const FEDERAL_EXEC_CATS = new Set([
+          "us_president",
+          "us_vice_president",
+        ]);
+        const fedCongressAll = results.groups.federal.filter(
+          (o) =>
+            !FEDERAL_EXEC_CATS.has(o.category) &&
+            o.category !== "us_supreme_court" &&
+            o.category !== "us_circuit_court"
+        );
+        const fedExecAll = results.groups.federal.filter((o) =>
+          FEDERAL_EXEC_CATS.has(o.category)
+        );
+        const fedJudicialAll = results.groups.federal.filter(
+          (o) =>
+            o.category === "us_supreme_court" ||
+            o.category === "us_circuit_court"
+        );
+
         const stateExecutives = results.groups.state.filter((o) =>
           STATEWIDE_EXEC_CATEGORIES.has(o.category)
         );
@@ -628,6 +670,47 @@ export function CivicLookupPortal({
             !STATEWIDE_EXEC_CATEGORIES.has(o.category) &&
             o.category !== "state_supreme_court"
         );
+
+        const allExecutiveCount =
+          fedExecAll.length + stateExecutives.length + localCount;
+        const allLegislativeCount =
+          fedCongressAll.length + stateLegislature.length;
+        const allJudicialCount = fedJudicialAll.length + stateCourt.length;
+
+        const allBranchSubTabs: Array<{
+          id: AllBranchSubTab;
+          label: string;
+          count: number;
+        }> = [
+          { id: "all", label: "All Branches", count: totalOfficials },
+          ...(allExecutiveCount > 0
+            ? [
+                {
+                  id: "executive" as const,
+                  label: "Executive",
+                  count: allExecutiveCount,
+                },
+              ]
+            : []),
+          ...(allLegislativeCount > 0
+            ? [
+                {
+                  id: "legislative" as const,
+                  label: "Legislative",
+                  count: allLegislativeCount,
+                },
+              ]
+            : []),
+          ...(allJudicialCount > 0
+            ? [
+                {
+                  id: "judicial" as const,
+                  label: "Judicial",
+                  count: allJudicialCount,
+                },
+              ]
+            : []),
+        ];
 
         const tabs: {
           id: ResultsLevelTab;
@@ -651,13 +734,42 @@ export function CivicLookupPortal({
                 : "local"
               : activeTab;
 
+        const effectiveAllBranch: AllBranchSubTab =
+          effectiveTab !== "all"
+            ? "all"
+            : allBranchSubTabs.some((t) => t.id === allBranchTab)
+              ? allBranchTab
+              : "all";
+
+        const federalVisibleCountForBranch =
+          effectiveAllBranch === "executive"
+            ? fedExecAll.length
+            : effectiveAllBranch === "legislative"
+              ? fedCongressAll.length
+              : effectiveAllBranch === "judicial"
+                ? fedJudicialAll.length
+                : federalCount;
+
+        const stateVisibleCountForBranch =
+          effectiveAllBranch === "executive"
+            ? stateExecutives.length
+            : effectiveAllBranch === "legislative"
+              ? stateLegislature.length
+              : effectiveAllBranch === "judicial"
+                ? stateCourt.length
+                : stateCount;
+
         const showFederal =
-          (effectiveTab === "federal" || effectiveTab === "all") &&
-          federalCount > 0;
+          (effectiveTab === "federal" && federalCount > 0) ||
+          (effectiveTab === "all" && federalVisibleCountForBranch > 0);
         const showState =
-          (effectiveTab === "state" || effectiveTab === "all") &&
-          stateCount > 0;
-        const showLocal = effectiveTab === "local" || effectiveTab === "all";
+          (effectiveTab === "state" && stateCount > 0) ||
+          (effectiveTab === "all" && stateVisibleCountForBranch > 0);
+        const showLocal =
+          effectiveTab === "local" ||
+          (effectiveTab === "all" &&
+            (effectiveAllBranch === "all" ||
+              effectiveAllBranch === "executive"));
 
         const detectedStateCode =
           results.groups.state[0]?.state_code ??
@@ -776,6 +888,44 @@ export function CivicLookupPortal({
             })}
           </div>
 
+          {/* All-Levels Constitutional Branch Submenu (Executive | Legislative | Judicial) */}
+          {effectiveTab === "all" && allBranchSubTabs.length > 2 && (
+            <div
+              role="tablist"
+              aria-label="Filter all officials by branch of government"
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              {allBranchSubTabs.map((sub) => {
+                const isSubSelected = effectiveAllBranch === sub.id;
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSubSelected}
+                    onClick={() => handleAllBranchTabSelect(sub.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      isSubSelected
+                        ? "border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200 font-semibold"
+                        : "border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-400 hover:border-slate-300 dark:hover:border-neutral-700 hover:text-slate-900 dark:hover:text-neutral-200"
+                    }`}
+                  >
+                    <span>{sub.label}</span>
+                    <span
+                      className={`tabular-nums text-[11px] ${
+                        isSubSelected
+                          ? "text-teal-700 dark:text-teal-300"
+                          : "text-slate-400 dark:text-neutral-500"
+                      }`}
+                    >
+                      {sub.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="space-y-8">
           {/* Federal Group */}
           {showFederal && (() => {
@@ -861,25 +1011,41 @@ export function CivicLookupPortal({
 
             const showFedCongress =
               federalCongress.length > 0 &&
-              (effectiveFederalSubTab === "all" ||
-                effectiveFederalSubTab === "congress");
+              (effectiveTab === "all"
+                ? effectiveAllBranch === "all" ||
+                  effectiveAllBranch === "legislative"
+                : effectiveFederalSubTab === "all" ||
+                  effectiveFederalSubTab === "congress");
             const showFedExec =
               federalExecutive.length > 0 &&
-              (effectiveFederalSubTab === "all" ||
-                effectiveFederalSubTab === "executive");
+              (effectiveTab === "all"
+                ? effectiveAllBranch === "all" ||
+                  effectiveAllBranch === "executive"
+                : effectiveFederalSubTab === "all" ||
+                  effectiveFederalSubTab === "executive");
             const showFedScotus =
               federalCourt.length > 0 &&
-              (effectiveFederalSubTab === "all" ||
-                effectiveFederalSubTab === "scotus");
+              (effectiveTab === "all"
+                ? effectiveAllBranch === "all" ||
+                  effectiveAllBranch === "judicial"
+                : effectiveFederalSubTab === "all" ||
+                  effectiveFederalSubTab === "scotus");
             const showFedCircuit =
               federalCircuitCourt.length > 0 &&
-              (effectiveFederalSubTab === "all" ||
-                effectiveFederalSubTab === "circuit");
+              (effectiveTab === "all"
+                ? effectiveAllBranch === "all" ||
+                  effectiveAllBranch === "judicial"
+                : effectiveFederalSubTab === "all" ||
+                  effectiveFederalSubTab === "circuit");
 
             const scotusExpanded =
-              effectiveFederalSubTab === "scotus" || showScotus;
+              effectiveFederalSubTab === "scotus" ||
+              effectiveAllBranch === "judicial" ||
+              showScotus;
             const circuitExpanded =
-              effectiveFederalSubTab === "circuit" || showCircuitCourt;
+              effectiveFederalSubTab === "circuit" ||
+              effectiveAllBranch === "judicial" ||
+              showCircuitCourt;
             const sittingFederalIds = federalCongress
               .filter(
                 (o) =>
@@ -899,7 +1065,7 @@ export function CivicLookupPortal({
                       />
                     </span>
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-neutral-200">
-                      Federal ({results.groups.federal.length})
+                      Federal ({effectiveTab === "all" ? federalVisibleCountForBranch : results.groups.federal.length})
                     </h3>
                   </div>
                   {sittingFederalIds.length >= 2 && (
@@ -1165,7 +1331,7 @@ export function CivicLookupPortal({
                   />
                 </span>
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-neutral-200">
-                  State ({results.groups.state.length})
+                  State ({effectiveTab === "all" ? stateVisibleCountForBranch : results.groups.state.length})
                 </h3>
               </div>
 
@@ -1234,20 +1400,31 @@ export function CivicLookupPortal({
 
                 const showStateExecs =
                   stateExecutives.length > 0 &&
-                  (effectiveStateSubTab === "all" ||
-                    effectiveStateSubTab === "executives");
+                  (effectiveTab === "all"
+                    ? effectiveAllBranch === "all" ||
+                      effectiveAllBranch === "executive"
+                    : effectiveStateSubTab === "all" ||
+                      effectiveStateSubTab === "executives");
                 const showStateLeg =
                   stateLegislature.length > 0 &&
-                  (effectiveStateSubTab === "all" ||
-                    effectiveStateSubTab === "legislature");
+                  (effectiveTab === "all"
+                    ? effectiveAllBranch === "all" ||
+                      effectiveAllBranch === "legislative"
+                    : effectiveStateSubTab === "all" ||
+                      effectiveStateSubTab === "legislature");
                 const showStateCourt =
                   stateCourt.length > 0 &&
-                  (effectiveStateSubTab === "all" ||
-                    effectiveStateSubTab === "court");
+                  (effectiveTab === "all"
+                    ? effectiveAllBranch === "all" ||
+                      effectiveAllBranch === "judicial"
+                    : effectiveStateSubTab === "all" ||
+                      effectiveStateSubTab === "court");
 
-                // Show full bench immediately when narrowed to Supreme Court; compact top 3 with 1-click expand on All / All State
+                // Show full bench immediately when narrowed to Supreme Court or Judicial branch; compact top 3 on All / All State
                 const justicesExpanded =
-                  effectiveStateSubTab === "court" || showAllJustices;
+                  effectiveStateSubTab === "court" ||
+                  effectiveAllBranch === "judicial" ||
+                  showAllJustices;
                 const visibleJustices = justicesExpanded
                   ? stateCourt
                   : stateCourt.slice(0, 3);
