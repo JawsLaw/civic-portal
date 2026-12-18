@@ -412,7 +412,7 @@ export function VoteExplorerClient({
             onClick={() => setActiveTab("compare")}
             className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
               activeTab === "compare"
-                ? "border-teal-400 dark:border-teal-500/50 bg-teal-50/80 dark:bg-teal-500/12 shadow-sm"
+                ? "border-teal-400 dark:border-teal-500/45 bg-teal-50/80 dark:bg-teal-500/10 shadow-sm"
                 : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
             }`}
           >
@@ -445,7 +445,7 @@ export function VoteExplorerClient({
             onClick={() => setActiveTab("bills")}
             className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
               activeTab === "bills"
-                ? "border-teal-400 dark:border-teal-500/50 bg-teal-50/80 dark:bg-teal-500/12 shadow-sm"
+                ? "border-teal-400 dark:border-teal-500/45 bg-teal-50/80 dark:bg-teal-500/10 shadow-sm"
                 : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
             }`}
           >
@@ -476,7 +476,7 @@ export function VoteExplorerClient({
             onClick={() => setActiveTab("checks")}
             className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
               activeTab === "checks"
-                ? "border-teal-400 dark:border-teal-500/50 bg-teal-50/80 dark:bg-teal-500/12 shadow-sm"
+                ? "border-teal-400 dark:border-teal-500/45 bg-teal-50/80 dark:bg-teal-500/10 shadow-sm"
                 : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
             }`}
           >
