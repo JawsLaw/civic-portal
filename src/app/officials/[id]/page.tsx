@@ -449,7 +449,7 @@ export default async function OfficialDetailPage({
                     href={`https://x.com/${encodeURIComponent(official.social_links.twitter)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 px-2.5 py-1 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#1c1b18] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-2.5 py-1 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
                   >
                     <span>X (@{official.social_links.twitter})</span>
                     <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
@@ -460,7 +460,7 @@ export default async function OfficialDetailPage({
                     href={`https://www.facebook.com/${encodeURIComponent(official.social_links.facebook)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 px-2.5 py-1 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#1c1b18] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-2.5 py-1 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
                   >
                     <span>Facebook</span>
                     <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
@@ -471,7 +471,7 @@ export default async function OfficialDetailPage({
                     href={`https://www.instagram.com/${encodeURIComponent(official.social_links.instagram)}/`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 px-2.5 py-1 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#1c1b18] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-2.5 py-1 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
                   >
                     <span>Instagram</span>
                     <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
@@ -486,7 +486,7 @@ export default async function OfficialDetailPage({
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 px-2.5 py-1 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#1c1b18] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-2.5 py-1 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
                   >
                     <span>YouTube</span>
                     <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
@@ -514,7 +514,7 @@ export default async function OfficialDetailPage({
       >
         <a
           href="#elections"
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-3 py-1.5 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
         >
           <Calendar className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
           <span>
@@ -536,7 +536,7 @@ export default async function OfficialDetailPage({
         )}
         <a
           href="#voting-record"
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-3 py-1.5 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
         >
           {isJudicialRole ? (
             <Scale className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
@@ -556,7 +556,7 @@ export default async function OfficialDetailPage({
         {(bio.committees.length > 0 || sponsoredBills.length > 0) && (
           <a
             href="#committees-legislation"
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-3 py-1.5 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
           >
             <FileText className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
             <span>Committees &amp; Sponsored Bills</span>
@@ -565,7 +565,7 @@ export default async function OfficialDetailPage({
         {stockDisclosures.length > 0 && (
           <a
             href="#stock-disclosures"
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-3 py-1.5 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
           >
             <FileText className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
             <span>STOCK Act Filings ({stockDisclosures.length})</span>
@@ -583,7 +583,7 @@ export default async function OfficialDetailPage({
         {publicRecordLinks.length > 0 && (
           <a
             href="#disclosures"
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-3 py-1.5 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
           >
             <ShieldCheck className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
             <span>Verify Sources</span>
@@ -591,7 +591,7 @@ export default async function OfficialDetailPage({
         )}
         <a
           href="#community"
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] hover:border-teal-400 dark:hover:border-teal-500/50 px-3 py-1.5 font-medium text-slate-700 dark:text-neutral-200 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-3 py-1.5 font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
         >
           <MessageSquare className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" aria-hidden="true" />
           <span>Community</span>
@@ -875,7 +875,7 @@ export default async function OfficialDetailPage({
                                 official.id ? (
                                 <Link
                                   href={`/officials/${incumbentCandidate.linked_official_id}${safeFromParam ? `?from=${encodeURIComponent(safeFromParam)}` : ""}`}
-                                  className="font-medium text-teal-700 dark:text-teal-300 hover:underline underline-offset-2"
+                                  className="font-medium text-[#0f5257] dark:text-amber-300 hover:underline underline-offset-2"
                                 >
                                   {incumbentCandidate.candidate_name}
                                 </Link>
@@ -944,8 +944,8 @@ export default async function OfficialDetailPage({
                                         href={`/officials/${cand.linked_official_id}${safeFromParam ? `?from=${encodeURIComponent(safeFromParam)}` : ""}`}
                                         className={
                                           cand.won_race
-                                            ? "font-semibold text-teal-700 dark:text-teal-300 hover:underline underline-offset-2"
-                                            : "font-medium text-teal-700 dark:text-teal-300 hover:underline underline-offset-2"
+                                            ? "font-semibold text-[#0f5257] dark:text-amber-300 hover:underline underline-offset-2"
+                                            : "font-medium text-[#0f5257] dark:text-amber-300 hover:underline underline-offset-2"
                                         }
                                       >
                                         {cand.candidate_name ?? "Candidate"}
@@ -1106,7 +1106,7 @@ export default async function OfficialDetailPage({
                 href={latestCycle.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
               >
                 <span>View Official FEC Filings</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1158,7 +1158,7 @@ export default async function OfficialDetailPage({
                   aria-label="Campaign receipts breakdown by source"
                 >
                   <div
-                    className="h-full bg-teal-600 dark:bg-teal-400"
+                    className="h-full bg-[#0f5257] dark:bg-amber-400"
                     style={{ width: `${indivPct}%` }}
                     title={`Individual Contributions: ${indivPct}%`}
                   />
@@ -1178,7 +1178,7 @@ export default async function OfficialDetailPage({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 text-xs">
                 <div className="space-y-0.5">
                   <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-neutral-400">
-                    <span className="h-2 w-2 rounded-full bg-teal-600 dark:bg-teal-400" />
+                    <span className="h-2 w-2 rounded-full bg-[#0f5257] dark:bg-amber-400" />
                     Individual Contributions
                   </span>
                   <p className="font-semibold tabular-nums text-slate-900 dark:text-neutral-100">
@@ -1254,7 +1254,7 @@ export default async function OfficialDetailPage({
                   href={priorCycle.source_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-teal-700 dark:text-teal-300 hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-[#0f5257] dark:text-amber-300 hover:underline"
                 >
                   <span>{priorCycle.cycle} FEC record</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -1374,12 +1374,12 @@ export default async function OfficialDetailPage({
                     rel="noopener noreferrer"
                     className={
                       item.sourceType === "official"
-                        ? "inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3.5 py-2 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                        ? "inline-flex items-center gap-1.5 rounded-lg border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3.5 py-2 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
                         : "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c20] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-neutral-200 transition-colors"
                     }
                   >
                     {item.sourceType === "official" && (
-                      <span className="rounded bg-teal-700/15 dark:bg-teal-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-900 dark:text-teal-200">
+                      <span className="rounded bg-[#0f5257]/15 dark:bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#0f5257] dark:text-amber-200">
                         Official
                       </span>
                     )}
@@ -1403,7 +1403,7 @@ export default async function OfficialDetailPage({
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <FileText
-                  className="h-5 w-5 text-teal-600 dark:text-teal-400"
+                  className="h-5 w-5 text-[#0f5257] dark:text-amber-400"
                   aria-hidden="true"
                 />
                 <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
@@ -1500,7 +1500,7 @@ export default async function OfficialDetailPage({
               votes.length > 0 && (
               <Link
                 href={`/votes?o=${official.id}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
               >
                 <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Compare with other officials</span>
@@ -1582,9 +1582,9 @@ export default async function OfficialDetailPage({
                     href={official.website_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
                   >
-                    <span className="rounded bg-teal-700/15 dark:bg-teal-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-900 dark:text-teal-200">
+                    <span className="rounded bg-[#0f5257]/15 dark:bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#0f5257] dark:text-amber-200">
                       Official
                     </span>
                     <span>{official.jurisdiction_name} Opinions &amp; Portal</span>
@@ -1653,9 +1653,9 @@ export default async function OfficialDetailPage({
                       href={stateExecPortal.executiveOrdersUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
                     >
-                      <span className="rounded bg-teal-700/15 dark:bg-teal-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-900 dark:text-teal-200">
+                      <span className="rounded bg-[#0f5257]/15 dark:bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#0f5257] dark:text-amber-200">
                         Official
                       </span>
                       <span>{stateExecPortal.executiveOrdersLabel}</span>

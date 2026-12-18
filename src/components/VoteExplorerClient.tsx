@@ -540,7 +540,7 @@ export function VoteExplorerClient({
                   <button
                     type="button"
                     onClick={handleLoadSessionDelegation}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
                   >
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Load my ZIP&apos;s federal officials</span>
@@ -554,7 +554,7 @@ export function VoteExplorerClient({
                     handleLoadStateDelegation(e.target.value);
                     e.target.value = "";
                   }}
-                  className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-neutral-200 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+                  className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35"
                 >
                   <option value="" disabled>
                     Quick-load by State...
@@ -588,7 +588,7 @@ export function VoteExplorerClient({
                     ? `Maximum of ${MAX_COMPARE} officials selected — remove one to add another`
                     : "Search by name, state (e.g. MA, OR, TX), chamber (House / Senate), or party…"
                 }
-                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-60"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35 disabled:opacity-60"
               />
 
               {pickerOpen && selectedIds.length < MAX_COMPARE && (
@@ -702,7 +702,7 @@ export function VoteExplorerClient({
                       setBillChamberFilter("both");
                       setActiveTab("bills");
                     }}
-                    className="font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                    className="font-semibold text-[#0f5257] dark:text-amber-300 hover:underline"
                   >
                     all {crossChamberBillsCount} bills voted on in both chambers
                   </button>
@@ -725,7 +725,7 @@ export function VoteExplorerClient({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Sparkles
-                      className="h-4 w-4 text-teal-600 dark:text-teal-400"
+                      className="h-4 w-4 text-[#0f5257] dark:text-amber-400"
                       aria-hidden="true"
                     />
                     <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
@@ -765,7 +765,7 @@ export function VoteExplorerClient({
                           <>
                             <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-neutral-800 overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-teal-600 dark:bg-teal-400"
+                                className="h-full rounded-full bg-[#0f5257] dark:bg-amber-400"
                                 style={{
                                   width: `${pair.agreement_pct ?? 0}%`,
                                 }}
@@ -798,7 +798,7 @@ export function VoteExplorerClient({
                     <span>Roll-Call Comparison Matrix</span>
                     {loadingCompare && (
                       <Loader2
-                        className="h-4 w-4 animate-spin text-teal-600 dark:text-teal-400"
+                        className="h-4 w-4 animate-spin text-[#0f5257] dark:text-amber-400"
                         aria-hidden="true"
                       />
                     )}
@@ -824,7 +824,7 @@ export function VoteExplorerClient({
                       value={matrixQuery}
                       onChange={(e) => setMatrixQuery(e.target.value)}
                       placeholder="Filter bills..."
-                      className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+                      className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35"
                     />
                   </div>
 
@@ -834,7 +834,7 @@ export function VoteExplorerClient({
                       onClick={() => setOnlyShared((v) => !v)}
                       className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                         onlyShared
-                          ? "border-teal-600 bg-teal-600 text-white dark:border-teal-400 dark:bg-teal-500 dark:text-neutral-950"
+                          ? "border-[#0f5257] bg-[#0f5257] text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#0c0c0b]"
                           : "border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-300"
                       }`}
                     >
@@ -847,7 +847,7 @@ export function VoteExplorerClient({
                     onClick={() => setOnlyCrossChamber((v) => !v)}
                     className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                       onlyCrossChamber
-                        ? "border-teal-600 bg-teal-600 text-white dark:border-teal-400 dark:bg-teal-500 dark:text-neutral-950"
+                        ? "border-[#0f5257] bg-[#0f5257] text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#0c0c0b]"
                         : "border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-300"
                     }`}
                   >
@@ -888,7 +888,7 @@ export function VoteExplorerClient({
                               <div className="space-y-1">
                                 <Link
                                   href={`/officials/${off.id}`}
-                                  className="block font-semibold text-slate-900 dark:text-neutral-100 hover:text-teal-700 dark:hover:text-teal-300 hover:underline leading-tight"
+                                  className="block font-semibold text-slate-900 dark:text-neutral-100 hover:text-[#0f5257] dark:hover:text-amber-300 hover:underline leading-tight"
                                 >
                                   {off.full_name}
                                 </Link>
@@ -923,12 +923,12 @@ export function VoteExplorerClient({
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <Link
                                   href={`/bills/${encodeURIComponent(bill.slug)}`}
-                                  className="font-mono font-semibold text-slate-900 dark:text-neutral-100 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                                  className="font-mono font-semibold text-slate-900 dark:text-neutral-100 hover:text-[#0f5257] dark:hover:text-amber-300 hover:underline"
                                 >
                                   {bill.bill_number}
                                 </Link>
                                 {bill.is_cross_chamber ? (
-                                  <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-800 dark:text-teal-300">
+                                  <span className="inline-flex items-center gap-1 rounded-full border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-[#0f5257] dark:text-amber-300">
                                     Both Chambers
                                   </span>
                                 ) : (
@@ -1020,7 +1020,7 @@ export function VoteExplorerClient({
                 value={billQuery}
                 onChange={(e) => setBillQuery(e.target.value)}
                 placeholder="Search bills by number or topic (e.g. H.R., S., defense)…"
-                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+                className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35"
               />
             </div>
 
@@ -1076,11 +1076,11 @@ export function VoteExplorerClient({
                 >
                   <div className="space-y-1 max-w-2xl">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-slate-900 dark:text-neutral-100 group-hover:text-teal-700 dark:group-hover:text-teal-300">
+                      <span className="font-mono text-xs font-semibold text-slate-900 dark:text-neutral-100 group-hover:text-[#0f5257] dark:group-hover:text-amber-300">
                         {bill.bill_number}
                       </span>
                       {bill.is_cross_chamber ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-800 dark:text-teal-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-[#0f5257] dark:text-amber-300">
                           <Building2 className="h-3 w-3" aria-hidden="true" />
                           <span>Both Chambers</span>
                         </span>
@@ -1138,7 +1138,7 @@ export function VoteExplorerClient({
                       </div>
                     ))}
                     <ArrowRight
-                      className="h-4 w-4 text-slate-400 dark:text-neutral-500 group-hover:text-teal-600 dark:group-hover:text-teal-400 group-hover:translate-x-0.5 transition-all"
+                      className="h-4 w-4 text-slate-400 dark:text-neutral-500 group-hover:text-[#0f5257] dark:group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all"
                       aria-hidden="true"
                     />
                   </div>
@@ -1160,7 +1160,7 @@ export function VoteExplorerClient({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-neutral-100">
-                  <Scale className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                  <Scale className="h-4 w-4 text-[#0f5257] dark:text-amber-400" aria-hidden="true" />
                   <span>Checks &amp; Balances — Procedural Constitutional Highlights</span>
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
@@ -1224,7 +1224,7 @@ export function VoteExplorerClient({
                       >
                         <div className="space-y-1 max-w-2xl">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-xs font-semibold text-slate-900 dark:text-neutral-100 group-hover:text-teal-700 dark:group-hover:text-teal-300">
+                            <span className="font-mono text-xs font-semibold text-slate-900 dark:text-neutral-100 group-hover:text-[#0f5257] dark:group-hover:text-amber-300">
                               {bill.bill_number}
                             </span>
                             {bill.is_veto_override && (
@@ -1327,7 +1327,7 @@ export function VoteExplorerClient({
                             </span>
                             <Link
                               href={`/officials/${v.official_id}`}
-                              className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                              className="text-xs font-semibold text-[#0f5257] dark:text-amber-300 hover:underline"
                             >
                               Gov. {v.governor_name}
                             </Link>
@@ -1340,7 +1340,7 @@ export function VoteExplorerClient({
                               href={v.source_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline shrink-0"
                             >
                               <span>Official Bill</span>
                               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -1367,7 +1367,7 @@ export function VoteExplorerClient({
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-3">
                 <div>
                   <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-neutral-100">
-                    <Scale className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                    <Scale className="h-4 w-4 text-[#0f5257] dark:text-amber-400" aria-hidden="true" />
                     <span>Split Supreme Court Decisions — Recorded Dissents &amp; Concurrences ({filteredSplitRulings.length})</span>
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
@@ -1471,7 +1471,7 @@ export function VoteExplorerClient({
                             </span>
                             <Link
                               href={`/officials/${sr.official_id}`}
-                              className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                              className="text-xs font-semibold text-[#0f5257] dark:text-amber-300 hover:underline"
                             >
                               {sr.justice_name}
                             </Link>
@@ -1484,7 +1484,7 @@ export function VoteExplorerClient({
                               href={sr.source_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline shrink-0"
                             >
                               <span>Read Opinion</span>
                               <ExternalLink className="h-3 w-3" aria-hidden="true" />

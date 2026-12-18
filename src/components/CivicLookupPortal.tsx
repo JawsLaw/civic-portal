@@ -1086,7 +1086,7 @@ export function CivicLookupPortal({
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-teal-50 dark:bg-teal-500/10 border border-teal-200/80 dark:border-teal-500/25">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/10 border border-[#b6d8da] dark:border-amber-500/25">
                       <Landmark
                         className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-300"
                         aria-hidden="true"
@@ -1207,7 +1207,7 @@ export function CivicLookupPortal({
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
                               <Scale
-                                className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
+                                className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-400"
                                 aria-hidden="true"
                               />
                               <span>
@@ -1274,7 +1274,7 @@ export function CivicLookupPortal({
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
                               <Scale
-                                className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
+                                className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-400"
                                 aria-hidden="true"
                               />
                               <span>
@@ -1352,9 +1352,9 @@ export function CivicLookupPortal({
           {showState && (
             <div className="space-y-5">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/10 border border-[#b6d8da] dark:border-amber-500/25">
                   <Landmark
-                    className="h-3.5 w-3.5 text-amber-700 dark:text-amber-300"
+                    className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-300"
                     aria-hidden="true"
                   />
                 </span>
@@ -1664,9 +1664,9 @@ export function CivicLookupPortal({
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/10 border border-[#b6d8da] dark:border-amber-500/25">
                       <Building2
-                        className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300"
+                        className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-300"
                         aria-hidden="true"
                       />
                     </span>
@@ -1697,7 +1697,7 @@ export function CivicLookupPortal({
                           onClick={() => handleLocalSubTabSelect(sub.id)}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                             isSubSelected
-                              ? "border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 font-semibold"
+                              ? "border-[#b6d8da] dark:border-amber-500/40 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200 font-semibold"
                               : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] text-[#4c4942] dark:text-[#b8b3a8] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34] hover:text-[#1a1916] dark:hover:text-[#f5f3ee]"
                           }`}
                         >
@@ -1705,7 +1705,7 @@ export function CivicLookupPortal({
                           <span
                             className={`tabular-nums text-[11px] ${
                               isSubSelected
-                                ? "text-emerald-700 dark:text-emerald-300"
+                                ? "text-[#0f5257] dark:text-amber-300"
                                 : "text-slate-400 dark:text-neutral-500"
                             }`}
                           >
