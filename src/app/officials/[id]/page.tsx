@@ -491,9 +491,10 @@ export default async function OfficialDetailPage({
         {/* Neutral Biography, Education & Prior Public Service */}
         <OfficialBioSection bio={bio} />
 
-        {/* Areas & ZIP Codes Represented */}
+        {/* Areas, Map & ZIP Codes Represented */}
         {coverageSummary && (
           <CoverageAreasCard
+            jurisdictionId={official.jurisdiction_id}
             jurisdictionName={official.jurisdiction_name}
             stateCode={official.state_code}
             coverage={coverageSummary}
