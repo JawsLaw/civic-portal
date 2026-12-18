@@ -17,6 +17,44 @@ interface OfficialBioSectionProps {
   roleTitle?: string;
 }
 
+const MINOR_TITLE_WORDS = new Set([
+  "a",
+  "an",
+  "and",
+  "as",
+  "at",
+  "by",
+  "for",
+  "from",
+  "in",
+  "of",
+  "on",
+  "or",
+  "the",
+  "to",
+  "with",
+]);
+
+function formatRoleTitleCase(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+
+  return trimmed
+    .split(/\s+/)
+    .map((word, idx) => {
+      // Preserve words that already contain uppercase letters (e.g., "U.S.", "President-elect", "CEO", "McDonald")
+      if (/[A-Z]/.test(word)) {
+        return word;
+      }
+      const lower = word.toLowerCase();
+      if (idx > 0 && MINOR_TITLE_WORDS.has(lower)) {
+        return lower;
+      }
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join(" ");
+}
+
 export function OfficialBioSection({
   bio,
   officialName,
@@ -152,7 +190,7 @@ export function OfficialBioSection({
                               key={school}
                               className="rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#0b0b0d] px-2.5 py-1 text-xs font-medium text-slate-800 dark:text-neutral-200"
                             >
-                              {school}
+                              {formatRoleTitleCase(school)}
                             </li>
                           ))}
                         </ul>
@@ -174,7 +212,7 @@ export function OfficialBioSection({
                               key={office}
                               className="rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#0b0b0d] px-2.5 py-1 text-xs font-medium text-slate-800 dark:text-neutral-200"
                             >
-                              {office}
+                              {formatRoleTitleCase(office)}
                             </li>
                           ))}
                         </ul>
