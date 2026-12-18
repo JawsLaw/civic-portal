@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "zero-tracking-district-boundary-maps",
+    date: "Dec 17, 2026",
+    category: "Feature",
+    title: "Official District, County, City & State Boundary Maps on Every Profile",
+    summary:
+      "Added zero-tracking inline SVG boundary maps powered by the official U.S. Census Bureau TIGERweb API inside 'Areas, Map & ZIP Codes Represented' (and a 'View State Map' toggle for statewide offices). Covers 120th/119th Congressional districts, State Senate and State House districts, Counties, Cities/Mayors, and Statewide offices with State Context / Zoom to Boundary toggles and land area — with zero third-party map tiles or visitor IP exposure.",
+  },
+  {
     id: "2026-ca-ny-house-certified-votes-backfill",
     date: "Dec 17, 2026",
     category: "Data Fix",

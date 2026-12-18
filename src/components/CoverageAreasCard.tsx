@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ChevronUp, MapPin, Search } from "lucide-react";
+import { ChevronDown, ChevronUp, Map as MapIcon, MapPin, Search } from "lucide-react";
 import type { JurisdictionCoverageSummary } from "@/lib/types";
+import { DistrictBoundaryMap } from "./DistrictBoundaryMap";
 
 const PENDING_ZIP_STORAGE_KEY = "civic_portal_pending_zip";
 
 interface CoverageAreasCardProps {
+  jurisdictionId: number;
   jurisdictionName: string;
   stateCode: string;
   coverage: JurisdictionCoverageSummary;
@@ -30,12 +32,14 @@ const STATE_NAMES: Record<string, string> = {
 const INITIAL_ZIP_COUNT = 24;
 
 export function CoverageAreasCard({
+  jurisdictionId,
   jurisdictionName,
   stateCode,
   coverage,
 }: CoverageAreasCardProps) {
   const router = useRouter();
   const [sectionOpen, setSectionOpen] = useState(false);
+  const [showStateMap, setShowStateMap] = useState(false);
   const [showAllZips, setShowAllZips] = useState(false);
   const [zipFilter, setZipFilter] = useState("");
   const [navigatingZip, setNavigatingZip] = useState<string | null>(null);
@@ -56,34 +60,53 @@ export function CoverageAreasCard({
   if (coverage.is_statewide) {
     const isNational = stateCode.trim().toUpperCase() === "US";
     return (
-      <div className="pt-4 border-t border-slate-200 dark:border-neutral-800">
-        <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-neutral-400">
-          <MapPin
-            className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500 shrink-0"
-            aria-hidden="true"
-          />
-          <span>
-            {isNational ? (
-              <>
-                Represents the entire{" "}
-                <strong className="font-medium text-slate-800 dark:text-neutral-200">
-                  United States
-                </strong>{" "}
-                (nationwide)
-              </>
-            ) : (
-              <>
-                Represents all of{" "}
-                <strong className="font-medium text-slate-800 dark:text-neutral-200">
-                  {stateName}
-                </strong>
-                {coverage.total_zips > 0 && (
-                  <span> ({coverage.total_zips.toLocaleString()} ZIP codes)</span>
-                )}
-              </>
-            )}
-          </span>
+      <div className="pt-4 border-t border-slate-200 dark:border-neutral-800 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-neutral-400">
+          <div className="flex items-center gap-2">
+            <MapPin
+              className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500 shrink-0"
+              aria-hidden="true"
+            />
+            <span>
+              {isNational ? (
+                <>
+                  Represents the entire{" "}
+                  <strong className="font-medium text-slate-800 dark:text-neutral-200">
+                    United States
+                  </strong>{" "}
+                  (nationwide)
+                </>
+              ) : (
+                <>
+                  Represents all of{" "}
+                  <strong className="font-medium text-slate-800 dark:text-neutral-200">
+                    {stateName}
+                  </strong>
+                  {coverage.total_zips > 0 && (
+                    <span> ({coverage.total_zips.toLocaleString()} ZIP codes)</span>
+                  )}
+                </>
+              )}
+            </span>
+          </div>
+          {!isNational && (
+            <button
+              type="button"
+              onClick={() => setShowStateMap((prev) => !prev)}
+              aria-expanded={showStateMap}
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-neutral-200 transition-colors cursor-pointer"
+            >
+              <MapIcon className="h-3 w-3 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+              <span>{showStateMap ? "Hide State Map" : "View State Map"}</span>
+            </button>
+          )}
         </div>
+        {!isNational && showStateMap && (
+          <DistrictBoundaryMap
+            jurisdictionId={jurisdictionId}
+            jurisdictionName={jurisdictionName}
+          />
+        )}
       </div>
     );
   }
@@ -116,7 +139,7 @@ export function CoverageAreasCard({
             aria-hidden="true"
           />
           <span className="font-medium text-slate-800 dark:text-neutral-200 truncate">
-            Areas &amp; ZIP Codes Represented
+            Areas, Map &amp; ZIP Codes Represented
           </span>
           <span className="text-slate-500 dark:text-neutral-400 shrink-0">
             ({coverage.total_zips}{" "}
@@ -134,7 +157,11 @@ export function CoverageAreasCard({
       </button>
 
       {sectionOpen && (
-        <div className="mt-3 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0e0e11] p-4 space-y-3">
+        <div className="mt-3 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0e0e11] p-4 space-y-3.5">
+          <DistrictBoundaryMap
+            jurisdictionId={jurisdictionId}
+            jurisdictionName={jurisdictionName}
+          />
           {coverage.total_zips > 12 && (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] text-slate-500 dark:text-neutral-400">
