@@ -135,8 +135,8 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
           href="/"
           className="flex items-center gap-2.5 text-[#1a1916] dark:text-[#f5f3ee] hover:opacity-90 transition-opacity group shrink-0"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/15 border border-[#b6d8da] dark:border-amber-500/35 text-[#0f5257] dark:text-amber-400 shadow-sm">
-            <Landmark className="h-4 w-4" aria-hidden="true" />
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-teal-600 to-emerald-600 dark:from-teal-500/20 dark:to-emerald-500/10 dark:border dark:border-teal-500/35 text-white dark:text-teal-300 shadow-sm">
+            <Landmark className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
             <span className="block text-[15px] font-semibold tracking-tight leading-tight">
