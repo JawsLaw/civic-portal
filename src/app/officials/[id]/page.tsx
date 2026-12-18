@@ -1409,7 +1409,7 @@ export default async function OfficialDetailPage({
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <FileText
-                  className="h-5 w-5 text-[#0f5257] dark:text-amber-400"
+                  className="h-5 w-5 text-[#4c4942] dark:text-[#b8b3a8]"
                   aria-hidden="true"
                 />
                 <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">

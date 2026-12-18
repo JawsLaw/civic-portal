@@ -31,13 +31,19 @@ function isAdvancingStage(stage: string): boolean {
 }
 
 function stageBadgeStyle(stage: string): string {
-  if (/passed|sent to/i.test(stage)) {
-    return "border-[#b6d8da] bg-[#edf6f6] text-[#0f5257] dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300";
+  // Passed both chambers / sent to executive / enacted -> semantic Emerald
+  if (/sent to|enacted|became law|signed/i.test(stage)) {
+    return "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/10 dark:text-emerald-300";
   }
+  // Passed one chamber (awaiting the other) -> distinct Sky Blue
+  if (/passed/i.test(stage)) {
+    return "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-500/35 dark:bg-sky-500/10 dark:text-sky-300";
+  }
+  // Advancing toward floor vote (calendar / reported / floor) -> warm Amber
   if (/calendar|floor|reported/i.test(stage)) {
     return "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300";
   }
-  return "border-slate-300 bg-slate-100 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-300";
+  return "border-[#ddd6c8] bg-[#f3efe7] text-[#4c4942] dark:border-[#2b2924] dark:bg-[#1c1b18] dark:text-[#b8b3a8]";
 }
 
 export function ExpandableActiveBillsList({
@@ -196,7 +202,7 @@ export function ExpandableActiveBillsList({
                     className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       isContactOpen
                         ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200"
-                        : "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6]/75 dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300"
+                        : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] hover:border-[#0f5257] dark:hover:border-amber-500/40 text-[#1a1916] dark:text-[#e7e4dc]"
                     }`}
                   >
                     <MessageSquare className="h-3 w-3" aria-hidden="true" />
