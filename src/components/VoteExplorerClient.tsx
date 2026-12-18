@@ -85,6 +85,7 @@ export function VoteExplorerClient({
     "all" | "both" | "U.S. House" | "U.S. Senate" | "close" | "crossovers" | "veto_override"
   >("all");
   const [vetoStateFilter, setVetoStateFilter] = useState<string>("all");
+  const [splitCourtFilter, setSplitCourtFilter] = useState<string>("all");
   const [checksSubView, setChecksSubView] = useState<"all" | "margins" | "vetoes" | "courts">("all");
 
   // Optional looked-up delegation from sessionStorage (public jurisdiction IDs only)
@@ -299,6 +300,27 @@ export function VoteExplorerClient({
           ),
     [checksAndBalances.vetoes, vetoStateFilter]
   );
+
+  const splitCourtOptions = useMemo(() => {
+    const codes = Array.from(
+      new Set(checksAndBalances.splitRulings.map((r) => r.state_code))
+    );
+    return codes.sort((a, b) => {
+      if (a === "US") return -1;
+      if (b === "US") return 1;
+      return a.localeCompare(b);
+    });
+  }, [checksAndBalances.splitRulings]);
+
+  const filteredSplitRulings = useMemo(() => {
+    const list =
+      splitCourtFilter === "all"
+        ? checksAndBalances.splitRulings
+        : checksAndBalances.splitRulings.filter(
+            (r) => r.state_code === splitCourtFilter
+          );
+    return [...list].sort((a, b) => b.date_filed.localeCompare(a.date_filed));
+  }, [checksAndBalances.splitRulings, splitCourtFilter]);
 
   // Filtered bill directory
   const filteredDirectoryBills = useMemo(() => {
@@ -1273,20 +1295,37 @@ export function VoteExplorerClient({
           {/* 3. Split Supreme Court Rulings (Dissents & Concurrences) */}
           {(checksSubView === "all" || checksSubView === "courts") && (
             <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
-              <div className="border-b border-slate-100 dark:border-neutral-800 pb-3">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-neutral-100">
-                  <Scale className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-                  <span>Split Supreme Court Decisions — Recorded Dissents &amp; Concurrences ({checksAndBalances.splitRulings.length})</span>
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
-                  Published U.S. Supreme Court and State Supreme Court rulings where justices filed dissenting or separate concurring opinions.
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-3">
+                <div>
+                  <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-neutral-100">
+                    <Scale className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                    <span>Split Supreme Court Decisions — Recorded Dissents &amp; Concurrences ({filteredSplitRulings.length})</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
+                    Published U.S. Supreme Court and State Supreme Court rulings sorted chronologically by filing date (newest first).
+                  </p>
+                </div>
+                {splitCourtOptions.length > 1 && (
+                  <select
+                    aria-label="Filter split rulings by court"
+                    value={splitCourtFilter}
+                    onChange={(e) => setSplitCourtFilter(e.target.value)}
+                    className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100"
+                  >
+                    <option value="all">All Courts ({splitCourtOptions.length})</option>
+                    {splitCourtOptions.map((st) => (
+                      <option key={st} value={st}>
+                        {st === "US" ? "U.S. Supreme Court (SCOTUS)" : `${st} Supreme Court`}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
 
-              {checksAndBalances.splitRulings.length > 0 ? (
+              {filteredSplitRulings.length > 0 ? (
                 <ul className="divide-y divide-slate-100 dark:divide-neutral-800/80">
-                  {checksAndBalances.splitRulings
-                    .slice(0, checksSubView === "courts" ? 40 : 10)
+                  {filteredSplitRulings
+                    .slice(0, checksSubView === "courts" ? 50 : 12)
                     .map((sr) => (
                       <li key={sr.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">

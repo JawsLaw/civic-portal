@@ -891,10 +891,8 @@ export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed>
            JOIN judicial_opinions jo ON jo.id = sc.rep_id
            JOIN officials o ON o.id = jo.official_id
            JOIN jurisdictions j ON j.id = o.jurisdiction_id
-           ORDER BY CASE WHEN j.category = 'us_supreme_court' THEN 0 ELSE 1 END,
-                    sc.authors_count DESC,
-                    jo.date_filed DESC, jo.id DESC
-           LIMIT 50`
+           ORDER BY jo.date_filed DESC NULLS LAST, jo.id DESC
+           LIMIT 100`
         );
         return rows.map((r) => ({
           id: Number(r.id),
