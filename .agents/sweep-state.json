@@ -7,15 +7,15 @@
   },
   "lastFastSweep": {
     "date": "2026-12-18",
-    "commitSha": "cde6a69",
-    "branch": "preview/checks-balances-and-circuits",
+    "commitSha": "574b1ed",
+    "branch": "main",
     "lastFeedbackIdChecked": 19,
     "lastErrorLogIdChecked": 3
   },
   "lastSlowSweep": {
     "date": "2026-12-18",
-    "commitSha": "cde6a69",
-    "branch": "preview/checks-balances-and-circuits",
-    "notes": "Pre-publish Phase 1 & 2 slow sweep (21 files, +2193/-247 lines vs main). Pending quick fixes before Production promotion."
+    "commitSha": "574b1ed",
+    "branch": "main",
+    "notes": "Completed pre-publish Phase 1 & 2 slow sweep, applied all 4 sweep fixes, synced 179 Circuit Judges (+33,693 ZIPs) to Production, and published to main."
   }
 }
