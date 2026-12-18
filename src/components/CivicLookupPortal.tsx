@@ -1086,9 +1086,9 @@ export function CivicLookupPortal({
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/10 border border-[#b6d8da] dark:border-amber-500/25">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#f3efe7] dark:bg-[#1c1b18] border border-[#ddd6c8] dark:border-[#2b2924]">
                       <Landmark
-                        className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-300"
+                        className="h-3.5 w-3.5 text-[#4c4942] dark:text-[#b8b3a8]"
                         aria-hidden="true"
                       />
                     </span>
@@ -1099,7 +1099,7 @@ export function CivicLookupPortal({
                   {sittingFederalIds.length >= 2 && (
                     <Link
                       href={`/votes?o=${encodeURIComponent(compareFederalParam)}`}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] px-3 py-1 text-xs font-semibold text-[#1a1916] dark:text-[#e7e4dc] transition-colors"
                     >
                       <GitCompareArrows
                         className="h-3.5 w-3.5"
@@ -1207,7 +1207,7 @@ export function CivicLookupPortal({
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
                               <Scale
-                                className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-400"
+                                className="h-3.5 w-3.5 text-[#4c4942] dark:text-[#b8b3a8]"
                                 aria-hidden="true"
                               />
                               <span>
@@ -1223,7 +1223,7 @@ export function CivicLookupPortal({
                               type="button"
                               aria-expanded={scotusExpanded}
                               onClick={() => setShowScotus((prev) => !prev)}
-                              className="inline-flex items-center gap-1 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#faf8f4] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#faf8f4] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#1a1916] dark:text-[#e7e4dc] transition-colors cursor-pointer"
                             >
                               {scotusExpanded ? (
                                 <>
@@ -1274,7 +1274,7 @@ export function CivicLookupPortal({
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
                               <Scale
-                                className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-400"
+                                className="h-3.5 w-3.5 text-[#4c4942] dark:text-[#b8b3a8]"
                                 aria-hidden="true"
                               />
                               <span>
@@ -1294,7 +1294,7 @@ export function CivicLookupPortal({
                               onClick={() =>
                                 setShowCircuitCourt((prev) => !prev)
                               }
-                              className="inline-flex items-center gap-1 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#faf8f4] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#faf8f4] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#1a1916] dark:text-[#e7e4dc] transition-colors cursor-pointer"
                             >
                               {circuitExpanded ? (
                                 <>
@@ -1352,9 +1352,9 @@ export function CivicLookupPortal({
           {showState && (
             <div className="space-y-5">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/10 border border-[#b6d8da] dark:border-amber-500/25">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#f3efe7] dark:bg-[#1c1b18] border border-[#ddd6c8] dark:border-[#2b2924]">
                   <Landmark
-                    className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-300"
+                    className="h-3.5 w-3.5 text-[#4c4942] dark:text-[#b8b3a8]"
                     aria-hidden="true"
                   />
                 </span>
@@ -1664,9 +1664,9 @@ export function CivicLookupPortal({
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/10 border border-[#b6d8da] dark:border-amber-500/25">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#f3efe7] dark:bg-[#1c1b18] border border-[#ddd6c8] dark:border-[#2b2924]">
                       <Building2
-                        className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-300"
+                        className="h-3.5 w-3.5 text-[#4c4942] dark:text-[#b8b3a8]"
                         aria-hidden="true"
                       />
                     </span>

@@ -126,7 +126,7 @@ export function ExpandableActiveBillsList({
           <button
             type="button"
             onClick={() => setExpanded(false)}
-            className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-amber-300 hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline cursor-pointer"
           >
             <span>Show top {initialCount}</span>
             <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -196,7 +196,7 @@ export function ExpandableActiveBillsList({
                     className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       isContactOpen
                         ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200"
-                        : "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6]/75 dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 text-[#0f5257] dark:text-amber-300"
+                        : "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6]/75 dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300"
                     }`}
                   >
                     <MessageSquare className="h-3 w-3" aria-hidden="true" />
@@ -241,7 +241,7 @@ export function ExpandableActiveBillsList({
                     {officePhone && (
                       <a
                         href={`tel:${officePhone.replace(/[^\d+]/g, "")}`}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-white dark:bg-[#141412] hover:bg-[#edf6f6] dark:hover:bg-amber-500/15 px-2.5 py-1.5 font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-white dark:bg-[#141412] hover:bg-[#edf6f6] dark:hover:bg-amber-500/15 px-2.5 py-1.5 font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 transition-colors"
                       >
                         <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Call {officePhone}</span>
@@ -295,7 +295,7 @@ export function ExpandableActiveBillsList({
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 transition-colors cursor-pointer"
         >
           {expanded ? (
             <>

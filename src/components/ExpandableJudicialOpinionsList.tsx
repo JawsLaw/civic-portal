@@ -53,7 +53,7 @@ export function ExpandableJudicialOpinionsList({
           <button
             type="button"
             onClick={() => setExpanded(false)}
-            className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-amber-300 hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline cursor-pointer"
           >
             <span>Show top {initialCount}</span>
             <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -112,7 +112,7 @@ export function ExpandableJudicialOpinionsList({
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 transition-colors cursor-pointer"
         >
           {expanded ? (
             <>

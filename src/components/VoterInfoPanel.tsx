@@ -49,7 +49,7 @@ function LocationGroup({
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0f5257] dark:text-amber-300 hover:underline shrink-0"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline shrink-0"
               >
                 <MapPin className="h-3 w-3" aria-hidden="true" />
                 <span>Map</span>
@@ -127,12 +127,12 @@ export function VoterInfoPanel({ voterPortal }: VoterInfoPanelProps) {
   };
 
   return (
-    <div className="rounded-lg border border-[#b6d8da] dark:border-amber-500/30 bg-[#edf6f6]/75 dark:bg-amber-500/[0.06] overflow-hidden text-xs max-w-full">
+    <div className="rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/65 dark:bg-[#141412] overflow-hidden text-xs max-w-full">
       {/* Compact bar (stacks cleanly on mobile) */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 px-3.5 sm:px-4 py-3 sm:py-2.5">
         <div className="flex items-start sm:items-center gap-2 text-[#4c4942] dark:text-[#b8b3a8] min-w-0">
           <Vote
-            className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0"
+            className="h-4 w-4 text-[#0f5257] dark:text-[#b8b3a8] shrink-0 mt-0.5 sm:mt-0"
             aria-hidden="true"
           />
           <span className="leading-snug break-words">
@@ -161,10 +161,10 @@ export function VoterInfoPanel({ voterPortal }: VoterInfoPanelProps) {
             href={voterPortal.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:bg-[#faf8f4] dark:hover:bg-[#1c1b18] px-3 py-2 sm:py-1 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors w-full sm:w-auto text-center break-words"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#faf8f4] dark:hover:bg-[#24221e] px-3 py-2 sm:py-1 text-xs font-medium text-[#1a1916] dark:text-[#e7e4dc] transition-colors w-full sm:w-auto text-center break-words"
           >
             <span className="min-w-0 break-words">{voterPortal.agencyName}</span>
-            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <ExternalLink className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -239,7 +239,7 @@ export function VoterInfoPanel({ voterPortal }: VoterInfoPanelProps) {
                       href={voterData.adminLinks.votingLocationFinderUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141418] px-2.5 py-1 text-[11px] font-medium text-[#0f5257] dark:text-amber-300 hover:underline"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141418] px-2.5 py-1 text-[11px] font-medium text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline"
                     >
                       <span>Official Polling Finder</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function VoterInfoPanel({ voterPortal }: VoterInfoPanelProps) {
                       href={voterData.adminLinks.ballotInfoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141418] px-2.5 py-1 text-[11px] font-medium text-[#0f5257] dark:text-amber-300 hover:underline"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141418] px-2.5 py-1 text-[11px] font-medium text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline"
                     >
                       <span>Official Ballot Info</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -295,7 +295,7 @@ export function VoterInfoPanel({ voterPortal }: VoterInfoPanelProps) {
                       <button
                         type="button"
                         onClick={() => setShowAllContests((prev) => !prev)}
-                        className="text-[11px] font-semibold text-[#0f5257] dark:text-amber-300 hover:underline cursor-pointer"
+                        className="text-[11px] font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline cursor-pointer"
                       >
                         {showAllContests
                           ? "Show fewer"
@@ -372,7 +372,7 @@ export function VoterInfoPanel({ voterPortal }: VoterInfoPanelProps) {
                     href={voterPortal.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center sm:justify-start gap-1 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-white dark:bg-[#141412] px-2.5 py-1.5 sm:py-1 text-[11px] font-semibold text-[#0f5257] dark:text-amber-300 hover:bg-[#edf6f6] dark:hover:bg-amber-500/15 break-words"
+                    className="inline-flex items-center justify-center sm:justify-start gap-1 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-white dark:bg-[#141412] px-2.5 py-1.5 sm:py-1 text-[11px] font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:bg-[#edf6f6] dark:hover:bg-amber-500/15 break-words"
                   >
                     <span>{voterPortal.agencyName}</span>
                     <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />

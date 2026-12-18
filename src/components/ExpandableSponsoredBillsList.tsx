@@ -64,7 +64,7 @@ export function ExpandableSponsoredBillsList({
                         <span
                           className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                             isLeader
-                              ? "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 text-[#0f5257] dark:text-amber-300"
+                              ? "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300"
                               : "border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-300"
                           }`}
                         >
@@ -135,7 +135,7 @@ export function ExpandableSponsoredBillsList({
                       href={bill.source_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline underline-offset-2 shrink-0"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline underline-offset-2 shrink-0"
                     >
                       <span>Bill Text</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />

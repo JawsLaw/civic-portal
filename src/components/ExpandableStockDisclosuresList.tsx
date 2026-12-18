@@ -86,7 +86,7 @@ export function ExpandableStockDisclosuresList({
                     href={item.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#0f5257] dark:text-amber-300 hover:underline underline-offset-2"
+                    className="inline-flex items-center gap-1 font-medium text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline underline-offset-2"
                   >
                     <span>Official PDF</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />

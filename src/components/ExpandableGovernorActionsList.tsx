@@ -22,7 +22,7 @@ const ACTION_BADGE_STYLES: Record<
   became_law: {
     label: "Enacted",
     className:
-      "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 text-[#0f5257] dark:text-amber-300",
+      "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300",
   },
   vetoed: {
     label: "Vetoed",
@@ -159,7 +159,7 @@ export function ExpandableGovernorActionsList({
                       href={act.source_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline"
                     >
                       <span>Bill record</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />

@@ -364,7 +364,7 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
 
         <Link
           href={detailHref}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f5257] dark:text-amber-400 hover:underline underline-offset-2 shrink-0 ml-auto"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f5257] dark:text-[#e7e4dc] hover:text-[#0b3f43] dark:hover:text-amber-300 hover:underline underline-offset-2 shrink-0 ml-auto transition-colors"
         >
           <span>Full Profile</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

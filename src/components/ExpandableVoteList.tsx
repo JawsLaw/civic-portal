@@ -129,7 +129,7 @@ export function ExpandableVoteList({
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href={billHref}
-                  className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-amber-300 hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline"
                 >
                   <span>Full roll-call breakdown</span>
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
