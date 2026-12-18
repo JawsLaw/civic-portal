@@ -287,18 +287,25 @@ export default async function OfficialDetailPage({
           </div>
 
           <div className="flex flex-col items-start sm:items-end gap-2">
-            {official.website_url && (
-              <a
-                href={official.website_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2 text-xs font-semibold text-white dark:text-neutral-950 transition-colors shadow-sm"
-              >
-                <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Official Government Page</span>
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <OfficialBioSection
+                bio={bio}
+                officialName={official.full_name}
+                roleTitle={official.role_title}
+              />
+              {official.website_url && (
+                <a
+                  href={official.website_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2 text-xs font-semibold text-white dark:text-neutral-950 transition-colors shadow-sm"
+                >
+                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Official Government Page</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
+            </div>
             <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400">
               <Clock
                 className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500"
@@ -488,9 +495,6 @@ export default async function OfficialDetailPage({
               </div>
             )}
         </div>
-
-        {/* Neutral Biography, Education & Prior Public Service */}
-        <OfficialBioSection bio={bio} />
 
         {/* Areas, Map & ZIP Codes Represented */}
         {coverageSummary && (
