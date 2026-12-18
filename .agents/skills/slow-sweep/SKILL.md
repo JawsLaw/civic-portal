@@ -48,6 +48,7 @@ Audit all user-facing descriptions so they match what the site actually does tod
 ### Pillar 3: Database Integrity, Outliers & Least-Privilege Grants
 Run read-only SQL checks on Neon Staging (`br-proud-lab-av9qpkb7`) and Production (`br-twilight-feather-avvrxske`):
 - Check for missing `term_start`, `appointed_by` (for appointed roles), duplicate officials per jurisdiction, or stale expired terms.
+- Scan `elections.candidate_name` and `officials.full_name` for stray parser/wikitext markup (`[\{\}\[\]\|]`).
 - Check `judicial_opinions` / `getChecksAndBalancesFeed()` for noisy non-substantive rows (e.g., `"Petition for Leave to Appeal Denied"` or recusal-only records) and ensure Federal SCOTUS rulings are not truncated by `LIMIT`.
 - Verify `civic_app_web` has `SELECT` on all newly added tables and narrow `INSERT/UPDATE` ONLY on `daily_traffic_counts`, `prealpha_feedback`, and `prealpha_error_logs`.
 - Confirm Staging vs. Production data parity (and list any ingest scripts required on Production during promotion).
@@ -59,6 +60,7 @@ Run read-only SQL checks on Neon Staging (`br-proud-lab-av9qpkb7`) and Productio
 
 ### Pillar 5: UI, Dark Mode & Mobile Real-Estate Review
 - Scan `src/` for invalid Tailwind v3 opacity classes (e.g., `/12`, `/8`) that silently drop in dark mode.
+- Verify multi-segment data visualizations (e.g., FEC breakdown bar), legislative stage badges, and Nonpartisan/party pills maintain distinct semantic colors rather than colliding with the global accent.
 - Check modals/popovers rendered inside `overflow-hidden` ancestors use `createPortal(..., document.body)`.
 - Check mobile real estate: large secondary sections (bios, external primary sources, ZIP lists, court benches) remain cleanly collapsed or tucked behind buttons/drawers by default.
 
