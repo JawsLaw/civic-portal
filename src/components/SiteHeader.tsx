@@ -126,23 +126,23 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-30 bg-white/90 dark:bg-[#060607]/85 backdrop-blur-md border-b border-slate-200 dark:border-neutral-800/90 transition-transform duration-200 ease-out will-change-transform md:translate-y-0 ${
+      className={`sticky top-0 z-30 bg-white/95 dark:bg-[#141412]/95 backdrop-blur-md border-b border-[#ddd6c8] dark:border-[#2b2924] transition-transform duration-200 ease-out will-change-transform md:translate-y-0 ${
         hiddenOnMobile && !pinned ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-slate-900 dark:text-neutral-100 hover:text-slate-700 dark:hover:text-white transition-colors group shrink-0"
+          className="flex items-center gap-2.5 text-[#1a1916] dark:text-[#f5f3ee] hover:opacity-90 transition-opacity group shrink-0"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-teal-600 to-emerald-600 dark:from-teal-500/20 dark:to-emerald-500/10 dark:border dark:border-teal-500/35 text-white dark:text-teal-300 shadow-sm">
-            <Landmark className="h-5 w-5" aria-hidden="true" />
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#edf6f6] dark:bg-amber-500/15 border border-[#b6d8da] dark:border-amber-500/35 text-[#0f5257] dark:text-amber-400 shadow-sm">
+            <Landmark className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <span className="block text-base font-semibold tracking-tight leading-tight">
+            <span className="block text-[15px] font-semibold tracking-tight leading-tight">
               Civic Lookup Portal
             </span>
-            <span className="block text-xs text-slate-600 dark:text-neutral-400">
+            <span className="block text-[11px] text-[#6f6a60] dark:text-[#9c968b]">
               Nonpartisan Public Official Records ·{" "}
               {prealphaLoggingEnabled ? "Alpha Release" : "Local Mode"}
             </span>
@@ -153,37 +153,37 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
           <OfficialSearchAutocomplete />
           <Link
             href="/votes"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 hover:bg-teal-50/70 dark:hover:bg-teal-500/10 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-neutral-200 transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/15 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors shrink-0"
           >
             <GitCompareArrows
-              className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
+              className="h-3.5 w-3.5"
               aria-hidden="true"
             />
             <span>Votes &amp; Checks</span>
           </Link>
           <Link
             href="/updates"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/90 dark:border-amber-400/40 bg-amber-50 dark:bg-amber-400/10 hover:border-amber-400 dark:hover:border-amber-400/65 hover:bg-amber-100/90 dark:hover:bg-amber-400/20 px-3 py-1.5 text-xs font-semibold text-amber-950 dark:text-amber-200 transition-colors shrink-0 shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-[#4c4942] dark:text-[#b8b3a8] hover:text-[#1a1916] dark:hover:text-[#f5f3ee] hover:bg-[#f3efe7] dark:hover:bg-[#1c1b18] transition-colors shrink-0"
           >
             <span
               className="h-1.5 w-1.5 rounded-full bg-amber-500 dark:bg-amber-400 shrink-0"
               aria-hidden="true"
             />
             <ListChecks
-              className="h-3.5 w-3.5 text-amber-700 dark:text-amber-300"
+              className="h-3.5 w-3.5 opacity-75"
               aria-hidden="true"
             />
             <span>Updates</span>
           </Link>
           <Link
             href="/privacy"
-            className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/80 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 px-2.5 py-1 text-xs font-medium text-emerald-800 dark:text-emerald-300 transition-colors shrink-0"
+            className="hidden lg:inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-[#4c4942] dark:text-[#b8b3a8] hover:text-[#1a1916] dark:hover:text-[#f5f3ee] hover:bg-[#f3efe7] dark:hover:bg-[#1c1b18] transition-colors shrink-0"
           >
             <ShieldCheck
-              className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
+              className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
               aria-hidden="true"
             />
-            <span>Zero Data Retained</span>
+            <span>Privacy</span>
           </Link>
           <button
             type="button"
@@ -199,10 +199,10 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
                 ? "Header pinned (tap to auto-hide on scroll)"
                 : "Auto-hides on scroll (tap to pin)"
             }
-            className={`md:hidden inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors shrink-0 ${
+            className={`md:hidden inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors shrink-0 ${
               pinned
-                ? "border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300"
-                : "border-transparent text-slate-400 dark:text-neutral-500 hover:text-slate-700 dark:hover:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-800/70"
+                ? "border-[#b6d8da] dark:border-amber-500/40 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-300"
+                : "border-transparent text-[#6f6a60] dark:text-[#9c968b] hover:text-[#1a1916] dark:hover:text-[#f5f3ee] hover:bg-[#f3efe7] dark:hover:bg-[#1c1b18]"
             }`}
           >
             <Pin

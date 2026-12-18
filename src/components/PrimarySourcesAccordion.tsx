@@ -37,7 +37,7 @@ export function PrimarySourcesAccordion({
   return (
     <section
       id="disclosures"
-      className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl overflow-hidden"
+      className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg overflow-hidden"
     >
       <button
         type="button"

@@ -89,7 +89,7 @@ export default function PrivacyPage() {
         </Link>
       </div>
 
-      <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 shadow-sm space-y-4">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Zero User Data Retained or Sold</span>
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 space-y-2">
+        <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Lock
               className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 space-y-2">
+        <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Server
               className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 space-y-2">
+        <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Database
               className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
@@ -156,7 +156,7 @@ export default function PrivacyPage() {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 space-y-2">
+        <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Scale
               className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 shadow-sm space-y-4">
+      <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 shadow-sm space-y-4">
         <h2 className="text-base font-semibold text-slate-900 dark:text-neutral-100">
           Public Data Sources &amp; Methodology
         </h2>

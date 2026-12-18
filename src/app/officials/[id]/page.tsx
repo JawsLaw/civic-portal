@@ -298,11 +298,11 @@ export default async function OfficialDetailPage({
                   href={official.website_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2 text-xs font-semibold text-white dark:text-neutral-950 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] px-3.5 py-2 text-xs font-semibold text-[#1a1916] dark:text-[#f5f3ee] transition-colors shadow-sm"
                 >
-                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Official Government Page</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  <Globe className="h-3.5 w-3.5 text-[#6f6a60] dark:text-[#9c968b]" aria-hidden="true" />
+                  <span>Official Website</span>
+                  <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -358,7 +358,7 @@ export default async function OfficialDetailPage({
             return contactCount > 0 ? (
               <div className={`grid grid-cols-1 ${gridCols} gap-3`}>
                 {official.office_phone && (
-                  <div className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-slate-50/70 dark:bg-[#141416] p-3.5">
+                  <div className="rounded-md border border-[#eae4d9] dark:border-[#24221d] bg-[#f3efe7]/70 dark:bg-[#1c1b18] p-3.5">
                     <span className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400 mb-1">
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                       Office Phone
@@ -373,7 +373,7 @@ export default async function OfficialDetailPage({
                 )}
 
                 {official.website_url && (
-                  <div className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-slate-50/70 dark:bg-[#141416] p-3.5">
+                  <div className="rounded-md border border-[#eae4d9] dark:border-[#24221d] bg-[#f3efe7]/70 dark:bg-[#1c1b18] p-3.5">
                     <span className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400 mb-1">
                       <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                       Official Website
@@ -394,7 +394,7 @@ export default async function OfficialDetailPage({
                 )}
 
                 {hasDistinctForm && official.email_or_form && (
-                  <div className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-slate-50/70 dark:bg-[#141416] p-3.5">
+                  <div className="rounded-md border border-[#eae4d9] dark:border-[#24221d] bg-[#f3efe7]/70 dark:bg-[#1c1b18] p-3.5">
                     <span className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400 mb-1">
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       Email / Contact Form
@@ -427,7 +427,7 @@ export default async function OfficialDetailPage({
           })()}
 
           {official.office_address && (
-            <div className="mt-3 rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-slate-50/70 dark:bg-[#141416] p-3.5">
+            <div className="mt-3 rounded-md border border-[#eae4d9] dark:border-[#24221d] bg-[#f3efe7]/70 dark:bg-[#1c1b18] p-3.5">
               <span className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400 mb-1">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Official Office Mailing Address
@@ -528,7 +528,7 @@ export default async function OfficialDetailPage({
         {(official.selection_method !== "appointed" || campaignFinance.length > 0) && (
           <a
             href="#campaign-finance"
-            className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50/70 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1.5 font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
           >
             <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Campaign Finance &amp; Donors</span>
@@ -574,7 +574,7 @@ export default async function OfficialDetailPage({
         {activeBills.length > 0 && (
           <a
             href="#upcoming-legislation"
-            className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50/70 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1.5 font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Upcoming Bills ({activeBills.length})</span>
@@ -602,7 +602,7 @@ export default async function OfficialDetailPage({
       {official.selection_method === "appointed" && pastElectionRaces.length === 0 ? (
         <section
           id="elections"
-          className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 flex items-start gap-3"
+          className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 flex items-start gap-3"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] shrink-0 mt-0.5">
             <UserCheck
@@ -632,7 +632,7 @@ export default async function OfficialDetailPage({
         className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6"
       >
         {/* Next Potential Election / Selection Method */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 space-y-4">
+        <div className="lg:col-span-5 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 dark:border-neutral-800 pb-3">
             {official.selection_method === "appointed" ? (
               <UserCheck
@@ -756,7 +756,7 @@ export default async function OfficialDetailPage({
             </p>
           )}
           {official.selection_method === "retention" && official.appointed_by && (
-            <div className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-slate-50/70 dark:bg-[#141416] p-3.5 text-xs text-slate-600 dark:text-neutral-300">
+            <div className="rounded-md border border-[#eae4d9] dark:border-[#24221d] bg-[#f3efe7]/70 dark:bg-[#1c1b18] p-3.5 text-xs text-slate-600 dark:text-neutral-300">
               <span className="font-semibold text-slate-900 dark:text-neutral-100">
                 Initial Appointment:
               </span>{" "}
@@ -775,7 +775,7 @@ export default async function OfficialDetailPage({
         </div>
 
         {/* Past Election Performance (Full Race Roster: Opponents, Parties, Incumbent) */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 space-y-5">
+        <div className="lg:col-span-7 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-neutral-800 pb-3">
             <div className="flex items-center gap-2">
               <FileText
@@ -1074,7 +1074,7 @@ export default async function OfficialDetailPage({
         return (
           <section
             id="campaign-finance"
-            className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 space-y-5"
+            className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-neutral-800 pb-4">
               <div className="flex items-center gap-2">
@@ -1346,7 +1346,7 @@ export default async function OfficialDetailPage({
         return (
           <section
             id="campaign-finance"
-            className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 space-y-4"
+            className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-4"
           >
             <div className="flex items-center gap-2 border-b border-slate-200 dark:border-neutral-800 pb-3">
               <Landmark
@@ -1397,7 +1397,7 @@ export default async function OfficialDetailPage({
       {activeBills.length > 0 && (
         <section
           id="upcoming-legislation"
-          className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 space-y-5"
+          className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 pb-4">
             <div className="space-y-1">
@@ -1453,7 +1453,7 @@ export default async function OfficialDetailPage({
       {/* Voting History (Legislators) vs. Neutral Executive / Mayor Note */}
       <section
         id="voting-record"
-        className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 space-y-5"
+        className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 pb-4">
           <div className="flex items-center gap-2">
@@ -1782,7 +1782,7 @@ export default async function OfficialDetailPage({
       {/* Off-Platform Organizing & Community Pointers */}
       <section
         id="community"
-        className="scroll-mt-24 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 space-y-4"
+        className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-4"
       >
         <div className="flex items-center gap-2 border-b border-slate-200 dark:border-neutral-800 pb-3">
           <MessageSquare

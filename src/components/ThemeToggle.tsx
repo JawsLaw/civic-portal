@@ -125,7 +125,7 @@ export function ThemeToggle() {
         aria-expanded={open}
         aria-label={`Appearance theme: ${activeLabel}. Click to change (stored locally in browser only).`}
         title={`Theme: ${activeLabel} (saved locally in browser only)`}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] text-slate-700 dark:text-neutral-200 hover:border-slate-300 dark:hover:border-neutral-500 hover:bg-slate-100 dark:hover:bg-[#1c1c20] transition-colors"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#1c1b18] text-[#4c4942] dark:text-[#f5f3ee] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] transition-colors"
       >
         <ActiveIcon className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -134,7 +134,7 @@ export function ThemeToggle() {
         <div
           role="menu"
           aria-label="Appearance theme"
-          className="absolute right-0 mt-1.5 w-36 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#0e0e11] p-1 shadow-xl z-40"
+          className="absolute right-0 mt-1.5 w-36 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] p-1 shadow-xl z-40"
         >
           {THEME_OPTIONS.map(({ value, label, icon: Icon }) => {
             const selected = activePref === value;
@@ -145,10 +145,10 @@ export function ThemeToggle() {
                 role="menuitemradio"
                 aria-checked={selected}
                 onClick={() => handleSelect(value)}
-                className={`w-full flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`w-full flex items-center justify-between gap-2 rounded px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   selected
-                    ? "bg-slate-100 dark:bg-[#1a1a20] text-slate-950 dark:text-white"
-                    : "text-slate-700 dark:text-neutral-300 hover:bg-slate-50 dark:hover:bg-[#16161b]"
+                    ? "bg-[#f3efe7] dark:bg-[#1c1b18] text-[#1a1916] dark:text-[#f5f3ee]"
+                    : "text-[#4c4942] dark:text-[#b8b3a8] hover:bg-[#faf8f4] dark:hover:bg-[#1c1b18]/70"
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
@@ -157,7 +157,7 @@ export function ThemeToggle() {
                 </span>
                 {selected && (
                   <Check
-                    className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
+                    className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-400"
                     aria-hidden="true"
                   />
                 )}

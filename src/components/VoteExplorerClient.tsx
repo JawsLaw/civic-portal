@@ -402,17 +402,17 @@ export function VoteExplorerClient({
       </div>
 
       {/* Hero + Mode Switcher */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="relative overflow-hidden bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 shadow-sm space-y-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500/80 via-emerald-400/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#0f5257] dark:bg-amber-500/80"
         />
 
-        <div className="space-y-2 max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
+        <div className="space-y-1.5 max-w-3xl">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
             Votes, Bills &amp; Checks Explorer
           </h1>
-          <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
+          <p className="text-sm text-[#4c4942] dark:text-[#b8b3a8] leading-relaxed">
             Inspect congressional roll calls and cross-branch constitutional
             signals using strictly public records. Only public official IDs are
             used in URLs — zero personal data is stored.
@@ -430,29 +430,29 @@ export function VoteExplorerClient({
             role="tab"
             aria-selected={activeTab === "compare"}
             onClick={() => setActiveTab("compare")}
-            className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
+            className={`text-left rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer ${
               activeTab === "compare"
-                ? "border-teal-400 dark:border-teal-500/45 bg-teal-50/80 dark:bg-teal-500/10 shadow-sm"
-                : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
+                ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/10 shadow-sm"
+                : "border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34]"
             }`}
           >
-            <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-neutral-100">
+            <span className="flex items-center gap-1.5 font-semibold text-[#1a1916] dark:text-[#f5f3ee]">
               <GitCompareArrows
                 className={`h-3.5 w-3.5 shrink-0 ${
                   activeTab === "compare"
-                    ? "text-teal-600 dark:text-teal-400"
-                    : "text-slate-500 dark:text-neutral-400"
+                    ? "text-[#0f5257] dark:text-amber-400"
+                    : "text-[#6f6a60] dark:text-[#9c968b]"
                 }`}
                 aria-hidden="true"
               />
               <span>Compare Officials</span>
               {selectedIds.length > 0 && (
-                <span className="rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 text-[10px] tabular-nums">
+                <span className="rounded-full bg-[#0f5257]/15 dark:bg-amber-500/20 text-[#0f5257] dark:text-amber-300 px-1.5 py-0.5 text-[10px] tabular-nums">
                   {selectedIds.length}
                 </span>
               )}
             </span>
-            <span className="block text-slate-600 dark:text-neutral-400 mt-1 leading-snug">
+            <span className="block text-[#4c4942] dark:text-[#b8b3a8] mt-1 leading-snug">
               Line up 2–6 U.S. House &amp; Senate members side-by-side to see
               voting agreement and differences.
             </span>
@@ -463,27 +463,27 @@ export function VoteExplorerClient({
             role="tab"
             aria-selected={activeTab === "bills"}
             onClick={() => setActiveTab("bills")}
-            className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
+            className={`text-left rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer ${
               activeTab === "bills"
-                ? "border-teal-400 dark:border-teal-500/45 bg-teal-50/80 dark:bg-teal-500/10 shadow-sm"
-                : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
+                ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/10 shadow-sm"
+                : "border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34]"
             }`}
           >
-            <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-neutral-100">
+            <span className="flex items-center gap-1.5 font-semibold text-[#1a1916] dark:text-[#f5f3ee]">
               <FileText
                 className={`h-3.5 w-3.5 shrink-0 ${
                   activeTab === "bills"
-                    ? "text-teal-600 dark:text-teal-400"
-                    : "text-slate-500 dark:text-neutral-400"
+                    ? "text-[#0f5257] dark:text-amber-400"
+                    : "text-[#6f6a60] dark:text-[#9c968b]"
                 }`}
                 aria-hidden="true"
               />
               <span>Browse Bills</span>
-              <span className="rounded-full bg-slate-200/80 dark:bg-neutral-800 text-slate-700 dark:text-neutral-300 px-1.5 py-0.5 text-[10px] tabular-nums">
+              <span className="rounded-full bg-[#eae4d9] dark:bg-[#2b2924] text-[#4c4942] dark:text-[#b8b3a8] px-1.5 py-0.5 text-[10px] tabular-nums">
                 {totalBillsCount}
               </span>
             </span>
-            <span className="block text-slate-600 dark:text-neutral-400 mt-1 leading-snug">
+            <span className="block text-[#4c4942] dark:text-[#b8b3a8] mt-1 leading-snug">
               Search 119th Congress roll calls and filter by close margins,
               cross-party votes, or veto overrides.
             </span>
@@ -494,24 +494,24 @@ export function VoteExplorerClient({
             role="tab"
             aria-selected={activeTab === "checks"}
             onClick={() => setActiveTab("checks")}
-            className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
+            className={`text-left rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer ${
               activeTab === "checks"
-                ? "border-teal-400 dark:border-teal-500/45 bg-teal-50/80 dark:bg-teal-500/10 shadow-sm"
-                : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
+                ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/10 shadow-sm"
+                : "border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34]"
             }`}
           >
-            <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-neutral-100">
+            <span className="flex items-center gap-1.5 font-semibold text-[#1a1916] dark:text-[#f5f3ee]">
               <Scale
                 className={`h-3.5 w-3.5 shrink-0 ${
                   activeTab === "checks"
-                    ? "text-teal-600 dark:text-teal-400"
-                    : "text-slate-500 dark:text-neutral-400"
+                    ? "text-[#0f5257] dark:text-amber-400"
+                    : "text-[#6f6a60] dark:text-[#9c968b]"
                 }`}
                 aria-hidden="true"
               />
               <span>Checks &amp; Balances</span>
             </span>
-            <span className="block text-slate-600 dark:text-neutral-400 mt-1 leading-snug">
+            <span className="block text-[#4c4942] dark:text-[#b8b3a8] mt-1 leading-snug">
               Follow procedural signals across branches: razor-thin votes,
               governor vetoes, and split Supreme Court rulings.
             </span>
@@ -523,7 +523,7 @@ export function VoteExplorerClient({
       {activeTab === "compare" && (
         <div className="space-y-6">
           {/* Official Selector Card */}
-          <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+          <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-slate-900 dark:text-neutral-100">
@@ -586,7 +586,7 @@ export function VoteExplorerClient({
                 placeholder={
                   selectedIds.length >= MAX_COMPARE
                     ? `Maximum of ${MAX_COMPARE} officials selected — remove one to add another`
-                    : "Search by name, state (e.g. MA, OR, TX), chamber (House / Senate), or party..."
+                    : "Search by name, state (e.g. MA, OR, TX), chamber (House / Senate), or party…"
                 }
                 className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-60"
               />
@@ -721,7 +721,7 @@ export function VoteExplorerClient({
           {/* Pairwise Factual Agreement Summary */}
           {comparison.officials.length >= 2 &&
             comparison.pairwise_agreement.length > 0 && (
-              <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 space-y-3">
+              <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Sparkles
@@ -791,7 +791,7 @@ export function VoteExplorerClient({
 
           {/* Comparison Matrix Table */}
           {comparison.officials.length > 0 && (
-            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+            <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-4">
                 <div>
                   <h2 className="text-base font-semibold text-slate-900 dark:text-neutral-100 flex items-center gap-2">
@@ -1002,7 +1002,7 @@ export function VoteExplorerClient({
 
       {/* TAB 2: BROWSE RECENT BILLS */}
       {activeTab === "bills" && (
-        <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-5">
+        <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-5">
           <div className="space-y-3 border-b border-slate-100 dark:border-neutral-800 pb-4">
             <p className="text-xs text-slate-500 dark:text-neutral-400 leading-relaxed">
               Open any bill for full chamber tallies, party breakdowns, and individual member votes.{" "}
@@ -1019,7 +1019,7 @@ export function VoteExplorerClient({
                 type="text"
                 value={billQuery}
                 onChange={(e) => setBillQuery(e.target.value)}
-                placeholder="Search bills by number or topic (e.g. H.R., S., defense)..."
+                placeholder="Search bills by number or topic (e.g. H.R., S., defense)…"
                 className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
               />
             </div>
@@ -1156,7 +1156,7 @@ export function VoteExplorerClient({
       {/* TAB 3: CHECKS & BALANCES (PURELY PROCEDURAL CONSTITUTIONAL SIGNALS) */}
       {activeTab === "checks" && (
         <div className="space-y-6">
-          <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+          <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-neutral-100">
@@ -1196,7 +1196,7 @@ export function VoteExplorerClient({
 
           {/* 1. Close-Margin & Veto-Override Congressional Roll Calls */}
           {(checksSubView === "all" || checksSubView === "margins") && (
-            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+            <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-neutral-800 pb-3">
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
@@ -1283,7 +1283,7 @@ export function VoteExplorerClient({
 
           {/* 2. Executive Vetoes Across the States */}
           {(checksSubView === "all" || checksSubView === "vetoes") && (
-            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+            <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-3">
                 <div>
                   <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-neutral-100">
@@ -1363,7 +1363,7 @@ export function VoteExplorerClient({
 
           {/* 3. Split Supreme Court Rulings (Dissents & Concurrences) */}
           {(checksSubView === "all" || checksSubView === "courts") && (
-            <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6 space-y-4">
+            <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-3">
                 <div>
                   <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-neutral-100">

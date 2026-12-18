@@ -63,7 +63,7 @@ export default function UpdatesPage() {
       {/* Completed Suggestions */}
       <section
         aria-labelledby="completed-heading"
-        className="bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-7 space-y-4"
+        className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 pb-3">
           <h2
@@ -110,7 +110,7 @@ export default function UpdatesPage() {
       {/* Deferred Suggestions */}
       <section
         aria-labelledby="deferred-heading"
-        className="bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-7 space-y-4"
+        className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 pb-3">
           <h2

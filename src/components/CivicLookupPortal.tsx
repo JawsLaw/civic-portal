@@ -424,16 +424,16 @@ export function CivicLookupPortal({
   return (
     <div className="space-y-8">
       {/* Lookup Hero / Single Input Card */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#0b0b0d] dark:bg-[radial-gradient(ellipse_at_top,rgba(20,184,166,0.08),transparent_60%)] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="relative overflow-hidden bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 shadow-sm space-y-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-teal-500/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#0f5257] dark:bg-amber-500/80"
         />
-        <div className="space-y-2 max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
+        <div className="space-y-1.5 max-w-3xl">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
             Find Your Federal, State, and Municipal Officials
           </h1>
-          <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
+          <p className="text-sm text-[#4c4942] dark:text-[#b8b3a8] leading-relaxed">
             A nonpartisan public-record lookup built to help voters verify who
             represents them across federal, state, judicial, and local offices —
             inspect district maps, roll-call votes, checks &amp; balances,
@@ -446,14 +446,14 @@ export function CivicLookupPortal({
           <div className="space-y-1.5">
             <label
               htmlFor="civic-lookup-input"
-              className="block text-sm font-semibold text-slate-900 dark:text-neutral-100"
+              className="block text-sm font-semibold text-[#1a1916] dark:text-[#f5f3ee]"
             >
               Enter your ZIP code or street address
             </label>
             <div className="flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
                 <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-neutral-500"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6f6a60] dark:text-[#9c968b]"
                   aria-hidden="true"
                 />
                 <input
@@ -464,18 +464,18 @@ export function CivicLookupPortal({
                   placeholder="e.g., 97209, 97035, or 380 A Ave, Lake Oswego, OR 97035"
                   autoComplete="off"
                   spellCheck={false}
-                  className="w-full rounded-lg border border-slate-300 dark:border-neutral-700/90 bg-white dark:bg-[#050506] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:border-teal-600 dark:focus:border-teal-400 focus:outline-none transition-colors"
+                  className="w-full rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#0c0c0b] pl-10 pr-4 py-2.5 text-base sm:text-sm text-[#1a1916] dark:text-[#f5f3ee] placeholder:text-[#6f6a60] dark:placeholder:text-[#9c968b] focus:border-[#0f5257] dark:focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5257]/30 dark:focus-visible:ring-amber-400/35 transition-colors"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isLoading || !inputValue.trim()}
-                className="rounded-lg bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-5 py-2.5 text-sm font-semibold text-white dark:text-neutral-950 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 shadow-sm"
+                className="rounded-md bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-5 py-2.5 text-sm font-semibold text-white dark:text-[#0c0c0b] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 shadow-sm"
               >
                 {isLoading ? "Looking up…" : "Look Up Officials"}
               </button>
             </div>
-            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-[#6f6a60] dark:text-[#9c968b] leading-relaxed">
               ZIP codes can cross district or city lines and may prompt a quick
               selection. Street addresses narrow matches immediately and are
               never saved.
@@ -484,9 +484,9 @@ export function CivicLookupPortal({
         </form>
 
         {/* Privacy Notice */}
-        <div className="flex items-start gap-2.5 rounded-lg border border-emerald-200/80 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-500/[0.06] px-3.5 py-2.5 text-xs text-emerald-900 dark:text-emerald-200/90">
+        <div className="flex items-start gap-2.5 rounded-md border border-emerald-200/80 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-500/[0.06] px-3.5 py-2 text-xs text-emerald-900 dark:text-emerald-200/90">
           <ShieldCheck
-            className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
+            className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5"
             aria-hidden="true"
           />
           <p>
@@ -496,8 +496,8 @@ export function CivicLookupPortal({
         </div>
 
         {/* Quick Examples */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-600 dark:text-neutral-400">
-          <span className="font-medium text-slate-500 dark:text-neutral-400">
+        <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-[#4c4942] dark:text-[#b8b3a8]">
+          <span className="font-medium text-[#6f6a60] dark:text-[#9c968b]">
             Try an example:
           </span>
           {SAMPLE_ZIPS.map((sample) => (
@@ -508,7 +508,7 @@ export function CivicLookupPortal({
                 setInputValue(sample.zip);
                 void runLookup(sample.zip);
               }}
-              className="rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141416] px-2.5 py-1 text-slate-700 dark:text-neutral-200 hover:bg-slate-100 dark:hover:bg-[#1e1e21] hover:border-slate-300 dark:hover:border-neutral-500 transition-colors"
+              className="rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] px-2.5 py-1 text-[#1a1916] dark:text-[#f5f3ee] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] transition-colors"
             >
               {sample.label}
             </button>
@@ -519,8 +519,8 @@ export function CivicLookupPortal({
             onClick={() => setShowBrowseMap((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
               showBrowseMap
-                ? "border-teal-400 dark:border-teal-500/50 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200"
-                : "border-teal-300 dark:border-teal-500/35 bg-teal-50/70 dark:bg-teal-500/10 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-500/20"
+                ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-300"
+                : "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6]/80 dark:bg-amber-500/10 text-[#0f5257] dark:text-amber-300 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20"
             }`}
           >
             <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -547,19 +547,19 @@ export function CivicLookupPortal({
       {!results && !ambiguousState && !notFoundState && (
         <section
           aria-label="What you can check on Civic Lookup Portal"
-          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          className="grid grid-cols-1 md:grid-cols-3 gap-3"
         >
-          <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] p-5 space-y-2">
-            <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
+          <div className="rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#1a1916] dark:text-[#f5f3ee]">
               <Landmark
-                className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+                className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
                 aria-hidden="true"
               />
               <h2 className="text-sm font-semibold">
                 Verify Who Represents You
               </h2>
             </div>
-            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-[#4c4942] dark:text-[#b8b3a8] leading-relaxed">
               Match your ZIP code, transient street address, or the state &amp;
               county map to your U.S. Senators &amp; Representative, Federal
               Supreme &amp; Circuit Courts, State Executives, Legislators &amp;
@@ -568,27 +568,27 @@ export function CivicLookupPortal({
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] p-5 space-y-2">
-            <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
+          <div className="rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#1a1916] dark:text-[#f5f3ee]">
               <GitCompareArrows
-                className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+                className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
                 aria-hidden="true"
               />
               <h2 className="text-sm font-semibold">
                 Votes &amp; Checks &amp; Balances
               </h2>
             </div>
-            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-[#4c4942] dark:text-[#b8b3a8] leading-relaxed">
               <Link
                 href="/votes"
-                className="font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                className="font-semibold text-[#0f5257] dark:text-amber-400 hover:underline"
               >
                 Compare up to 6 legislators side-by-side
               </Link>{" "}
               across U.S. House and Senate roll calls, or explore{" "}
               <Link
                 href="/votes?tab=checks"
-                className="font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                className="font-semibold text-[#0f5257] dark:text-amber-400 hover:underline"
               >
                 Checks &amp; Balances
               </Link>{" "}
@@ -597,17 +597,17 @@ export function CivicLookupPortal({
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] p-5 space-y-2">
-            <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
+          <div className="rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#1a1916] dark:text-[#f5f3ee]">
               <ShieldCheck
-                className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+                className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
                 aria-hidden="true"
               />
               <h2 className="text-sm font-semibold">
                 Funding, Disclosures &amp; Records
               </h2>
             </div>
-            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-[#4c4942] dark:text-[#b8b3a8] leading-relaxed">
               Inspect past election margins, FEC campaign finance totals &amp;
               top PAC donors, on-site STOCK Act trade filings, Presidential
               Executive Orders, committee assignments, published court opinions,
@@ -810,15 +810,16 @@ export function CivicLookupPortal({
           : null;
 
         return (
-        <section aria-label="Matched public officials" className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-neutral-800 pb-4">
+        <section aria-label="Matched public officials" className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ddd6c8] dark:border-[#2b2924] pb-3.5">
             <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-neutral-100">
+              <h2 className="text-xl font-semibold text-[#1a1916] dark:text-[#f5f3ee]">
                 Public Officials for {results.areaSummary}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
-                Showing {totalOfficials} public officials across Federal, State,
-                and Local levels
+              <p className="text-xs text-[#6f6a60] dark:text-[#9c968b] mt-0.5">
+                Showing {totalOfficials} public officials · Tap any role title with{" "}
+                <strong className="font-semibold text-[#4c4942] dark:text-[#b8b3a8]">?</strong>{" "}
+                for what the office does
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -826,12 +827,12 @@ export function CivicLookupPortal({
                 type="button"
                 onClick={() => void handleCopyShareLink()}
                 title="Copy a privacy-safe shareable link for this area (contains no street address or ZIP)"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-neutral-200 bg-white dark:bg-[#0b0b0c] hover:bg-slate-50 dark:hover:bg-[#16161a] border border-slate-200 dark:border-neutral-700 rounded-md px-3 py-1.5 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1a1916] dark:text-[#f5f3ee] bg-white dark:bg-[#141412] hover:bg-[#f3efe7] dark:hover:bg-[#1c1b18] border border-[#ddd6c8] dark:border-[#2b2924] rounded-md px-3 py-1.5 transition-colors cursor-pointer"
               >
                 {shareCopied ? (
                   <>
                     <Check
-                      className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
+                      className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
                       aria-hidden="true"
                     />
                     <span>Share Link Copied</span>
@@ -839,21 +840,21 @@ export function CivicLookupPortal({
                 ) : (
                   <>
                     <Share2
-                      className="h-3.5 w-3.5 text-slate-500 dark:text-neutral-400"
+                      className="h-3.5 w-3.5 text-[#6f6a60] dark:text-[#9c968b]"
                       aria-hidden="true"
                     />
                     <span>Share Officials</span>
                   </>
                 )}
               </button>
-              <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-neutral-400 bg-white dark:bg-[#0b0b0c] border border-slate-200 dark:border-neutral-800 rounded-md px-3 py-1.5">
+              <div className="inline-flex items-center gap-1.5 text-xs text-[#6f6a60] dark:text-[#9c968b] bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-md px-3 py-1.5">
                 <Clock
-                  className="h-3.5 w-3.5 text-slate-400 dark:text-neutral-500"
+                  className="h-3.5 w-3.5 opacity-75"
                   aria-hidden="true"
                 />
                 <span>
                   Synced:{" "}
-                  <strong className="font-medium text-slate-800 dark:text-neutral-200">
+                  <strong className="font-medium text-[#1a1916] dark:text-[#f5f3ee]">
                     {formatSyncTimestamp(results.lastSyncedAt)}
                   </strong>
                 </span>
@@ -869,20 +870,20 @@ export function CivicLookupPortal({
           )}
 
           {resolvedViaNote && (
-            <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0c] px-4 py-3 text-xs text-slate-700 dark:text-neutral-300">
+            <div className="flex items-start gap-2.5 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] px-4 py-2.5 text-xs text-[#4c4942] dark:text-[#b8b3a8]">
               <ShieldCheck
-                className="h-4 w-4 text-slate-600 dark:text-neutral-400 shrink-0 mt-0.5"
+                className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <p>{resolvedViaNote}</p>
             </div>
           )}
 
-          {/* Results Level Tabs (Federal | State | Local | All) */}
+          {/* Compact 4-Stat Summary Ribbon (acts as unified Government Level Tab Selector) */}
           <div
             role="tablist"
             aria-label="Filter results by government level"
-            className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center gap-1 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-100/90 dark:bg-[#101013] p-1"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2"
           >
             {tabs.map((tab) => {
               const isSelected = effectiveTab === tab.id;
@@ -893,23 +894,25 @@ export function CivicLookupPortal({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleTabSelect(tab.id)}
-                  className={`inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                  className={`text-left rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-white dark:bg-[#1b1b20] text-slate-900 dark:text-neutral-50 shadow-sm border border-slate-200/90 dark:border-neutral-700"
-                      : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-200 border border-transparent"
+                      ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/10 shadow-sm"
+                      : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34]"
                   }`}
                 >
-                  {tab.id === "all" && (
-                    <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  )}
-                  <span>{tab.label}</span>
                   <span
-                    className={`inline-flex items-center justify-center min-w-[1.35rem] rounded-full px-1.5 py-0.5 text-[11px] tabular-nums font-medium ${
+                    className={`flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider ${
                       isSelected
-                        ? "bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300"
-                        : "bg-slate-200/80 dark:bg-neutral-800 text-slate-600 dark:text-neutral-400"
+                        ? "text-[#0f5257] dark:text-amber-300"
+                        : "text-[#6f6a60] dark:text-[#9c968b]"
                     }`}
                   >
+                    {tab.id === "all" && (
+                      <Layers className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{tab.id === "all" ? "All Officials" : tab.label}</span>
+                  </span>
+                  <span className="mt-0.5 block font-mono text-lg font-semibold tabular-nums text-[#1a1916] dark:text-[#f5f3ee]">
                     {tab.count}
                   </span>
                 </button>
@@ -933,18 +936,18 @@ export function CivicLookupPortal({
                     role="tab"
                     aria-selected={isSubSelected}
                     onClick={() => handleAllBranchTabSelect(sub.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                       isSubSelected
-                        ? "border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200 font-semibold"
-                        : "border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-400 hover:border-slate-300 dark:hover:border-neutral-700 hover:text-slate-900 dark:hover:text-neutral-200"
+                        ? "border-[#b6d8da] dark:border-amber-500/40 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200 font-semibold"
+                        : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] text-[#4c4942] dark:text-[#b8b3a8] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34] hover:text-[#1a1916] dark:hover:text-[#f5f3ee]"
                     }`}
                   >
                     <span>{sub.label}</span>
                     <span
                       className={`tabular-nums text-[11px] ${
                         isSubSelected
-                          ? "text-teal-700 dark:text-teal-300"
-                          : "text-slate-400 dark:text-neutral-500"
+                          ? "text-[#0f5257] dark:text-amber-300"
+                          : "text-[#6f6a60] dark:text-[#9c968b]"
                       }`}
                     >
                       {sub.count}
@@ -1085,7 +1088,7 @@ export function CivicLookupPortal({
                   <div className="flex items-center gap-2">
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-teal-50 dark:bg-teal-500/10 border border-teal-200/80 dark:border-teal-500/25">
                       <Landmark
-                        className="h-3.5 w-3.5 text-teal-700 dark:text-teal-300"
+                        className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-300"
                         aria-hidden="true"
                       />
                     </span>
@@ -1096,7 +1099,7 @@ export function CivicLookupPortal({
                   {sittingFederalIds.length >= 2 && (
                     <Link
                       href={`/votes?o=${encodeURIComponent(compareFederalParam)}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
                     >
                       <GitCompareArrows
                         className="h-3.5 w-3.5"
@@ -1127,15 +1130,15 @@ export function CivicLookupPortal({
                               onClick={() => handleFederalSubTabSelect(sub.id)}
                               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                                 isSubSelected
-                                  ? "border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200 font-semibold"
-                                  : "border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-400 hover:border-slate-300 dark:hover:border-neutral-700 hover:text-slate-900 dark:hover:text-neutral-200"
+                                  ? "border-[#b6d8da] dark:border-amber-500/40 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200 font-semibold"
+                                  : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] text-[#4c4942] dark:text-[#b8b3a8] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34] hover:text-[#1a1916] dark:hover:text-[#f5f3ee]"
                               }`}
                             >
                               <span>{sub.label}</span>
                               <span
                                 className={`tabular-nums text-[11px] ${
                                   isSubSelected
-                                    ? "text-teal-700 dark:text-teal-300"
+                                    ? "text-[#0f5257] dark:text-amber-300"
                                     : "text-slate-400 dark:text-neutral-500"
                                 }`}
                               >
@@ -1152,7 +1155,7 @@ export function CivicLookupPortal({
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                           Your U.S. Congressional Delegation ({federalCongress.length})
                         </h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {federalCongress.map((official) => (
                             <OfficialCard
                               key={official.id}
@@ -1180,7 +1183,7 @@ export function CivicLookupPortal({
                             Nationwide · Applies to all U.S. addresses
                           </span>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {federalExecutive.map((official) => (
                             <OfficialCard
                               key={official.id}
@@ -1200,7 +1203,7 @@ export function CivicLookupPortal({
                             : ""
                         }`}
                       >
-                        <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#141412] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
                               <Scale
@@ -1220,7 +1223,7 @@ export function CivicLookupPortal({
                               type="button"
                               aria-expanded={scotusExpanded}
                               onClick={() => setShowScotus((prev) => !prev)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:bg-slate-50 dark:hover:bg-[#222228] px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#faf8f4] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
                             >
                               {scotusExpanded ? (
                                 <>
@@ -1246,7 +1249,7 @@ export function CivicLookupPortal({
                         </div>
 
                         {scotusExpanded && (
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {federalCourt.map((official) => (
                               <OfficialCard
                                 key={official.id}
@@ -1267,7 +1270,7 @@ export function CivicLookupPortal({
                             : ""
                         }`}
                       >
-                        <div className="rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#141412] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-neutral-200">
                               <Scale
@@ -1291,7 +1294,7 @@ export function CivicLookupPortal({
                               onClick={() =>
                                 setShowCircuitCourt((prev) => !prev)
                               }
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:bg-slate-50 dark:hover:bg-[#222228] px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#faf8f4] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
                             >
                               {circuitExpanded ? (
                                 <>
@@ -1317,7 +1320,7 @@ export function CivicLookupPortal({
                         </div>
 
                         {circuitExpanded && (
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {federalCircuitCourt.map((official) => (
                               <OfficialCard
                                 key={official.id}
@@ -1331,7 +1334,7 @@ export function CivicLookupPortal({
                     )}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {results.groups.federal.map((official) => (
                       <OfficialCard
                         key={official.id}
@@ -1368,7 +1371,7 @@ export function CivicLookupPortal({
 
                 if (subGroupCount <= 1) {
                   return (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {results.groups.state.map((official) => (
                         <OfficialCard
                           key={official.id}
@@ -1482,7 +1485,7 @@ export function CivicLookupPortal({
                               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                                 isSubSelected
                                   ? "border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/15 text-amber-900 dark:text-amber-200 font-semibold"
-                                  : "border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-400 hover:border-slate-300 dark:hover:border-neutral-700 hover:text-slate-900 dark:hover:text-neutral-200"
+                                  : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] text-[#4c4942] dark:text-[#b8b3a8] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34] hover:text-[#1a1916] dark:hover:text-[#f5f3ee]"
                               }`}
                             >
                               <span>{sub.label}</span>
@@ -1506,7 +1509,7 @@ export function CivicLookupPortal({
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                           Statewide Executive Officers ({stateExecutives.length})
                         </h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {stateExecutives.map((official) => (
                             <OfficialCard
                               key={official.id}
@@ -1523,7 +1526,7 @@ export function CivicLookupPortal({
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                           State Legislature ({stateLegislature.length})
                         </h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {stateLegislature.map((official) => (
                             <OfficialCard
                               key={official.id}
@@ -1561,7 +1564,7 @@ export function CivicLookupPortal({
                                 onClick={() =>
                                   setShowAllJustices((prev) => !prev)
                                 }
-                                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141416] hover:bg-slate-50 dark:hover:bg-[#1c1c21] px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141416] hover:bg-slate-50 dark:hover:bg-[#1c1c21] px-2.5 py-1 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
                               >
                                 {justicesExpanded ? (
                                   <>
@@ -1587,7 +1590,7 @@ export function CivicLookupPortal({
                             )}
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {visibleJustices.map((official) => (
                             <OfficialCard
                               key={official.id}
@@ -1695,7 +1698,7 @@ export function CivicLookupPortal({
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                             isSubSelected
                               ? "border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 font-semibold"
-                              : "border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-400 hover:border-slate-300 dark:hover:border-neutral-700 hover:text-slate-900 dark:hover:text-neutral-200"
+                              : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] text-[#4c4942] dark:text-[#b8b3a8] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34] hover:text-[#1a1916] dark:hover:text-[#f5f3ee]"
                           }`}
                         >
                           <span>{sub.label}</span>
@@ -1722,7 +1725,7 @@ export function CivicLookupPortal({
                           <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                             City / Municipal ({cityOfficials.length})
                           </h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {cityOfficials.map((official) => (
                               <OfficialCard
                                 key={official.id}
@@ -1739,7 +1742,7 @@ export function CivicLookupPortal({
                           <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
                             County Leadership ({countyOfficials.length})
                           </h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {countyOfficials.map((official) => (
                               <OfficialCard
                                 key={official.id}
@@ -1752,7 +1755,7 @@ export function CivicLookupPortal({
                       )}
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {results.groups.municipal.map((official) => (
                         <OfficialCard
                           key={official.id}

@@ -214,7 +214,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
       </div>
 
       {/* Bill Header */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 sm:p-8 shadow-sm space-y-5">
+      <section className="relative overflow-hidden bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 shadow-sm space-y-5">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500/80 via-emerald-400/40 to-transparent"
@@ -363,7 +363,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
           return (
             <div
               key={chamber.roll_call_id}
-              className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 space-y-5"
+              className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 space-y-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 dark:border-neutral-800 pb-4">
                 <div>
@@ -526,7 +526,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
       </section>
 
       {/* Filterable Full Member Roll Call */}
-      <section className="bg-white dark:bg-[#0b0b0d] border border-slate-200 dark:border-neutral-800 rounded-xl p-6 space-y-5">
+      <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-4">
           <div>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
@@ -584,7 +584,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
               type="text"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Filter by member name or district..."
+              placeholder="Filter by member name or district…"
               className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
             />
           </div>

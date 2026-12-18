@@ -2,50 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Native light/dark advertisement prevents browser dark-mode extensions from applying forced filters */
+/* Compact Editorial Theme Tokens: Archival Paper + Deep Civic Teal (Light) & Warm Obsidian + Amber (Dark) */
 :root {
   color-scheme: light dark;
-  --surface-canvas: #f7f7f5;
+  --surface-canvas: #faf8f4;
   --surface-card: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --text-primary: #141c24;
-  --text-secondary: #475569;
-  --focus-ring: #1e293b;
+  --surface-subtle: #f3efe7;
+  --border-subtle: #ddd6c8;
+  --text-primary: #1a1916;
+  --text-secondary: #4c4942;
+  --text-muted: #6f6a60;
+  --accent-primary: #0f5257;
+  --focus-ring: #0f5257;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --surface-canvas: #000000;
-    --surface-card: #0b0b0d;
-    --surface-subtle: #141417;
-    --border-subtle: #242428;
-    --text-primary: #ededed;
-    --text-secondary: #b4b4bd;
-    --focus-ring: #2dd4bf;
+    --surface-canvas: #0c0c0b;
+    --surface-card: #141412;
+    --surface-subtle: #1c1b18;
+    --border-subtle: #2b2924;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b3a8;
+    --text-muted: #9c968b;
+    --accent-primary: #fbbf24;
+    --focus-ring: #fbbf24;
   }
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --surface-canvas: #f7f7f5;
+  --surface-canvas: #faf8f4;
   --surface-card: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --text-primary: #141c24;
-  --text-secondary: #475569;
-  --focus-ring: #0d9488;
+  --surface-subtle: #f3efe7;
+  --border-subtle: #ddd6c8;
+  --text-primary: #1a1916;
+  --text-secondary: #4c4942;
+  --text-muted: #6f6a60;
+  --accent-primary: #0f5257;
+  --focus-ring: #0f5257;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --surface-canvas: #000000;
-  --surface-card: #0b0b0d;
-  --surface-subtle: #141417;
-  --border-subtle: #242428;
-  --text-primary: #ededed;
-  --text-secondary: #a1a1aa;
-  --focus-ring: #2dd4bf;
+  --surface-canvas: #0c0c0b;
+  --surface-card: #141412;
+  --surface-subtle: #1c1b18;
+  --border-subtle: #2b2924;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b3a8;
+  --text-muted: #9c968b;
+  --accent-primary: #fbbf24;
+  --focus-ring: #fbbf24;
 }
 
 @layer base {
@@ -59,6 +67,18 @@
     background-color: var(--surface-canvas);
     color: var(--text-primary);
     @apply antialiased transition-colors duration-150;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  select,
+  summary {
+    touch-action: manipulation;
   }
 
   :focus-visible {

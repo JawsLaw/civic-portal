@@ -46,13 +46,23 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
+        <meta
+          name="theme-color"
+          content="#faf8f4"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#0c0c0b"
+          media="(prefers-color-scheme: dark)"
+        />
         <meta name="darkreader-lock" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen flex flex-col font-sans">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#0f5257] dark:focus:bg-amber-500 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white dark:focus:text-[#0c0c0b] focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
         >
           Skip to main content
         </a>

@@ -224,10 +224,10 @@ export function InteractiveUsMap({
                 aria-label={`${tile.name} (${tile.code})`}
                 aria-pressed={isSelected}
                 onClick={() => void handleSelectState(tile.code)}
-                className={`aspect-square rounded-md border text-[10px] sm:text-xs font-semibold flex items-center justify-center transition-all cursor-pointer select-none ${
+                className={`aspect-square rounded-md border text-[10px] sm:text-xs font-semibold flex items-center justify-center transition-colors cursor-pointer select-none ${
                   isSelected
-                    ? "border-teal-500 bg-teal-600 text-white shadow-sm scale-[1.03]"
-                    : "border-slate-200 dark:border-neutral-700/80 bg-slate-50 dark:bg-[#141418] text-slate-700 dark:text-neutral-200 hover:border-teal-400 dark:hover:border-teal-500/60 hover:bg-teal-50 dark:hover:bg-teal-500/15 hover:text-teal-900 dark:hover:text-teal-200"
+                    ? "border-[#0f5257] dark:border-amber-400 bg-[#0f5257] dark:bg-amber-500 text-white dark:text-[#0c0c0b] shadow-sm"
+                    : "border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] text-[#1a1916] dark:text-[#f5f3ee] hover:border-[#0f5257] dark:hover:border-amber-400/70 hover:bg-[#edf6f6] dark:hover:bg-amber-500/15"
                 }`}
               >
                 {tile.code}
@@ -305,7 +305,7 @@ export function InteractiveUsMap({
                       onChange={(e) => setCountyQuery(e.target.value)}
                       placeholder="Filter counties…"
                       autoComplete="off"
-                      className="w-full rounded-md border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141418] pl-8 pr-2.5 py-1.5 text-base sm:text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:border-teal-500 focus:outline-none"
+                      className="w-full rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] pl-8 pr-2.5 py-1.5 text-base sm:text-xs text-[#1a1916] dark:text-[#f5f3ee] placeholder:text-[#6f6a60] dark:placeholder:text-[#9c968b] focus:border-[#0f5257] dark:focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5257]/30 dark:focus-visible:ring-amber-400/35"
                     />
                   </div>
                 )}

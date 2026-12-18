@@ -187,7 +187,7 @@ export function CoverageAreasCard({
                   onChange={(e) => setZipFilter(e.target.value)}
                   placeholder="Check a ZIP…"
                   aria-label={`Filter ZIP codes represented by ${jurisdictionName}`}
-                  className="w-36 rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#050506] pl-8 pr-2.5 py-1 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:border-teal-500 focus:outline-none"
+                  className="w-36 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#0c0c0b] pl-8 pr-2.5 py-1 text-base sm:text-xs text-[#1a1916] dark:text-[#f5f3ee] placeholder:text-[#6f6a60] dark:placeholder:text-[#9c968b] focus:border-[#0f5257] dark:focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5257]/30 dark:focus-visible:ring-amber-400/35"
                 />
               </div>
             </div>

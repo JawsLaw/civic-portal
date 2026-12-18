@@ -142,14 +142,14 @@ export function OfficialSearchAutocomplete() {
             setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Search official by name..."
+          placeholder="Search official by name…"
           autoComplete="off"
           spellCheck={false}
-          className="w-full rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] pl-8 pr-7 py-1.5 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0b0b0d] focus:border-teal-500 dark:focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-500/25 transition-colors"
+          className="w-full rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7]/70 dark:bg-[#1c1b18] pl-8 pr-7 py-1.5 text-base sm:text-xs text-[#1a1916] dark:text-[#f5f3ee] placeholder:text-[#6f6a60] dark:placeholder:text-[#9c968b] focus:bg-white dark:focus:bg-[#141412] focus:border-[#0f5257] dark:focus:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5257]/30 dark:focus-visible:ring-amber-400/35 transition-colors"
         />
         {loading ? (
           <Loader2
-            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 animate-spin text-teal-600 dark:text-teal-400"
+            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 animate-spin text-[#0f5257] dark:text-amber-400"
             aria-hidden="true"
           />
         ) : query ? (
@@ -173,7 +173,7 @@ export function OfficialSearchAutocomplete() {
         <div
           id={listboxId}
           role="listbox"
-          className="absolute right-0 mt-1.5 w-full sm:w-80 max-h-80 overflow-y-auto rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#0e0e11] shadow-xl z-40 divide-y divide-slate-100 dark:divide-neutral-800/80"
+          className="absolute right-0 mt-1.5 w-full sm:w-80 max-h-80 overflow-y-auto overscroll-contain rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] shadow-xl z-40 divide-y divide-[#eae4d9] dark:divide-[#22201c]"
         >
           {hasDigits ? (
             <p className="px-3.5 py-2.5 text-xs text-slate-500 dark:text-neutral-400">

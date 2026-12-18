@@ -235,7 +235,7 @@ export function PreAlphaFeedbackWidget({
 
   return (
     <div
-      className={`fixed z-50 flex flex-col items-end transition-all duration-300 ease-out ${
+      className={`fixed z-50 flex flex-col items-end transition-[transform,opacity] duration-300 ease-out ${
         isCompact
           ? "bottom-4 right-3 md:bottom-5 md:right-5"
           : "bottom-5 right-5"
@@ -343,7 +343,7 @@ export function PreAlphaFeedbackWidget({
                   onChange={(e) => setMessage(e.target.value)}
                   onPaste={handlePaste}
                   placeholder="Describe a bug, inaccurate data, or idea… (you can also paste a screenshot with Ctrl+V)"
-                  className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#050506] px-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:border-[#0F172A] dark:focus:border-[#FACC15] focus:outline-none resize-none"
+                  className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#0c0c0b] px-3 py-2 text-base sm:text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:border-[#0F172A] dark:focus:border-[#FACC15] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 resize-none"
                 />
               </div>
 
@@ -443,7 +443,7 @@ export function PreAlphaFeedbackWidget({
                 <button
                   type="submit"
                   disabled={status === "submitting" || !message.trim()}
-                  className="rounded-lg bg-[#FACC15] hover:bg-[#FDE047] border-2 border-[#0F172A] px-4 py-1.5 text-xs font-bold text-[#0F172A] shadow-[2px_2px_0_#0F172A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0_#0F172A] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className="rounded-lg bg-[#FACC15] hover:bg-[#FDE047] border-2 border-[#0F172A] px-4 py-1.5 text-xs font-bold text-[#0F172A] shadow-[2px_2px_0_#0F172A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0_#0F172A] disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color]"
                 >
                   {status === "submitting" ? "Sending…" : "Send"}
                 </button>
@@ -463,7 +463,7 @@ export function PreAlphaFeedbackWidget({
         aria-expanded={open}
         aria-label="Open alpha feedback form"
         title="Send anonymous feedback"
-        className={`inline-flex h-[38px] items-center justify-center rounded-[10px_10px_2px_10px] border-2 border-[#0F172A] bg-[#FACC15] hover:bg-[#FDE047] text-xs font-bold text-[#0F172A] shadow-[2px_2px_0_#0F172A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0_#0F172A] transition-all duration-300 ease-out ${
+        className={`inline-flex h-[38px] items-center justify-center rounded-[10px_10px_2px_10px] border-2 border-[#0F172A] bg-[#FACC15] hover:bg-[#FDE047] text-xs font-bold text-[#0F172A] shadow-[2px_2px_0_#0F172A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0_#0F172A] transition-[transform,background-color,padding] duration-300 ease-out ${
           isCompact
             ? "px-2.5 md:px-3.5 opacity-90 hover:opacity-100 md:opacity-100"
             : "px-3.5 opacity-100"
