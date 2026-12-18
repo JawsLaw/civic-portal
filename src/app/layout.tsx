@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PreAlphaErrorReporter } from "@/components/PreAlphaErrorReporter";
 import { PreAlphaFeedbackWidget } from "@/components/PreAlphaFeedbackWidget";
+import { PreviewViewportToggle } from "@/components/PreviewViewportToggle";
 import { getDbMode } from "@/lib/db";
 import { isPreAlphaErrorLoggingEnabled } from "@/lib/prealpha-errors";
 
@@ -41,6 +42,7 @@ export default function RootLayout({
 }>) {
   const dbMode = getDbMode();
   const prealphaLoggingEnabled = isPreAlphaErrorLoggingEnabled();
+  const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -81,6 +83,7 @@ export default function RootLayout({
           prealphaLoggingEnabled={prealphaLoggingEnabled}
         />
         <PreAlphaFeedbackWidget enabled={prealphaLoggingEnabled} />
+        <PreviewViewportToggle isPreviewDeployment={isPreviewDeployment} />
       </body>
     </html>
   );
