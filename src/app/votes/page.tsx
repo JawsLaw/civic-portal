@@ -24,7 +24,7 @@ const getCachedRecentBills = unstable_cache(
 
 const getCachedChecksAndBalances = unstable_cache(
   async () => getChecksAndBalancesFeed(),
-  ["votes-checks-balances-v1"],
+  ["votes-checks-balances-v2"],
   { revalidate: 3600 }
 );
 

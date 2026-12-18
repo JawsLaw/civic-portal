@@ -861,34 +861,56 @@ export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed>
           case_name: string;
           date_filed: string;
           citation: string | null;
-          opinion_type: "dissent" | "concurrence";
+          opinion_type: string;
+          authors_count: number;
+          all_authors: string;
           summary: string | null;
           source_url: string | null;
         }>(
-          `SELECT jo.id, jo.official_id, o.full_name AS justice_name,
+          `WITH split_cases AS (
+             SELECT jo.case_name, jo.date_filed, TRIM(j.state_code) AS state_code,
+                    COUNT(DISTINCT jo.official_id)::int AS authors_count,
+                    STRING_AGG(DISTINCT o.full_name, ', ' ORDER BY o.full_name) AS all_authors,
+                    MIN(jo.id) AS rep_id
+             FROM judicial_opinions jo
+             JOIN officials o ON o.id = jo.official_id
+             JOIN jurisdictions j ON j.id = o.jurisdiction_id
+             WHERE j.category IN ('us_supreme_court', 'state_supreme_court')
+             GROUP BY jo.case_name, jo.date_filed, TRIM(j.state_code)
+             HAVING COUNT(DISTINCT jo.official_id) >= 2
+                OR BOOL_OR(jo.opinion_type IN ('dissent', 'concurrence'))
+                OR BOOL_OR(jo.summary ~* 'dissent|concur|5-4|5–4|6-3|6–3|4-3|4–3')
+           )
+           SELECT jo.id, jo.official_id, o.full_name AS justice_name,
                   j.name AS court_name, TRIM(j.state_code) AS state_code, j.level,
                   jo.case_name, TO_CHAR(jo.date_filed, 'YYYY-MM-DD') AS date_filed,
-                  jo.citation, jo.opinion_type, jo.summary, jo.source_url
-           FROM judicial_opinions jo
+                  jo.citation, jo.opinion_type,
+                  sc.authors_count, sc.all_authors,
+                  jo.summary, jo.source_url
+           FROM split_cases sc
+           JOIN judicial_opinions jo ON jo.id = sc.rep_id
            JOIN officials o ON o.id = jo.official_id
            JOIN jurisdictions j ON j.id = o.jurisdiction_id
-           WHERE jo.opinion_type IN ('dissent', 'concurrence')
-             AND j.category IN ('us_supreme_court', 'state_supreme_court')
            ORDER BY CASE WHEN j.category = 'us_supreme_court' THEN 0 ELSE 1 END,
+                    sc.authors_count DESC,
                     jo.date_filed DESC, jo.id DESC
-           LIMIT 60`
+           LIMIT 50`
         );
         return rows.map((r) => ({
           id: Number(r.id),
           official_id: Number(r.official_id),
-          justice_name: r.justice_name,
+          justice_name: r.all_authors || r.justice_name,
           court_name: r.court_name,
           state_code: r.state_code,
           level: r.level,
           case_name: r.case_name,
           date_filed: r.date_filed,
           citation: r.citation,
-          opinion_type: r.opinion_type,
+          opinion_type:
+            r.opinion_type === "dissent" || r.opinion_type === "concurrence"
+              ? r.opinion_type
+              : "split",
+          opinion_authors_count: Number(r.authors_count) || 1,
           summary: r.summary,
           source_url: r.source_url,
         }));

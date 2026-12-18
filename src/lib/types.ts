@@ -411,7 +411,8 @@ export interface ChecksBalancesSplitRulingItem {
   case_name: string;
   date_filed: string;
   citation: string | null;
-  opinion_type: "dissent" | "concurrence";
+  opinion_type: "dissent" | "concurrence" | "split";
+  opinion_authors_count?: number;
   summary: string | null;
   source_url: string | null;
 }

@@ -1301,13 +1301,19 @@ export function VoteExplorerClient({
                                   : "border-amber-200 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300"
                               }`}
                             >
-                              {sr.opinion_type === "dissent" ? "Dissenting Opinion" : "Concurring Opinion"}
+                              {sr.opinion_type === "dissent"
+                                ? "Dissenting Opinion"
+                                : sr.opinion_type === "concurrence"
+                                  ? "Concurring Opinion"
+                                  : sr.opinion_authors_count && sr.opinion_authors_count >= 2
+                                    ? `Split / ${sr.opinion_authors_count} Separate Opinions`
+                                    : "Divided Opinion"}
                             </span>
                             <Link
                               href={`/officials/${sr.official_id}`}
                               className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
                             >
-                              Justice {sr.justice_name}
+                              {sr.justice_name}
                             </Link>
                             <span className="text-[11px] text-slate-400 dark:text-neutral-500">
                               · {formatShortDate(sr.date_filed)}
