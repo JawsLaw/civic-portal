@@ -388,88 +388,51 @@ export function VoteExplorerClient({
           className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500/80 via-emerald-400/40 to-transparent"
         />
 
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
-              Votes, Bills &amp; Checks Explorer
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
-              Inspect congressional roll calls and cross-branch constitutional
-              signals using strictly public records. Only public official IDs
-              are used in URLs — zero personal data is stored.
-            </p>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Vote Explorer Mode"
-            className="inline-flex shrink-0 self-start rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-100 dark:bg-[#141416] p-1"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "compare"}
-              onClick={() => setActiveTab("compare")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                activeTab === "compare"
-                  ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm"
-                  : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100"
-              }`}
-            >
-              <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Compare Officials</span>
-              {selectedIds.length > 0 && (
-                <span className="rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 text-[10px]">
-                  {selectedIds.length}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "bills"}
-              onClick={() => setActiveTab("bills")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                activeTab === "bills"
-                  ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm"
-                  : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100"
-              }`}
-            >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Browse Bills ({totalBillsCount})</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "checks"}
-              onClick={() => setActiveTab("checks")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                activeTab === "checks"
-                  ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm"
-                  : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100"
-              }`}
-            >
-              <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Checks &amp; Balances</span>
-            </button>
-          </div>
+        <div className="space-y-2 max-w-3xl">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
+            Votes, Bills &amp; Checks Explorer
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
+            Inspect congressional roll calls and cross-branch constitutional
+            signals using strictly public records. Only public official IDs are
+            used in URLs — zero personal data is stored.
+          </p>
         </div>
 
-        {/* Concise guide explaining each of the three sections */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1 text-xs">
+        {/* Unified 3-section tab selector with built-in descriptions */}
+        <div
+          role="tablist"
+          aria-label="Vote Explorer Mode"
+          className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "compare"}
             onClick={() => setActiveTab("compare")}
-            className={`text-left rounded-lg border px-3.5 py-2.5 transition-colors cursor-pointer ${
+            className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
               activeTab === "compare"
-                ? "border-teal-300 dark:border-teal-500/40 bg-teal-50/70 dark:bg-teal-500/10"
+                ? "border-teal-400 dark:border-teal-500/50 bg-teal-50/80 dark:bg-teal-500/12 shadow-sm"
                 : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
             }`}
           >
-            <span className="block font-semibold text-slate-900 dark:text-neutral-100">
-              Compare Officials
+            <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-neutral-100">
+              <GitCompareArrows
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  activeTab === "compare"
+                    ? "text-teal-600 dark:text-teal-400"
+                    : "text-slate-500 dark:text-neutral-400"
+                }`}
+                aria-hidden="true"
+              />
+              <span>Compare Officials</span>
+              {selectedIds.length > 0 && (
+                <span className="rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 text-[10px] tabular-nums">
+                  {selectedIds.length}
+                </span>
+              )}
             </span>
-            <span className="block text-slate-600 dark:text-neutral-400 mt-0.5 leading-snug">
+            <span className="block text-slate-600 dark:text-neutral-400 mt-1 leading-snug">
               Line up 2–6 U.S. House &amp; Senate members side-by-side to see
               voting agreement and differences.
             </span>
@@ -477,17 +440,30 @@ export function VoteExplorerClient({
 
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "bills"}
             onClick={() => setActiveTab("bills")}
-            className={`text-left rounded-lg border px-3.5 py-2.5 transition-colors cursor-pointer ${
+            className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
               activeTab === "bills"
-                ? "border-teal-300 dark:border-teal-500/40 bg-teal-50/70 dark:bg-teal-500/10"
+                ? "border-teal-400 dark:border-teal-500/50 bg-teal-50/80 dark:bg-teal-500/12 shadow-sm"
                 : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
             }`}
           >
-            <span className="block font-semibold text-slate-900 dark:text-neutral-100">
-              Browse Bills
+            <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-neutral-100">
+              <FileText
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  activeTab === "bills"
+                    ? "text-teal-600 dark:text-teal-400"
+                    : "text-slate-500 dark:text-neutral-400"
+                }`}
+                aria-hidden="true"
+              />
+              <span>Browse Bills</span>
+              <span className="rounded-full bg-slate-200/80 dark:bg-neutral-800 text-slate-700 dark:text-neutral-300 px-1.5 py-0.5 text-[10px] tabular-nums">
+                {totalBillsCount}
+              </span>
             </span>
-            <span className="block text-slate-600 dark:text-neutral-400 mt-0.5 leading-snug">
+            <span className="block text-slate-600 dark:text-neutral-400 mt-1 leading-snug">
               Search 119th Congress roll calls and filter by close margins,
               cross-party votes, or veto overrides.
             </span>
@@ -495,17 +471,27 @@ export function VoteExplorerClient({
 
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "checks"}
             onClick={() => setActiveTab("checks")}
-            className={`text-left rounded-lg border px-3.5 py-2.5 transition-colors cursor-pointer ${
+            className={`text-left rounded-lg border px-4 py-3 transition-colors cursor-pointer ${
               activeTab === "checks"
-                ? "border-teal-300 dark:border-teal-500/40 bg-teal-50/70 dark:bg-teal-500/10"
+                ? "border-teal-400 dark:border-teal-500/50 bg-teal-50/80 dark:bg-teal-500/12 shadow-sm"
                 : "border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#111114] hover:border-slate-300 dark:hover:border-neutral-700"
             }`}
           >
-            <span className="block font-semibold text-slate-900 dark:text-neutral-100">
-              Checks &amp; Balances
+            <span className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-neutral-100">
+              <Scale
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  activeTab === "checks"
+                    ? "text-teal-600 dark:text-teal-400"
+                    : "text-slate-500 dark:text-neutral-400"
+                }`}
+                aria-hidden="true"
+              />
+              <span>Checks &amp; Balances</span>
             </span>
-            <span className="block text-slate-600 dark:text-neutral-400 mt-0.5 leading-snug">
+            <span className="block text-slate-600 dark:text-neutral-400 mt-1 leading-snug">
               Follow procedural signals across branches: razor-thin votes,
               governor vetoes, and split Supreme Court rulings.
             </span>
