@@ -1268,7 +1268,7 @@ export function VoteExplorerClient({
                               </span>
                             </div>
                           ))}
-                          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-teal-600" aria-hidden="true" />
+                          <ArrowRight className="h-4 w-4 text-[#6f6a60] dark:text-[#9c968b] group-hover:text-[#0f5257] dark:group-hover:text-amber-400" aria-hidden="true" />
                         </div>
                       </Link>
                     ))}

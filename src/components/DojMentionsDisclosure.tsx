@@ -135,9 +135,9 @@ export function DojMentionsDisclosure({
                 href={mentions.doj_library_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 px-3 py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
               >
-                <span className="rounded bg-teal-700/15 dark:bg-teal-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-900 dark:text-teal-200">
+                <span className="rounded bg-[#0f5257]/15 dark:bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#0f5257] dark:text-amber-200">
                   Official
                 </span>
                 <span>DOJ Epstein Library (justice.gov)</span>

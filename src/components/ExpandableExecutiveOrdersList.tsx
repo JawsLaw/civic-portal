@@ -31,7 +31,7 @@ export function ExpandableExecutiveOrdersList({
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-md border border-teal-200 dark:border-teal-500/30 bg-teal-50 dark:bg-teal-500/10 px-2 py-0.5 text-[11px] font-semibold text-teal-800 dark:text-teal-300">
+                <span className="inline-flex items-center gap-1 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-[#0f5257] dark:text-amber-300">
                   <ScrollText className="h-3 w-3" aria-hidden="true" />
                   <span>
                     {eo.executive_order_number
@@ -49,7 +49,7 @@ export function ExpandableExecutiveOrdersList({
                 href={eo.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline underline-offset-2 shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline underline-offset-2 shrink-0"
               >
                 <span>Federal Register</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />

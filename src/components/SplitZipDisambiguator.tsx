@@ -249,7 +249,7 @@ export function SplitZipDisambiguator({
                   </div>
                 )}
 
-                <span className="inline-flex items-center justify-center rounded-md bg-teal-600 group-hover:bg-teal-700 dark:bg-teal-500 dark:group-hover:bg-teal-400 text-white dark:text-neutral-950 text-xs font-semibold px-3 py-1.5 transition-colors">
+                <span className="inline-flex items-center justify-center rounded-md bg-[#0f5257] group-hover:bg-[#0b3f43] dark:bg-amber-500 dark:group-hover:bg-amber-400 text-white dark:text-[#0c0c0b] text-xs font-semibold px-3 py-1.5 transition-colors">
                   Show officials for this area
                 </span>
               </button>
@@ -295,7 +295,7 @@ export function SplitZipDisambiguator({
           <button
             type="submit"
             disabled={isLoadingAddress || !transientAddress.trim()}
-            className="rounded-md bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
+            className="rounded-md bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-4 py-2 text-sm font-semibold text-white dark:text-[#0c0c0b] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
           >
             {isLoadingAddress ? "Matching…" : "Match exact districts"}
           </button>
@@ -465,7 +465,7 @@ export function SplitZipDisambiguator({
               <button
                 type="button"
                 onClick={handleCustomApply}
-                className="rounded-md bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition-colors"
+                className="rounded-md bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-4 py-2 text-sm font-semibold text-white dark:text-[#0c0c0b] transition-colors"
               >
                 View Selected Representatives
               </button>

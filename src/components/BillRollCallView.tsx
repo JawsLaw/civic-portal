@@ -202,7 +202,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
 
         <Link
           href={compareHref}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-300 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 px-3 py-1.5 text-xs font-semibold text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-500/20 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 transition-colors"
         >
           <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
           <span>
@@ -217,7 +217,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
       <section className="relative overflow-hidden bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 shadow-sm space-y-5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500/80 via-emerald-400/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#0f5257] dark:bg-amber-500/80"
         />
 
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
@@ -227,7 +227,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
                 {bill.bill_number}
               </span>
               {bill.is_cross_chamber ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 px-2.5 py-0.5 text-xs font-semibold text-teal-800 dark:text-teal-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300">
                   <Building2 className="h-3 w-3" aria-hidden="true" />
                   <span>Voted in Both Chambers</span>
                 </span>
@@ -286,11 +286,11 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
 
       {/* Looked-Up Delegation Spotlight (Public Jurisdiction IDs Only) */}
       {delegationVotes.length > 0 && (
-        <section className="bg-white dark:bg-[#0b0b0d] border border-teal-200 dark:border-teal-500/30 rounded-xl p-5 space-y-4">
+        <section className="bg-white dark:bg-[#141412] border border-[#b6d8da] dark:border-amber-500/30 rounded-lg p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Users
-                className="h-4 w-4 text-teal-600 dark:text-teal-400"
+                className="h-4 w-4 text-[#0f5257] dark:text-amber-400"
                 aria-hidden="true"
               />
               <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
@@ -302,7 +302,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
                 href={`/votes?o=${encodeURIComponent(
                   buildOfficialIdsParam(delegationCompareIds)
                 )}`}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f5257] dark:text-amber-300 hover:underline"
               >
                 <span>Compare their full voting records</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -556,7 +556,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
               <div className="inline-flex items-center gap-2">
                 <Link
                   href={compareHref}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-3.5 py-1.5 text-xs font-semibold text-white dark:text-neutral-950 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-3.5 py-1.5 text-xs font-semibold text-white dark:text-[#0c0c0b] transition-colors shadow-sm"
                 >
                   <span>Compare {compareIds.length} Selected</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -585,7 +585,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Filter by member name or district…"
-              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+              className="w-full rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35"
             />
           </div>
 
@@ -594,7 +594,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
               aria-label="Filter by chamber"
               value={selectedChamber}
               onChange={(e) => setSelectedChamber(e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-2 text-xs text-slate-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+              className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-2 text-xs text-slate-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35"
             >
               <option value="all">Both Chambers</option>
               {bill.chambers.map((c) => (
@@ -609,7 +609,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
             aria-label="Filter by state"
             value={selectedState}
             onChange={(e) => setSelectedState(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-2 text-xs text-slate-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-2 text-xs text-slate-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35"
           >
             <option value="all">All States ({stateOptions.length})</option>
             {stateOptions.map((st) => (
@@ -623,7 +623,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
             aria-label="Filter by party"
             value={selectedParty}
             onChange={(e) => setSelectedParty(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-2 text-xs text-slate-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+            className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-2 text-xs text-slate-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-[#0f5257]/35 dark:focus:ring-amber-400/35"
           >
             <option value="all">All Parties</option>
             {partyOptions.map((p) => (
@@ -706,7 +706,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
                         <div className="flex items-center gap-1.5">
                           <Link
                             href={`/officials/${mv.official_id}${officialDetailSuffix}`}
-                            className="font-semibold text-slate-900 dark:text-neutral-100 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                            className="font-semibold text-slate-900 dark:text-neutral-100 hover:text-[#0f5257] dark:hover:text-amber-300 hover:underline"
                           >
                             {mv.full_name}
                           </Link>
@@ -758,7 +758,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
                           onClick={() => toggleCompare(mv.official_id)}
                           className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
                             isSelected
-                              ? "border-teal-500 bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300"
+                              ? "border-[#0f5257] bg-[#edf6f6] dark:border-amber-500/50 dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-300"
                               : maxReached
                                 ? "border-slate-200 dark:border-neutral-800 text-slate-400 dark:text-neutral-600 cursor-not-allowed"
                                 : "border-slate-200 dark:border-neutral-700 text-slate-600 dark:text-neutral-300 hover:border-slate-400 dark:hover:border-neutral-500"

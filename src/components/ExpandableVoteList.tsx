@@ -85,7 +85,7 @@ export function ExpandableVoteList({
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-neutral-400">
                   <Link
                     href={billHref}
-                    className="font-mono font-semibold text-slate-800 dark:text-neutral-200 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                    className="font-mono font-semibold text-slate-800 dark:text-neutral-200 hover:text-[#0f5257] dark:hover:text-amber-300 hover:underline"
                   >
                     {vote.bill_number}
                   </Link>
@@ -97,7 +97,7 @@ export function ExpandableVoteList({
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
                   <Link
                     href={billHref}
-                    className="hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                    className="hover:text-[#0f5257] dark:hover:text-amber-300 hover:underline"
                   >
                     {vote.title}
                   </Link>
@@ -129,7 +129,7 @@ export function ExpandableVoteList({
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href={billHref}
-                  className="inline-flex items-center gap-1 font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-amber-300 hover:underline"
                 >
                   <span>Full roll-call breakdown</span>
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />

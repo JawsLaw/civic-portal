@@ -57,7 +57,7 @@ export function DistrictBoundaryMap({
   if (loading) {
     return (
       <div className="rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-50/70 dark:bg-[#121215] p-6 flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-neutral-400">
-        <Loader2 className="h-4 w-4 animate-spin text-teal-600 dark:text-teal-400" aria-hidden="true" />
+        <Loader2 className="h-4 w-4 animate-spin text-[#0f5257] dark:text-amber-400" aria-hidden="true" />
         <span>Loading official U.S. Census boundary map…</span>
       </div>
     );
@@ -78,7 +78,7 @@ export function DistrictBoundaryMap({
       <div className="px-3.5 py-2.5 border-b border-slate-200/80 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <MapIcon
-            className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400 shrink-0"
+            className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-400 shrink-0"
             aria-hidden="true"
           />
           <span className="text-xs font-semibold text-slate-800 dark:text-neutral-200 truncate">
@@ -96,7 +96,7 @@ export function DistrictBoundaryMap({
             <button
               type="button"
               onClick={() => setZoomed((prev) => !prev)}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:border-teal-400 dark:hover:border-teal-500/50 px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-neutral-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#18181c] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-neutral-200 transition-colors cursor-pointer"
             >
               {zoomed ? (
                 <>
@@ -128,7 +128,7 @@ export function DistrictBoundaryMap({
               fillRule="evenodd"
               className={
                 data.isStatewide
-                  ? "fill-teal-500/25 dark:fill-teal-400/25 stroke-teal-700 dark:stroke-teal-300"
+                  ? "fill-[#0f5257]/25 dark:fill-amber-400/25 stroke-[#0f5257] dark:stroke-amber-300"
                   : "fill-slate-200/80 dark:fill-neutral-800/80 stroke-slate-400 dark:stroke-neutral-600"
               }
               strokeWidth={zoomed ? 1 : 1.2}
@@ -141,7 +141,7 @@ export function DistrictBoundaryMap({
             <path
               d={activeDistrictPath}
               fillRule="evenodd"
-              className="fill-teal-500/45 dark:fill-teal-400/40 stroke-teal-700 dark:stroke-teal-300"
+              className="fill-[#0f5257]/40 dark:fill-amber-400/35 stroke-[#0f5257] dark:stroke-amber-300"
               strokeWidth={zoomed ? 1.8 : 1.5}
               strokeLinejoin="round"
             />
@@ -154,14 +154,14 @@ export function DistrictBoundaryMap({
                 cx={data.centroid.x}
                 cy={data.centroid.y}
                 r={9}
-                className="fill-teal-500/20 stroke-teal-600 dark:stroke-teal-300"
+                className="fill-[#0f5257]/20 dark:fill-amber-400/20 stroke-[#0f5257] dark:stroke-amber-300"
                 strokeWidth={1.5}
               />
               <circle
                 cx={data.centroid.x}
                 cy={data.centroid.y}
                 r={3.2}
-                className="fill-teal-600 dark:fill-teal-300"
+                className="fill-[#0f5257] dark:fill-amber-300"
               />
             </g>
           )}

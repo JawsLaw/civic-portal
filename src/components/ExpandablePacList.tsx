@@ -40,7 +40,7 @@ export function ExpandablePacList({
                     href={pac.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-teal-700 dark:hover:text-teal-300 hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-[#0f5257] dark:hover:text-amber-300 hover:underline"
                   >
                     <span>{pac.committee_name}</span>
                     <ExternalLink

@@ -64,7 +64,7 @@ export function ExpandableSponsoredBillsList({
                         <span
                           className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                             isLeader
-                              ? "border-teal-200 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/10 text-teal-800 dark:text-teal-300"
+                              ? "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 text-[#0f5257] dark:text-amber-300"
                               : "border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-300"
                           }`}
                         >
@@ -87,7 +87,7 @@ export function ExpandableSponsoredBillsList({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Official website for ${c.name} (opens in new tab)`}
-                      className="text-slate-400 hover:text-teal-700 dark:text-neutral-500 dark:hover:text-teal-300 shrink-0 mt-0.5 transition-colors"
+                      className="text-slate-400 hover:text-[#0f5257] dark:text-neutral-500 dark:hover:text-amber-300 shrink-0 mt-0.5 transition-colors"
                     >
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
@@ -135,7 +135,7 @@ export function ExpandableSponsoredBillsList({
                       href={bill.source_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline underline-offset-2 shrink-0"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline underline-offset-2 shrink-0"
                     >
                       <span>Bill Text</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />

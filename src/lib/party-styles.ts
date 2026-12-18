@@ -101,14 +101,14 @@ const CONSTITUTION_TOKENS: PartyStyleTokens = {
 
 const NONPARTISAN_TOKENS: PartyStyleTokens = {
   badge:
-    "border-teal-300 bg-teal-100/80 text-teal-900 dark:border-teal-400/35 dark:bg-teal-500/20 dark:text-teal-200",
-  dot: "bg-teal-600 dark:bg-teal-400",
+    "border-stone-300 bg-stone-100/90 text-stone-800 dark:border-stone-500/35 dark:bg-stone-500/15 dark:text-stone-200",
+  dot: "bg-stone-500 dark:bg-stone-400",
   topBorder:
-    "bg-gradient-to-r from-teal-500/70 via-teal-400/35 to-transparent dark:from-teal-400/60 dark:via-teal-500/20 dark:to-transparent",
+    "bg-gradient-to-r from-stone-400/70 via-stone-300/35 to-transparent dark:from-stone-400/50 dark:via-stone-500/20 dark:to-transparent",
   cardGlow:
-    "dark:bg-[radial-gradient(ellipse_at_top_left,rgba(20,184,166,0.07),transparent_55%)]",
-  barFill: "bg-teal-600 dark:bg-teal-400",
-  hoverBorder: "hover:border-teal-300 dark:hover:border-teal-400/40",
+    "dark:bg-[radial-gradient(ellipse_at_top_left,rgba(168,162,158,0.06),transparent_55%)]",
+  barFill: "bg-stone-500 dark:bg-stone-400",
+  hoverBorder: "hover:border-stone-400 dark:hover:border-stone-500/50",
 };
 
 export function getPartyStyle(party: string | null | undefined): PartyStyleTokens {

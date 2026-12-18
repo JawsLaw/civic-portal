@@ -32,7 +32,7 @@ function isAdvancingStage(stage: string): boolean {
 
 function stageBadgeStyle(stage: string): string {
   if (/passed|sent to/i.test(stage)) {
-    return "border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-500/35 dark:bg-teal-500/10 dark:text-teal-300";
+    return "border-[#b6d8da] bg-[#edf6f6] text-[#0f5257] dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300";
   }
   if (/calendar|floor|reported/i.test(stage)) {
     return "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300";
@@ -107,7 +107,7 @@ export function ExpandableActiveBillsList({
                 }}
                 className={`rounded-full border px-3 py-1 font-medium transition-colors cursor-pointer ${
                   active
-                    ? "border-teal-300 dark:border-teal-500/40 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200 font-semibold"
+                    ? "border-[#b6d8da] dark:border-amber-500/40 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200 font-semibold"
                     : "border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#0b0b0d] text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-200"
                 }`}
               >
@@ -126,7 +126,7 @@ export function ExpandableActiveBillsList({
           <button
             type="button"
             onClick={() => setExpanded(false)}
-            className="inline-flex items-center gap-1 font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-amber-300 hover:underline cursor-pointer"
           >
             <span>Show top {initialCount}</span>
             <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function ExpandableActiveBillsList({
                       href={bill.source_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-neutral-200 transition-colors"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-neutral-200 transition-colors"
                     >
                       <span>Bill Text</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -195,8 +195,8 @@ export function ExpandableActiveBillsList({
                     }
                     className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       isContactOpen
-                        ? "border-teal-400 dark:border-teal-500/50 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200"
-                        : "border-teal-300/90 dark:border-teal-500/35 bg-teal-50/70 dark:bg-teal-500/10 hover:bg-teal-100 dark:hover:bg-teal-500/20 text-teal-800 dark:text-teal-300"
+                        ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200"
+                        : "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6]/75 dark:bg-amber-500/10 hover:bg-[#dff0f0] dark:hover:bg-amber-500/20 text-[#0f5257] dark:text-amber-300"
                     }`}
                   >
                     <MessageSquare className="h-3 w-3" aria-hidden="true" />
@@ -206,7 +206,7 @@ export function ExpandableActiveBillsList({
               </div>
 
               {isContactOpen && (
-                <div className="rounded-lg border border-teal-200/80 dark:border-teal-500/25 bg-teal-50/40 dark:bg-teal-500/[0.06] p-3.5 space-y-2.5 text-xs">
+                <div className="rounded-lg border border-[#b6d8da] dark:border-amber-500/25 bg-[#edf6f6]/50 dark:bg-amber-500/[0.06] p-3.5 space-y-2.5 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-medium text-slate-800 dark:text-neutral-200">
                       Reach {officialName}&apos;s office directly about{" "}
@@ -241,7 +241,7 @@ export function ExpandableActiveBillsList({
                     {officePhone && (
                       <a
                         href={`tel:${officePhone.replace(/[^\d+]/g, "")}`}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-teal-300 dark:border-teal-500/35 bg-white dark:bg-[#141416] hover:bg-teal-50 dark:hover:bg-teal-500/15 px-2.5 py-1.5 font-semibold text-teal-800 dark:text-teal-300 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#b6d8da] dark:border-amber-500/35 bg-white dark:bg-[#141412] hover:bg-[#edf6f6] dark:hover:bg-amber-500/15 px-2.5 py-1.5 font-semibold text-[#0f5257] dark:text-amber-300 transition-colors"
                       >
                         <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Call {officePhone}</span>
@@ -254,7 +254,7 @@ export function ExpandableActiveBillsList({
                           href={emailOrForm}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-3 py-1.5 font-semibold text-white dark:text-neutral-950 transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-3 py-1.5 font-semibold text-white dark:text-[#0c0c0b] transition-colors"
                         >
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Open Official Contact Form</span>
@@ -265,7 +265,7 @@ export function ExpandableActiveBillsList({
                           href={`mailto:${emailOrForm}?subject=${encodeURIComponent(
                             `Constituent Comment: ${bill.bill_number}`
                           )}`}
-                          className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-3 py-1.5 font-semibold text-white dark:text-neutral-950 transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-3 py-1.5 font-semibold text-white dark:text-[#0c0c0b] transition-colors"
                         >
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Email Office ({emailOrForm})</span>
@@ -276,7 +276,7 @@ export function ExpandableActiveBillsList({
                         href={websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 px-3 py-1.5 font-semibold text-white dark:text-neutral-950 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-3 py-1.5 font-semibold text-white dark:text-[#0c0c0b] transition-colors"
                       >
                         <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Visit Official Office Site</span>
@@ -295,7 +295,7 @@ export function ExpandableActiveBillsList({
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
         >
           {expanded ? (
             <>

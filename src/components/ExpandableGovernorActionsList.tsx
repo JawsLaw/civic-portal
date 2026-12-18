@@ -22,7 +22,7 @@ const ACTION_BADGE_STYLES: Record<
   became_law: {
     label: "Enacted",
     className:
-      "border-teal-200 dark:border-teal-500/30 bg-teal-50 dark:bg-teal-500/10 text-teal-800 dark:text-teal-300",
+      "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 text-[#0f5257] dark:text-amber-300",
   },
   vetoed: {
     label: "Vetoed",
@@ -87,7 +87,7 @@ export function ExpandableGovernorActionsList({
                 }}
                 className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? "border-teal-500/60 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-200"
+                    ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/15 text-[#0f5257] dark:text-amber-200"
                     : "border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#111114] text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-100"
                 }`}
               >
@@ -159,7 +159,7 @@ export function ExpandableGovernorActionsList({
                       href={act.source_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline"
                     >
                       <span>Bill record</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />

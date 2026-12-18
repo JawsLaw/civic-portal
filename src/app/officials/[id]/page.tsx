@@ -1824,7 +1824,7 @@ export default async function OfficialDetailPage({
                             ? "bg-orange-500"
                             : link.platform === "Discord"
                               ? "bg-indigo-500 dark:bg-indigo-400"
-                              : "bg-teal-500"
+                              : "bg-[#0f5257] dark:bg-amber-400"
                         }`}
                       />
                       <span>

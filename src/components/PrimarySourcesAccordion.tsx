@@ -48,7 +48,7 @@ export function PrimarySourcesAccordion({
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <ShieldCheck
-              className="h-5 w-5 text-teal-700 dark:text-teal-400 shrink-0"
+              className="h-5 w-5 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-neutral-100">
@@ -90,7 +90,7 @@ export function PrimarySourcesAccordion({
           </p>
 
           {stockLinks.length > 0 && (
-            <div className="rounded-lg border border-teal-200/80 dark:border-teal-500/25 bg-teal-50/40 dark:bg-teal-500/[0.05] p-4 sm:p-5 space-y-3">
+            <div className="rounded-lg border border-[#b6d8da] dark:border-amber-500/25 bg-[#edf6f6]/50 dark:bg-amber-500/[0.05] p-4 sm:p-5 space-y-3">
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
                   {hasOnSiteStockFilings
@@ -109,14 +109,14 @@ export function PrimarySourcesAccordion({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-white dark:bg-[#111114] p-3.5 hover:border-teal-400 dark:hover:border-teal-500/50 transition-colors flex flex-col justify-between gap-2"
+                    className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-white dark:bg-[#111114] p-3.5 hover:border-[#0f5257] dark:hover:border-amber-500/50 transition-colors flex flex-col justify-between gap-2"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                             item.sourceType === "official"
-                              ? "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300"
+                              ? "border-[#b6d8da] bg-[#edf6f6] text-[#0f5257] dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300"
                               : "border-slate-200 bg-slate-100 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-300"
                           }`}
                         >
@@ -150,7 +150,7 @@ export function PrimarySourcesAccordion({
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-white dark:bg-[#141416]/60 p-4 hover:border-teal-400 dark:hover:border-teal-500/50 hover:bg-slate-50/70 dark:hover:bg-[#1c1c1f] transition-colors flex flex-col justify-between gap-2"
+                  className="rounded-lg border border-slate-200 dark:border-neutral-700/80 bg-white dark:bg-[#141416]/60 p-4 hover:border-[#0f5257] dark:hover:border-amber-500/50 hover:bg-slate-50/70 dark:hover:bg-[#1c1c1f] transition-colors flex flex-col justify-between gap-2"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -158,7 +158,7 @@ export function PrimarySourcesAccordion({
                         <span
                           className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                             item.sourceType === "official"
-                              ? "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300"
+                              ? "border-[#b6d8da] bg-[#edf6f6] text-[#0f5257] dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300"
                               : "border-slate-200 bg-slate-100 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-300"
                           }`}
                         >

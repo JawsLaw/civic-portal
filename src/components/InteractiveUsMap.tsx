@@ -155,7 +155,7 @@ export function InteractiveUsMap({
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <MapIcon
-              className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+              className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-neutral-100">
@@ -239,7 +239,7 @@ export function InteractiveUsMap({
 
       {/* Selected State Action & County Picker */}
       {selectedState && activeMeta && (
-        <div className="rounded-xl border border-teal-200/80 dark:border-teal-500/25 bg-teal-50/40 dark:bg-teal-500/[0.05] p-4 space-y-4">
+        <div className="rounded-xl border border-[#b6d8da] dark:border-amber-500/30 bg-[#edf6f6]/50 dark:bg-amber-500/[0.06] p-4 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
@@ -265,7 +265,7 @@ export function InteractiveUsMap({
                   );
                   onClose();
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-500 px-3.5 py-2 text-xs font-semibold text-white transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0f5257] hover:bg-[#0b3f43] dark:bg-amber-500 dark:hover:bg-amber-400 px-3.5 py-2 text-xs font-semibold text-white dark:text-[#0c0c0b] transition-colors cursor-pointer shrink-0"
               >
                 <span>View {activeMeta.code} Statewide Officials</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -278,14 +278,14 @@ export function InteractiveUsMap({
           )}
 
           {activeData && activeData.counties.length > 0 && (
-            <div className="space-y-2.5 pt-2 border-t border-teal-200/60 dark:border-teal-500/20">
+            <div className="space-y-2.5 pt-2 border-t border-[#b6d8da]/60 dark:border-amber-500/20">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <label
                   htmlFor="map-county-filter"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-neutral-200"
                 >
                   <Building2
-                    className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"
+                    className="h-3.5 w-3.5 text-[#0f5257] dark:text-amber-400"
                     aria-hidden="true"
                   />
                   <span>
@@ -334,7 +334,7 @@ export function InteractiveUsMap({
                         );
                         onClose();
                       }}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#111114] hover:border-teal-400 dark:hover:border-teal-500/50 hover:bg-teal-50/70 dark:hover:bg-teal-500/10 px-3 py-2 text-left text-xs font-medium text-slate-800 dark:text-neutral-200 transition-colors cursor-pointer"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#111114] hover:border-[#0f5257] dark:hover:border-amber-500/50 hover:bg-[#edf6f6]/70 dark:hover:bg-amber-500/10 px-3 py-2 text-left text-xs font-medium text-slate-800 dark:text-neutral-200 transition-colors cursor-pointer"
                     >
                       <span className="truncate">{county.name}</span>
                       <ArrowRight

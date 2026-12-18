@@ -30,7 +30,7 @@ function opinionBadgeStyle(type: JudicialOpinionRecord["opinion_type"]): string 
     case "concurrence":
       return "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-500/35 dark:bg-sky-500/10 dark:text-sky-300";
     default:
-      return "border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-500/35 dark:bg-teal-500/10 dark:text-teal-300";
+      return "border-[#b6d8da] bg-[#edf6f6] text-[#0f5257] dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300";
   }
 }
 
@@ -53,7 +53,7 @@ export function ExpandableJudicialOpinionsList({
           <button
             type="button"
             onClick={() => setExpanded(false)}
-            className="inline-flex items-center gap-1 font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 font-semibold text-[#0f5257] dark:text-amber-300 hover:underline cursor-pointer"
           >
             <span>Show top {initialCount}</span>
             <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function ExpandableJudicialOpinionsList({
                   href={op.source_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-teal-400 dark:hover:border-teal-500/50 px-2.5 py-1 text-xs font-medium text-slate-800 dark:text-neutral-200 transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:border-[#0f5257] dark:hover:border-amber-500/50 px-2.5 py-1 text-xs font-medium text-slate-800 dark:text-neutral-200 transition-colors"
                 >
                   <span>Read Opinion</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -112,7 +112,7 @@ export function ExpandableJudicialOpinionsList({
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-[#1c1c21] px-3.5 py-1.5 text-xs font-semibold text-[#0f5257] dark:text-amber-300 transition-colors cursor-pointer"
         >
           {expanded ? (
             <>

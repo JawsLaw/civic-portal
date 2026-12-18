@@ -20,7 +20,7 @@ const CATEGORY_BADGE_CLASSES: Record<
   string
 > = {
   Feature:
-    "border-teal-200 dark:border-teal-500/30 bg-teal-50 dark:bg-teal-500/10 text-teal-800 dark:text-teal-300",
+    "border-[#b6d8da] dark:border-amber-500/35 bg-[#edf6f6] dark:bg-amber-500/10 text-[#0f5257] dark:text-amber-300",
   "Data Fix":
     "border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 text-blue-800 dark:text-blue-300",
   "UX / Mobile":
@@ -46,7 +46,7 @@ export default function UpdatesPage() {
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-neutral-100 flex items-center gap-2.5">
             <ListChecks
-              className="h-6 w-6 text-teal-600 dark:text-teal-400 shrink-0"
+              className="h-6 w-6 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
             <span>Feedback &amp; Updates</span>
@@ -145,8 +145,8 @@ export default function UpdatesPage() {
               <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
                 {item.summary}
               </p>
-              <div className="rounded-md border border-teal-200/80 dark:border-teal-500/25 bg-teal-50/70 dark:bg-teal-500/[0.08] px-3 py-2 text-xs text-slate-800 dark:text-neutral-200 leading-relaxed">
-                <strong className="font-semibold text-teal-900 dark:text-teal-300">
+              <div className="rounded-md border border-[#b6d8da] dark:border-amber-500/25 bg-[#edf6f6]/75 dark:bg-amber-500/[0.08] px-3 py-2 text-xs text-slate-800 dark:text-neutral-200 leading-relaxed">
+                <strong className="font-semibold text-[#0f5257] dark:text-amber-300">
                   In place of the full request:
                 </strong>{" "}
                 {item.inPlace}

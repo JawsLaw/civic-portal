@@ -109,7 +109,7 @@ export default function PrivacyPage() {
         <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Lock
-              className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+              className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-sm font-semibold">No Accounts, Cookies, or Trackers</h2>
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
         <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Server
-              className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+              className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-sm font-semibold">Transient Street-Address Proxy</h2>
@@ -143,7 +143,7 @@ export default function PrivacyPage() {
         <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Database
-              className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+              className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-sm font-semibold">Aggregate-Only Feature Counters</h2>
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
         <div className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 space-y-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-100">
             <Scale
-              className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0"
+              className="h-4 w-4 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
             <h2 className="text-sm font-semibold">Strict Nonpartisan Neutrality</h2>
@@ -201,7 +201,7 @@ export default function PrivacyPage() {
                 href={src.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#0f5257] dark:text-amber-300 hover:underline shrink-0"
               >
                 <span>Source</span>
                 <span className="sr-only"> (opens in new tab)</span>
