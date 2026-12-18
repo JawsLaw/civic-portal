@@ -880,19 +880,30 @@ export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed>
              HAVING COUNT(DISTINCT jo.official_id) >= 2
                 OR BOOL_OR(jo.opinion_type IN ('dissent', 'concurrence'))
                 OR BOOL_OR(jo.summary ~* 'dissent|concur|5-4|5–4|6-3|6–3|4-3|4–3')
+           ),
+           ranked_cases AS (
+             SELECT jo.id, jo.official_id, o.full_name AS justice_name,
+                    j.name AS court_name, TRIM(j.state_code) AS state_code, j.level,
+                    jo.case_name, jo.date_filed AS raw_date_filed,
+                    TO_CHAR(jo.date_filed, 'YYYY-MM-DD') AS date_filed,
+                    jo.citation, jo.opinion_type,
+                    sc.authors_count, sc.all_authors,
+                    jo.summary, jo.source_url,
+                    ROW_NUMBER() OVER (
+                      PARTITION BY j.level
+                      ORDER BY jo.date_filed DESC NULLS LAST, jo.id DESC
+                    ) AS level_rn
+             FROM split_cases sc
+             JOIN judicial_opinions jo ON jo.id = sc.rep_id
+             JOIN officials o ON o.id = jo.official_id
+             JOIN jurisdictions j ON j.id = o.jurisdiction_id
            )
-           SELECT jo.id, jo.official_id, o.full_name AS justice_name,
-                  j.name AS court_name, TRIM(j.state_code) AS state_code, j.level,
-                  jo.case_name, TO_CHAR(jo.date_filed, 'YYYY-MM-DD') AS date_filed,
-                  jo.citation, jo.opinion_type,
-                  sc.authors_count, sc.all_authors,
-                  jo.summary, jo.source_url
-           FROM split_cases sc
-           JOIN judicial_opinions jo ON jo.id = sc.rep_id
-           JOIN officials o ON o.id = jo.official_id
-           JOIN jurisdictions j ON j.id = o.jurisdiction_id
-           ORDER BY jo.date_filed DESC NULLS LAST, jo.id DESC
-           LIMIT 100`
+           SELECT id, official_id, justice_name, court_name, state_code, level,
+                  case_name, date_filed, citation, opinion_type,
+                  authors_count, all_authors, summary, source_url
+           FROM ranked_cases
+           WHERE level_rn <= 100
+           ORDER BY raw_date_filed DESC NULLS LAST, id DESC`
         );
         return rows.map((r) => ({
           id: Number(r.id),

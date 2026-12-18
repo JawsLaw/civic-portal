@@ -85,6 +85,7 @@ export function VoteExplorerClient({
     "all" | "both" | "U.S. House" | "U.S. Senate" | "close" | "crossovers" | "veto_override"
   >("all");
   const [vetoStateFilter, setVetoStateFilter] = useState<string>("all");
+  const [splitLevelFilter, setSplitLevelFilter] = useState<"all" | "federal" | "state">("all");
   const [splitCourtFilter, setSplitCourtFilter] = useState<string>("all");
   const [checksSubView, setChecksSubView] = useState<"all" | "margins" | "vetoes" | "courts">("all");
 
@@ -301,26 +302,45 @@ export function VoteExplorerClient({
     [checksAndBalances.vetoes, vetoStateFilter]
   );
 
-  const splitCourtOptions = useMemo(() => {
+  const federalSplitCount = useMemo(
+    () =>
+      checksAndBalances.splitRulings.filter(
+        (r) => r.level === "federal" || r.state_code === "US"
+      ).length,
+    [checksAndBalances.splitRulings]
+  );
+
+  const stateSplitCount = useMemo(
+    () =>
+      checksAndBalances.splitRulings.filter(
+        (r) => r.level !== "federal" && r.state_code !== "US"
+      ).length,
+    [checksAndBalances.splitRulings]
+  );
+
+  const splitStateOptions = useMemo(() => {
     const codes = Array.from(
-      new Set(checksAndBalances.splitRulings.map((r) => r.state_code))
+      new Set(
+        checksAndBalances.splitRulings
+          .filter((r) => r.level !== "federal" && r.state_code !== "US")
+          .map((r) => r.state_code)
+      )
     );
-    return codes.sort((a, b) => {
-      if (a === "US") return -1;
-      if (b === "US") return 1;
-      return a.localeCompare(b);
-    });
+    return codes.sort((a, b) => a.localeCompare(b));
   }, [checksAndBalances.splitRulings]);
 
   const filteredSplitRulings = useMemo(() => {
-    const list =
-      splitCourtFilter === "all"
-        ? checksAndBalances.splitRulings
-        : checksAndBalances.splitRulings.filter(
-            (r) => r.state_code === splitCourtFilter
-          );
+    const list = checksAndBalances.splitRulings.filter((r) => {
+      const isFederal = r.level === "federal" || r.state_code === "US";
+      if (splitLevelFilter === "federal" && !isFederal) return false;
+      if (splitLevelFilter === "state" && isFederal) return false;
+      if (splitLevelFilter !== "federal" && splitCourtFilter !== "all") {
+        if (r.state_code !== splitCourtFilter) return false;
+      }
+      return true;
+    });
     return [...list].sort((a, b) => b.date_filed.localeCompare(a.date_filed));
-  }, [checksAndBalances.splitRulings, splitCourtFilter]);
+  }, [checksAndBalances.splitRulings, splitLevelFilter, splitCourtFilter]);
 
   // Filtered bill directory
   const filteredDirectoryBills = useMemo(() => {
@@ -1354,21 +1374,73 @@ export function VoteExplorerClient({
                     Published U.S. Supreme Court and State Supreme Court rulings sorted chronologically by filing date (newest first).
                   </p>
                 </div>
-                {splitCourtOptions.length > 1 && (
-                  <select
-                    aria-label="Filter split rulings by court"
-                    value={splitCourtFilter}
-                    onChange={(e) => setSplitCourtFilter(e.target.value)}
-                    className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100"
+                <div className="flex flex-wrap items-center gap-2">
+                  <div
+                    role="group"
+                    aria-label="Filter split rulings by Federal or State court"
+                    className="inline-flex rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-100 dark:bg-[#141416] p-0.5 text-xs"
                   >
-                    <option value="all">All Courts ({splitCourtOptions.length})</option>
-                    {splitCourtOptions.map((st) => (
-                      <option key={st} value={st}>
-                        {st === "US" ? "U.S. Supreme Court (SCOTUS)" : `${st} Supreme Court`}
-                      </option>
-                    ))}
-                  </select>
-                )}
+                    {(
+                      [
+                        {
+                          id: "all" as const,
+                          label: `All (${checksAndBalances.splitRulings.length})`,
+                        },
+                        {
+                          id: "federal" as const,
+                          label: `Federal (${federalSplitCount})`,
+                        },
+                        {
+                          id: "state" as const,
+                          label: `State (${stateSplitCount})`,
+                        },
+                      ] as const
+                    ).map((opt) => {
+                      const active = splitLevelFilter === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setSplitLevelFilter(opt.id);
+                            if (opt.id === "federal") {
+                              setSplitCourtFilter("all");
+                            }
+                          }}
+                          className={`rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                            active
+                              ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm font-semibold"
+                              : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-200"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {splitLevelFilter !== "federal" && splitStateOptions.length > 1 && (
+                    <select
+                      aria-label="Filter state supreme court rulings by state"
+                      value={splitCourtFilter}
+                      onChange={(e) => {
+                        setSplitCourtFilter(e.target.value);
+                        if (e.target.value !== "all" && splitLevelFilter === "all") {
+                          setSplitLevelFilter("state");
+                        }
+                      }}
+                      className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100"
+                    >
+                      <option value="all">All States ({splitStateOptions.length})</option>
+                      {splitStateOptions.map((st) => (
+                        <option key={st} value={st}>
+                          {st} Supreme Court
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
               </div>
 
               {filteredSplitRulings.length > 0 ? (
