@@ -18,6 +18,7 @@
     "ingest:state-terms": "tsx scripts/ingest/run-state-terms.ts",
     "ingest:mayor-elections": "tsx scripts/ingest/run-mayor-elections.ts",
     "ingest:governor-actions": "tsx scripts/ingest/run-governor-actions.ts",
+    "ingest:presidential-actions": "tsx scripts/ingest/run-presidential-actions.ts",
     "ingest:doj-mentions": "tsx scripts/ingest/run-doj-mentions.ts",
     "ingest:state-executives": "tsx scripts/ingest/run-state-executives.ts",
     "ingest:state-executives-2026": "tsx scripts/ingest/run-state-executives-2026.ts",

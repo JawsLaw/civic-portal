@@ -84,6 +84,7 @@ export function VoteExplorerClient({
   const [billChamberFilter, setBillChamberFilter] = useState<
     "all" | "both" | "U.S. House" | "U.S. Senate" | "close" | "crossovers" | "veto_override"
   >("all");
+  const [vetoLevelFilter, setVetoLevelFilter] = useState<"all" | "federal" | "state">("all");
   const [vetoStateFilter, setVetoStateFilter] = useState<string>("all");
   const [splitLevelFilter, setSplitLevelFilter] = useState<"all" | "federal" | "state">("all");
   const [splitCourtFilter, setSplitCourtFilter] = useState<string>("all");
@@ -284,22 +285,46 @@ export function VoteExplorerClient({
     [initialBills]
   );
 
+  const federalVetoCount = useMemo(
+    () =>
+      checksAndBalances.vetoes.filter(
+        (v) => v.level === "federal" || v.state_code === "US"
+      ).length,
+    [checksAndBalances.vetoes]
+  );
+
+  const stateVetoCount = useMemo(
+    () =>
+      checksAndBalances.vetoes.filter(
+        (v) => v.level !== "federal" && v.state_code !== "US"
+      ).length,
+    [checksAndBalances.vetoes]
+  );
+
   const vetoStateOptions = useMemo(
     () =>
       Array.from(
-        new Set(checksAndBalances.vetoes.map((v) => v.state_code))
+        new Set(
+          checksAndBalances.vetoes
+            .filter((v) => v.level !== "federal" && v.state_code !== "US")
+            .map((v) => v.state_code)
+        )
       ).sort(),
     [checksAndBalances.vetoes]
   );
 
   const filteredVetoes = useMemo(
     () =>
-      vetoStateFilter === "all"
-        ? checksAndBalances.vetoes
-        : checksAndBalances.vetoes.filter(
-            (v) => v.state_code === vetoStateFilter
-          ),
-    [checksAndBalances.vetoes, vetoStateFilter]
+      checksAndBalances.vetoes.filter((v) => {
+        const isFederal = v.level === "federal" || v.state_code === "US";
+        if (vetoLevelFilter === "federal" && !isFederal) return false;
+        if (vetoLevelFilter === "state" && isFederal) return false;
+        if (vetoLevelFilter !== "federal" && vetoStateFilter !== "all") {
+          if (v.state_code !== vetoStateFilter) return false;
+        }
+        return true;
+      }),
+    [checksAndBalances.vetoes, vetoLevelFilter, vetoStateFilter]
   );
 
   const federalSplitCount = useMemo(
@@ -1281,7 +1306,7 @@ export function VoteExplorerClient({
             </section>
           )}
 
-          {/* 2. Executive Vetoes Across the States */}
+          {/* 2. Executive Vetoes (Federal Presidential & State Gubernatorial) */}
           {(checksSubView === "all" || checksSubView === "vetoes") && (
             <section className="bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-neutral-800 pb-3">
@@ -1291,36 +1316,90 @@ export function VoteExplorerClient({
                     <span>Executive Vetoes &amp; Line-Item Vetoes ({filteredVetoes.length})</span>
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
-                    Recent gubernatorial vetoes recorded from official state legislative action feeds.
+                    Recent presidential and gubernatorial vetoes recorded from U.S. Senate, Congress.gov, and official state legislative feeds.
                   </p>
                 </div>
-                {vetoStateOptions.length > 1 && (
-                  <select
-                    aria-label="Filter vetoes by state"
-                    value={vetoStateFilter}
-                    onChange={(e) => setVetoStateFilter(e.target.value)}
-                    className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100"
+                <div className="flex flex-wrap items-center gap-2">
+                  <div
+                    role="group"
+                    aria-label="Filter executive vetoes by Federal or State level"
+                    className="inline-flex rounded-lg border border-slate-200 dark:border-neutral-800 bg-slate-100 dark:bg-[#141416] p-0.5 text-xs"
                   >
-                    <option value="all">All States ({vetoStateOptions.length})</option>
-                    {vetoStateOptions.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                )}
+                    {(
+                      [
+                        {
+                          id: "all" as const,
+                          label: `All (${checksAndBalances.vetoes.length})`,
+                        },
+                        {
+                          id: "federal" as const,
+                          label: `Federal (${federalVetoCount})`,
+                        },
+                        {
+                          id: "state" as const,
+                          label: `State (${stateVetoCount})`,
+                        },
+                      ] as const
+                    ).map((opt) => {
+                      const active = vetoLevelFilter === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setVetoLevelFilter(opt.id);
+                            if (opt.id === "federal") {
+                              setVetoStateFilter("all");
+                            }
+                          }}
+                          className={`rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                            active
+                              ? "bg-white dark:bg-[#0b0b0d] text-slate-900 dark:text-white shadow-sm font-semibold"
+                              : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-neutral-200"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {vetoLevelFilter !== "federal" && vetoStateOptions.length > 1 && (
+                    <select
+                      aria-label="Filter state vetoes by state"
+                      value={vetoStateFilter}
+                      onChange={(e) => {
+                        setVetoStateFilter(e.target.value);
+                        if (e.target.value !== "all" && vetoLevelFilter === "all") {
+                          setVetoLevelFilter("state");
+                        }
+                      }}
+                      className="rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#141416] px-3 py-1.5 text-xs text-slate-900 dark:text-neutral-100"
+                    >
+                      <option value="all">All States ({vetoStateOptions.length})</option>
+                      {vetoStateOptions.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
               </div>
 
               {filteredVetoes.length > 0 ? (
                 <ul className="divide-y divide-slate-100 dark:divide-neutral-800/80">
                   {filteredVetoes
                     .slice(0, checksSubView === "vetoes" ? 45 : 10)
-                    .map((v) => (
+                    .map((v) => {
+                      const isFederal = v.level === "federal" || v.state_code === "US";
+                      return (
                       <li key={v.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="rounded border border-slate-300 dark:border-neutral-700 bg-slate-100 dark:bg-[#141416] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-900 dark:text-neutral-100">
-                              {v.state_code} · {v.bill_number}
+                              {isFederal ? "U.S." : v.state_code} · {v.bill_number}
                             </span>
                             <span className="rounded-full border border-rose-200 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-800 dark:text-rose-300">
                               {v.action_type === "line_item_veto" ? "Line-Item Veto" : "Vetoed"}
@@ -1329,7 +1408,7 @@ export function VoteExplorerClient({
                               href={`/officials/${v.official_id}`}
                               className="text-xs font-semibold text-[#0f5257] dark:text-[#e7e4dc] dark:hover:text-amber-300 hover:underline"
                             >
-                              Gov. {v.governor_name}
+                              {isFederal ? "Pres." : "Gov."} {v.governor_name}
                             </Link>
                             <span className="text-[11px] text-slate-400 dark:text-neutral-500">
                               · {formatShortDate(v.action_date)}
@@ -1350,12 +1429,18 @@ export function VoteExplorerClient({
                         <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-neutral-200 leading-snug">
                           {v.title}
                         </p>
+                        {isFederal && v.action_description && (
+                          <p className="text-xs text-slate-500 dark:text-neutral-400 leading-relaxed">
+                            {v.action_description}
+                          </p>
+                        )}
                       </li>
-                    ))}
+                      );
+                    })}
                 </ul>
               ) : (
                 <p className="text-xs text-slate-500 dark:text-neutral-400">
-                  No veto records match the selected state.
+                  No veto records match the selected filter.
                 </p>
               )}
             </section>

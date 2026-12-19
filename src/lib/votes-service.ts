@@ -814,6 +814,7 @@ export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed>
           governor_name: string;
           party: string | null;
           state_code: string;
+          level: JurisdictionLevel;
           bill_number: string;
           title: string;
           action_type: "vetoed" | "line_item_veto";
@@ -821,16 +822,27 @@ export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed>
           action_description: string | null;
           source_url: string | null;
         }>(
-          `SELECT g.id, g.official_id, o.full_name AS governor_name, o.party,
-                  TRIM(j.state_code) AS state_code, g.bill_number, g.title,
-                  g.action_type, TO_CHAR(g.action_date, 'YYYY-MM-DD') AS action_date,
-                  g.action_description, g.source_url
-           FROM governor_bill_actions g
-           JOIN officials o ON o.id = g.official_id
-           JOIN jurisdictions j ON j.id = g.jurisdiction_id
-           WHERE g.action_type IN ('vetoed', 'line_item_veto')
-           ORDER BY g.action_date DESC, g.id DESC
-           LIMIT 90`
+          `WITH ranked_vetoes AS (
+             SELECT g.id, g.official_id, o.full_name AS governor_name, o.party,
+                    TRIM(j.state_code) AS state_code, j.level, g.bill_number, g.title,
+                    g.action_type, g.action_date AS raw_action_date,
+                    TO_CHAR(g.action_date, 'YYYY-MM-DD') AS action_date,
+                    g.action_description, g.source_url,
+                    ROW_NUMBER() OVER (
+                      PARTITION BY j.level
+                      ORDER BY g.action_date DESC, g.id DESC
+                    ) AS level_rn
+             FROM governor_bill_actions g
+             JOIN officials o ON o.id = g.official_id
+             JOIN jurisdictions j ON j.id = g.jurisdiction_id
+             WHERE g.action_type IN ('vetoed', 'line_item_veto')
+           )
+           SELECT id, official_id, governor_name, party, state_code, level,
+                  bill_number, title, action_type, action_date,
+                  action_description, source_url
+           FROM ranked_vetoes
+           WHERE level_rn <= 90
+           ORDER BY raw_action_date DESC, id DESC`
         );
         return rows.map((r) => ({
           id: Number(r.id),
@@ -838,6 +850,7 @@ export async function getChecksAndBalancesFeed(): Promise<ChecksAndBalancesFeed>
           governor_name: r.governor_name,
           party: r.party,
           state_code: r.state_code,
+          level: r.level,
           bill_number: r.bill_number,
           title: r.title,
           action_type: r.action_type,

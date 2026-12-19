@@ -1728,14 +1728,18 @@ export default async function OfficialDetailPage({
               </div>
             )}
 
-            {official.category === "governor" && governorActions.length > 0 && (
+            {(official.category === "governor" ||
+              official.category === "us_president") &&
+              governorActions.length > 0 && (
               <div className="space-y-3 pt-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
                     Recent Bills Signed &amp; Vetoed
                   </h3>
                   <span className="text-xs text-slate-500 dark:text-neutral-400">
-                    Source: Open States legislative action records
+                    {official.category === "us_president"
+                      ? "Source: U.S. Senate & Congress.gov legislative records"
+                      : "Source: Open States legislative action records"}
                   </span>
                 </div>
                 <ExpandableGovernorActionsList

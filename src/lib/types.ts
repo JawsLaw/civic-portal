@@ -393,6 +393,7 @@ export interface ChecksBalancesVetoItem {
   governor_name: string;
   party: string | null;
   state_code: string;
+  level: JurisdictionLevel;
   bill_number: string;
   title: string;
   action_type: "vetoed" | "line_item_veto";

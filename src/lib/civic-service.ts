@@ -1207,7 +1207,7 @@ export async function getOfficialDetail(
           }
         })()
       : Promise.resolve([] as ActiveBillRecord[]),
-    row.category === "governor" && !isIncoming
+    (row.category === "governor" || row.category === "us_president") && !isIncoming
       ? (async (): Promise<GovernorBillActionRecord[]> => {
           try {
             const gaRows = await query<{

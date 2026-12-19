@@ -1,6 +1,7 @@
 import { Client } from "pg";
 import { getDirectDatabaseUrl, loadLocalEnvFiles } from "./load-env";
 import { ingestGovernorBillActions } from "./governor-actions";
+import { ingestPresidentialBillActions } from "./presidential-actions";
 
 async function main() {
   loadLocalEnvFiles();
@@ -33,6 +34,9 @@ async function main() {
   await client.connect();
   try {
     await ingestGovernorBillActions(client, apiKey, allowedStates);
+    if (!allowedStates) {
+      await ingestPresidentialBillActions(client);
+    }
   } finally {
     await client.end();
   }
