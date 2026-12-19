@@ -402,14 +402,14 @@ export function VoteExplorerClient({
       </div>
 
       {/* Hero + Mode Switcher */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 shadow-sm space-y-4">
+      <section className="relative overflow-hidden bg-white dark:bg-[#141412] bg-[radial-gradient(ellipse_80%_70%_at_15%_0%,rgba(15,82,87,0.06),transparent_65%)] dark:bg-[radial-gradient(ellipse_80%_70%_at_15%_0%,rgba(217,119,6,0.09),transparent_65%),radial-gradient(ellipse_60%_60%_at_92%_0%,rgba(20,184,166,0.06),transparent_60%)] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 shadow-sm space-y-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#0f5257] dark:bg-amber-500/80"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f5257] via-teal-500/50 to-transparent dark:from-amber-500/85 dark:via-teal-500/40 dark:to-transparent"
         />
 
         <div className="space-y-1.5 max-w-3xl">
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
+          <h1 className="font-serif text-2xl sm:text-[30px] font-semibold tracking-tight leading-tight text-[#1a1916] dark:text-[#f5f3ee]">
             Votes, Bills &amp; Checks Explorer
           </h1>
           <p className="text-sm text-[#4c4942] dark:text-[#b8b3a8] leading-relaxed">

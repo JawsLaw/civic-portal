@@ -243,7 +243,7 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
               )}
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100 leading-snug">
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee] leading-snug">
               {bill.title}
             </h1>
 

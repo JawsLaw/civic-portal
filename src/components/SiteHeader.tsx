@@ -139,7 +139,7 @@ export function SiteHeader({ prealphaLoggingEnabled = false }: SiteHeaderProps) 
             <Landmark className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <span className="block text-[15px] font-semibold tracking-tight leading-tight">
+            <span className="block font-serif text-[18px] font-semibold tracking-tight leading-tight">
               Civic Lookup Portal
             </span>
             <span className="block text-[11px] text-[#6f6a60] dark:text-[#9c968b]">

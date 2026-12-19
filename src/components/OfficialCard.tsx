@@ -84,7 +84,7 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
 
   return (
     <article
-      className={`relative overflow-hidden bg-white dark:bg-[#141412] ${partyStyle.cardGlow} border border-[#ddd6c8] dark:border-[#2b2924] ${partyStyle.hoverBorder} rounded-lg p-4 flex flex-col justify-between gap-3 transition-colors`}
+      className={`relative overflow-hidden bg-white dark:bg-[#141412] ${partyStyle.cardGlow} border border-[#ddd6c8] dark:border-[#2b2924] ${partyStyle.hoverBorder} rounded-lg p-4 flex flex-col justify-between gap-3 shadow-sm transition-colors`}
     >
       {/* Subtle 2px top party hairline accent — uniform weight across all affiliations */}
       <div
@@ -121,7 +121,7 @@ export function OfficialCard({ official, fromParam }: OfficialCardProps) {
         {/* Header: Name + Role Glossary + Party Pill */}
         <div className="flex items-start justify-between gap-2.5">
           <div className="min-w-0 space-y-0.5">
-            <h3 className="text-[15px] font-semibold text-[#1a1916] dark:text-[#f5f3ee] leading-snug break-words">
+            <h3 className="font-serif text-[18px] font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee] leading-snug break-words">
               <Link
                 href={detailHref}
                 className="hover:text-[#0f5257] dark:hover:text-amber-300 hover:underline underline-offset-2 transition-colors"

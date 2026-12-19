@@ -44,7 +44,7 @@ export default function UpdatesPage() {
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Anonymous Feedback Log · No Submitter Info Stored</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-neutral-100 flex items-center gap-2.5">
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee] flex items-center gap-2.5">
             <ListChecks
               className="h-6 w-6 text-[#0f5257] dark:text-amber-400 shrink-0"
               aria-hidden="true"

@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PreAlphaErrorReporter } from "@/components/PreAlphaErrorReporter";
@@ -45,7 +53,7 @@ export default function RootLayout({
   const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={newsreader.variable} suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
         <meta

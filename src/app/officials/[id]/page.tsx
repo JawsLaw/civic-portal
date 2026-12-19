@@ -197,7 +197,7 @@ export default async function OfficialDetailPage({
                 </span>
               )}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug text-slate-900 dark:text-neutral-100 break-words">
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-[#1a1916] dark:text-[#f5f3ee] break-words">
               {official.full_name}
             </h1>
             <RoleDefinitionPopover
@@ -1076,14 +1076,14 @@ export default async function OfficialDetailPage({
             id="campaign-finance"
             className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-neutral-800 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-double border-[#ddd6c8] dark:border-[#2b2924] pb-4">
               <div className="flex items-center gap-2">
                 <Landmark
                   className="h-5 w-5 text-slate-600 dark:text-neutral-400"
                   aria-hidden="true"
                 />
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
+                  <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
                     Campaign Finance Summary ({latestCycle.cycle} Cycle)
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-neutral-400">
@@ -1359,7 +1359,7 @@ export default async function OfficialDetailPage({
                 className="h-5 w-5 text-slate-600 dark:text-neutral-400"
                 aria-hidden="true"
               />
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
+              <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
                 Campaign Finance &amp; Donors
               </h2>
             </div>
@@ -1405,14 +1405,14 @@ export default async function OfficialDetailPage({
           id="upcoming-legislation"
           className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-5"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-double border-[#ddd6c8] dark:border-[#2b2924] pb-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <FileText
                   className="h-5 w-5 text-[#4c4942] dark:text-[#b8b3a8]"
                   aria-hidden="true"
                 />
-                <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
+                <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
                   Upcoming &amp; Active Legislation
                 </h2>
               </div>
@@ -1461,7 +1461,7 @@ export default async function OfficialDetailPage({
         id="voting-record"
         className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-double border-[#ddd6c8] dark:border-[#2b2924] pb-4">
           <div className="flex items-center gap-2">
             {isJudicialRole ? (
               <Scale
@@ -1479,7 +1479,7 @@ export default async function OfficialDetailPage({
                 aria-hidden="true"
               />
             )}
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
+            <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
               {official.is_incoming
                 ? "Incoming Official — Swearing-In Pending"
                 : isJudicialRole
@@ -1795,7 +1795,7 @@ export default async function OfficialDetailPage({
             className="h-5 w-5 text-slate-600 dark:text-neutral-400"
             aria-hidden="true"
           />
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
+          <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
             Off-Platform Community & Organizing Spaces
           </h2>
         </div>

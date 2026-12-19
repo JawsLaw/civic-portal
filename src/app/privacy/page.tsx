@@ -94,7 +94,7 @@ export default function PrivacyPage() {
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Zero User Data Retained or Sold</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
+        <h1 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
           Privacy, Architecture &amp; Public Data Sources
         </h1>
         <p className="text-sm text-slate-600 dark:text-neutral-300 leading-relaxed">

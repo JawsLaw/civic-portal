@@ -424,13 +424,13 @@ export function CivicLookupPortal({
   return (
     <div className="space-y-8">
       {/* Lookup Hero / Single Input Card */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 shadow-sm space-y-4">
+      <section className="relative overflow-hidden bg-white dark:bg-[#141412] bg-[radial-gradient(ellipse_80%_70%_at_15%_0%,rgba(15,82,87,0.06),transparent_65%)] dark:bg-[radial-gradient(ellipse_80%_70%_at_15%_0%,rgba(217,119,6,0.09),transparent_65%),radial-gradient(ellipse_60%_60%_at_92%_0%,rgba(20,184,166,0.06),transparent_60%)] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-5 sm:p-7 shadow-sm space-y-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#0f5257] dark:bg-amber-500/80"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f5257] via-teal-500/50 to-transparent dark:from-amber-500/85 dark:via-teal-500/40 dark:to-transparent"
         />
         <div className="space-y-1.5 max-w-3xl">
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
+          <h1 className="font-serif text-2xl sm:text-[30px] font-semibold tracking-tight leading-tight text-[#1a1916] dark:text-[#f5f3ee]">
             Find Your Federal, State, and Municipal Officials
           </h1>
           <p className="text-sm text-[#4c4942] dark:text-[#b8b3a8] leading-relaxed">
@@ -811,9 +811,9 @@ export function CivicLookupPortal({
 
         return (
         <section aria-label="Matched public officials" className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ddd6c8] dark:border-[#2b2924] pb-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-double border-[#ddd6c8] dark:border-[#2b2924] pb-3.5">
             <div>
-              <h2 className="text-xl font-semibold text-[#1a1916] dark:text-[#f5f3ee]">
+              <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
                 Public Officials for {results.areaSummary}
               </h2>
               <p className="text-xs text-[#6f6a60] dark:text-[#9c968b] mt-0.5">
@@ -896,7 +896,7 @@ export function CivicLookupPortal({
                   onClick={() => handleTabSelect(tab.id)}
                   className={`text-left rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer ${
                     isSelected
-                      ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/10 shadow-sm"
+                      ? "border-[#0f5257] dark:border-amber-500/50 bg-[#edf6f6] dark:bg-amber-500/10 shadow-[inset_0_2px_0_#0f5257] dark:shadow-[inset_0_2px_0_#f59e0b]"
                       : "border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] hover:border-[#b8b0a0] dark:hover:border-[#3e3b34]"
                   }`}
                 >
@@ -1092,7 +1092,7 @@ export function CivicLookupPortal({
                         aria-hidden="true"
                       />
                     </span>
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-neutral-200">
+                    <h3 className="font-serif text-lg font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
                       Federal ({effectiveTab === "all" ? federalVisibleCountForBranch : results.groups.federal.length})
                     </h3>
                   </div>
@@ -1358,7 +1358,7 @@ export function CivicLookupPortal({
                     aria-hidden="true"
                   />
                 </span>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-neutral-200">
+                <h3 className="font-serif text-lg font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
                   State ({effectiveTab === "all" ? stateVisibleCountForBranch : results.groups.state.length})
                 </h3>
               </div>
@@ -1670,7 +1670,7 @@ export function CivicLookupPortal({
                         aria-hidden="true"
                       />
                     </span>
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-neutral-200">
+                    <h3 className="font-serif text-lg font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
                       Local — County &amp; Municipal ({results.groups.municipal.length})
                     </h3>
                   </div>

@@ -141,7 +141,7 @@ export function OfficialBioSection({
                   </div>
                   <h2
                     id={titleId}
-                    className="text-base sm:text-lg font-semibold text-[#1a1916] dark:text-[#f5f3ee] truncate"
+                    className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee] truncate"
                   >
                     {officialName ?? "Official Biography"}
                   </h2>
