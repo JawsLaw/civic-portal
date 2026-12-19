@@ -7,15 +7,15 @@
   },
   "lastFastSweep": {
     "date": "2026-12-18",
-    "commitSha": "574b1ed",
+    "commitSha": "b3f0d42",
     "branch": "main",
     "lastFeedbackIdChecked": 19,
     "lastErrorLogIdChecked": 3
   },
   "lastSlowSweep": {
     "date": "2026-12-18",
-    "commitSha": "574b1ed",
+    "commitSha": "b3f0d42",
     "branch": "main",
-    "notes": "Completed pre-publish Phase 1 & 2 slow sweep, applied all 4 sweep fixes, synced 179 Circuit Judges (+33,693 ZIPs) to Production, and published to main."
+    "notes": "Completed pre-publish Slow Sweep (45 files, +1,445/-883 LOC): Compact Editorial UI + Newsreader self-hosted serif + dot-grain texture, District & Area Map cleanup, Federal Presidential Vetoes & Signed Laws ingest (23 actions synced to Production), and semantic color/privacy verification."
   }
 }
