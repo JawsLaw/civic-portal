@@ -23,9 +23,9 @@ const DATA_SOURCES = [
     url: "https://geocoding.geo.census.gov/",
   },
   {
-    name: "Congress.gov & UnitedStates.io Public Legislators",
+    name: "Congress.gov, U.S. Senate & UnitedStates.io Public Legislators",
     scope:
-      "U.S. Senators, U.S. Representatives, committee assignments, sponsored legislation, roll-call votes, and active federal bills",
+      "U.S. Senators, U.S. Representatives, committee assignments, sponsored legislation, roll-call votes, active federal bills, presidential vetoes, and enacted Public Laws",
     url: "https://www.congress.gov/",
   },
   {

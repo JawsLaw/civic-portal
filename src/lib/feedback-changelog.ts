@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "compact-editorial-ui-and-federal-vetoes",
+    date: "Dec 18, 2026",
+    category: "UX / Mobile",
+    title: "Compact Editorial Redesign, Newsreader Typography & Federal Presidential Vetoes",
+    summary:
+      "Refreshed the interface with a Compact Editorial layout featuring self-hosted Newsreader serif display typography, an archival dot-grain canvas, broadsheet double-rule dividers, a unified 4-stat level switcher, compact 2-column official cards with a single metric tray, and cleaner District & Area Map drawers. Also added official U.S. Senate and Congress.gov Presidential vetoes & signed Public Laws with an All / Federal / State filter in Executive Vetoes and on the President's profile.",
+  },
+  {
     id: "checks-balances-federal-circuit-courts-and-bio-modal",
     date: "Dec 18, 2026",
     category: "Feature",
