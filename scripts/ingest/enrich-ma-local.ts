@@ -238,24 +238,34 @@ function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-async function fetchJson<T>(url: string, timeoutMs = 8000): Promise<T | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "CivicLookupPortal/0.1 (nonpartisan civic directory; contact@civicportal)",
-        Accept: "application/json",
-      },
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+async function fetchJson<T>(url: string, timeoutMs = 10000): Promise<T | null> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: {
+          "User-Agent":
+            "CivicLookupPortal/0.1 (https://civic-portal-eta.vercel.app; nonpartisan-civic-directory)",
+          Accept: "application/json",
+        },
+      });
+      if (res.status === 429 || res.status === 503) {
+        const waitMs = 3000 * (attempt + 1);
+        console.warn(`[Wiki] HTTP ${res.status} — backing off ${waitMs}ms...`);
+        await sleep(waitMs);
+        continue;
+      }
+      if (!res.ok) return null;
+      return (await res.json()) as T;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return null;
 }
 
 interface WikiSummary {
@@ -277,15 +287,32 @@ async function fetchWikiAndWikidata(name: string, cityOrCounty: string): Promise
     `https://en.wikipedia.org/api/rest_v1/page/summary/${cleanTitle}`
   );
 
-  // Verify the article actually refers to this Massachusetts civic official
+  // Strictly verify the article is a biography of THIS exact person (never a city/list/election/other person)
+  const nameTokens = name
+    .replace(/\b(Jr|Sr|II|III|IV)\.?/gi, "")
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length >= 2);
+  const firstToken = (nameTokens[0] ?? "").toLowerCase();
+  const lastToken = (nameTokens[nameTokens.length - 1] ?? "").toLowerCase();
+
   const isCivicMatch = (s: WikiSummary | null): boolean => {
-    if (!s || !s.extract || s.extract.length < 40) return false;
+    if (!s || !s.extract || !s.title || s.extract.length < 40) return false;
+    const titleLower = s.title.toLowerCase();
+    if (/^(list of|\d{4}\s)/.test(titleLower)) return false;
+    if (!lastToken || !titleLower.includes(lastToken)) return false;
+    if (firstToken && !titleLower.includes(firstToken) && !s.extract.toLowerCase().slice(0, 120).includes(firstToken)) {
+      return false;
+    }
     const text = `${s.description ?? ""} ${s.extract}`.toLowerCase();
+    if (/\b(is a city in|is a town in|is an unincorporated)\b/.test(text.slice(0, 140))) {
+      return false;
+    }
     const cityWord = cityOrCounty
       .replace(/\b(city of|county|board of commissioners|city council|common council)\b/gi, "")
       .trim()
       .toLowerCase();
-    const hasCivic = /\b(mayor|sheriff|politician|councilor|councilman|councilwoman|commissioner|police|attorney|district attorney|prosecutor|boston|massachusetts)\b/.test(text);
+    const hasCivic = /\b(mayor|sheriff|politician|councilor|councilman|councilwoman|commissioner|police|attorney|district attorney|prosecutor|legislator|representative|senator)\b/.test(text);
     const hasMaOrCity =
       text.includes("massachusetts") || (cityWord.length >= 4 && text.includes(cityWord));
     return hasCivic && hasMaOrCity;
@@ -333,7 +360,10 @@ async function fetchWikiAndWikidata(name: string, cityOrCounty: string): Promise
     if (dobRaw) {
       const m = dobRaw.match(/^\+?(\d{4})-(\d{2})-(\d{2})/);
       if (m && m[2] !== "00" && m[3] !== "00") {
-        birthDate = `${m[1]}-${m[2]}-${m[3]}`;
+        const year = Number(m[1]);
+        if (year >= 1930 && year <= 2005) {
+          birthDate = `${m[1]}-${m[2]}-${m[3]}`;
+        }
       }
     }
     const eduIds = (entity?.claims?.P69 ?? [])
@@ -482,7 +512,7 @@ export async function runMaLocalEnrichment(client: Client): Promise<void> {
   }
   console.log(`Inserted ${electionRows} certified 2022 MA County Sheriff election candidate rows.`);
 
-  // 3. Wikipedia / Wikidata Bio + Age + Education enrichment for MA local officials missing bio or DOB
+  // 3. Gentle Wikipedia / Wikidata Bio + Age + Education enrichment (prioritize mayors, sheriffs, DAs)
   const missingRes = await client.query<{
     id: number;
     full_name: string;
@@ -494,15 +524,14 @@ export async function runMaLocalEnrichment(client: Client): Promise<void> {
      JOIN jurisdictions j ON j.id = o.jurisdiction_id
      WHERE TRIM(j.state_code) = 'MA'
        AND j.level = 'municipal'
+       AND j.category IN ('mayor', 'county_sheriff', 'district_attorney')
        AND (o.bio_summary IS NULL OR o.birth_date IS NULL)
      ORDER BY
        CASE j.category
          WHEN 'mayor' THEN 1
          WHEN 'county_sheriff' THEN 2
          WHEN 'district_attorney' THEN 3
-         WHEN 'city_council' THEN 4
-         WHEN 'county_commission' THEN 5
-         ELSE 6
+         ELSE 4
        END,
        o.id`
   );
@@ -534,7 +563,7 @@ export async function runMaLocalEnrichment(client: Client): Promise<void> {
         `[Wiki] ${row.full_name} (${row.category}): bio=${Boolean(info.bio)} dob=${info.birthDate ?? "—"} edu=${info.education.length}`
       );
     }
-    await sleep(120);
+    await sleep(1000);
   }
 
   console.log(
