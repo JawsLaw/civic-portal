@@ -83,6 +83,7 @@ const STATEWIDE_CATEGORIES = new Set([
 
 const COUNTY_CATEGORIES = new Set([
   "county_executive",
+  "county_commission",
   "county_sheriff",
   "district_attorney",
 ]);
@@ -90,6 +91,7 @@ const COUNTY_CATEGORIES = new Set([
 function cleanCountyLabel(rawName: string): string {
   return rawName
     .replace(/\s*[—–-]\s*(?:County Executive|Board Chair|Sheriff|District Attorney|State's Attorney|County Prosecutor|Prosecutor).*$/i, "")
+    .replace(/\s+(?:Board of (?:County )?Commissioners|County Board of (?:Commissioners|Supervisors)|Board of Supervisors|County Council|County Board).*$/i, "")
     .replace(/,\s*[A-Z]{2}$/i, "")
     .trim();
 }
@@ -151,6 +153,7 @@ export async function GET(request: NextRequest) {
              'state_auditor',
              'state_supreme_court',
              'county_executive',
+             'county_commission',
              'county_sheriff',
              'district_attorney'
            )

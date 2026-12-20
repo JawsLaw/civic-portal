@@ -231,7 +231,7 @@ export interface GovernorBillActionRecord {
 
 export interface ActiveBillRecord {
   id: number;
-  level: "federal" | "state";
+  level: "federal" | "state" | "municipal";
   state_code: string;
   chamber: string;
   session: string;

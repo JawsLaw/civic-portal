@@ -599,6 +599,30 @@ export function getRoleDefinition(
       };
     }
 
+    case "city_council":
+      return {
+        heading: "City Councilmember / Alderperson",
+        summary:
+          "Elected member of the city's legislative body — writes and votes on local ordinances, zoning rules, public safety policies, and the annual municipal budget.",
+        responsibilities: [
+          "Passes local ordinances, resolutions, and land-use/zoning regulations",
+          "Reviews, amends, and approves the city's annual operating and capital budgets",
+          "Represents local residents and provides oversight of municipal departments and agencies",
+        ],
+      };
+
+    case "county_commission":
+      return {
+        heading: "County Commissioner / Supervisor",
+        summary:
+          "Elected member of the county's governing legislative board — adopts county ordinances, sets the county budget, and oversees countywide services such as public health, courts, and roads.",
+        responsibilities: [
+          "Adopts county ordinances, policies, and annual budgets for county agencies",
+          "Oversees countywide infrastructure, public health, libraries, transit, and justice administration",
+          "Approves contracts, land-use plans in unincorporated areas, and appointments to county boards",
+        ],
+      };
+
     case "police_chief":
       return {
         heading: "City Police Chief / Commissioner",

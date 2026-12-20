@@ -58,16 +58,20 @@ const CATEGORY_LABELS: Record<string, string> = {
   state_house: "State House / Assembly",
   state_supreme_court: "State Supreme Court",
   mayor: "City / Town Mayor",
+  city_council: "City Council / Alderperson",
   police_chief: "City Police Chief",
   county_executive: "County Executive / Board Chair",
+  county_commission: "County Commission / Board",
   county_sheriff: "County Sheriff",
   district_attorney: "District Attorney / County Prosecutor",
 };
 
 const CATEGORY_ORDER: Record<string, number> = {
   mayor: 1,
+  city_council: 1.5,
   police_chief: 2,
   county_executive: 3,
+  county_commission: 3.5,
   county_sheriff: 4,
   district_attorney: 5,
   us_house: 6,
@@ -547,8 +551,10 @@ export async function getOfficialsByJurisdictionIds(
            WHEN 'state_house' THEN 14
            WHEN 'state_supreme_court' THEN 15
            WHEN 'mayor' THEN 16
+           WHEN 'city_council' THEN 16.5
            WHEN 'police_chief' THEN 17
            WHEN 'county_executive' THEN 18
+           WHEN 'county_commission' THEN 18.5
            WHEN 'county_sheriff' THEN 19
            WHEN 'district_attorney' THEN 20
            ELSE 21
@@ -877,7 +883,9 @@ export async function getOfficialDetail(
     row.category === "us_house" ||
     row.category === "us_senate" ||
     row.category === "state_senate" ||
-    row.category === "state_house";
+    row.category === "state_house" ||
+    row.category === "city_council" ||
+    row.category === "county_commission";
   const isJudicialCategory =
     row.category === "state_supreme_court" ||
     row.category === "us_supreme_court" ||
@@ -1125,7 +1133,7 @@ export async function getOfficialDetail(
               row.level === "federal"
                 ? await query<{
                     id: number;
-                    level: "federal" | "state";
+                    level: "federal" | "state" | "municipal";
                     state_code: string;
                     chamber: string;
                     session: string;
@@ -1154,39 +1162,64 @@ export async function getOfficialDetail(
                      LIMIT 20`,
                     [row.category]
                   )
-                : await query<{
-                    id: number;
-                    level: "federal" | "state";
-                    state_code: string;
-                    chamber: string;
-                    session: string;
-                    bill_number: string;
-                    title: string;
-                    stage: string;
-                    latest_action: string | null;
-                    latest_action_date: unknown;
-                    sponsor_name: string | null;
-                    source_url: string | null;
-                  }>(
-                    `SELECT id, level, TRIM(state_code) AS state_code, chamber, session,
-                            bill_number, title, stage, latest_action, latest_action_date,
-                            sponsor_name, source_url
-                     FROM active_bills
-                     WHERE level = 'state'
-                       AND TRIM(state_code) = $1
-                     ORDER BY
-                       CASE
-                         WHEN chamber = $2 THEN 0
-                         ELSE 1
-                       END,
-                       latest_action_date DESC,
-                       id DESC
-                     LIMIT 15`,
-                    [
-                      row.state_code,
-                      row.category === "state_senate" ? "upper" : "lower",
-                    ]
-                  );
+                : row.level === "municipal"
+                  ? await query<{
+                      id: number;
+                      level: "federal" | "state" | "municipal";
+                      state_code: string;
+                      chamber: string;
+                      session: string;
+                      bill_number: string;
+                      title: string;
+                      stage: string;
+                      latest_action: string | null;
+                      latest_action_date: unknown;
+                      sponsor_name: string | null;
+                      source_url: string | null;
+                    }>(
+                      `SELECT id, level, TRIM(state_code) AS state_code, chamber, session,
+                              bill_number, title, stage, latest_action, latest_action_date,
+                              sponsor_name, source_url
+                       FROM active_bills
+                       WHERE level = 'municipal'
+                         AND chamber = $1
+                       ORDER BY latest_action_date DESC, id DESC
+                       LIMIT 15`,
+                      [row.external_ocd_id ?? ""]
+                    )
+                  : await query<{
+                      id: number;
+                      level: "federal" | "state" | "municipal";
+                      state_code: string;
+                      chamber: string;
+                      session: string;
+                      bill_number: string;
+                      title: string;
+                      stage: string;
+                      latest_action: string | null;
+                      latest_action_date: unknown;
+                      sponsor_name: string | null;
+                      source_url: string | null;
+                    }>(
+                      `SELECT id, level, TRIM(state_code) AS state_code, chamber, session,
+                              bill_number, title, stage, latest_action, latest_action_date,
+                              sponsor_name, source_url
+                       FROM active_bills
+                       WHERE level = 'state'
+                         AND TRIM(state_code) = $1
+                       ORDER BY
+                         CASE
+                           WHEN chamber = $2 THEN 0
+                           ELSE 1
+                         END,
+                         latest_action_date DESC,
+                         id DESC
+                       LIMIT 15`,
+                      [
+                        row.state_code,
+                        row.category === "state_senate" ? "upper" : "lower",
+                      ]
+                    );
 
             return abRows.map((b) => ({
               id: Number(b.id),

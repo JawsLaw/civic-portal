@@ -69,6 +69,7 @@ const STATEWIDE_EXEC_CATEGORIES = new Set([
 
 const COUNTY_CATEGORIES = new Set([
   "county_executive",
+  "county_commission",
   "county_sheriff",
   "district_attorney",
 ]);
@@ -1413,22 +1414,29 @@ export default async function OfficialDetailPage({
                   aria-hidden="true"
                 />
                 <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
-                  Upcoming &amp; Active Legislation
+                  {official.level === "municipal"
+                    ? "Recent Local Ordinances & Resolutions"
+                    : "Upcoming & Active Legislation"}
                 </h2>
               </div>
               <p className="text-xs text-slate-500 dark:text-neutral-400">
                 {official.level === "federal"
                   ? "Pending bills active in Congress (source: Congress.gov). Tap 'Contact About Bill' to copy the bill reference and reach this representative's office directly."
-                  : `Pending bills active in the ${official.state_code} legislature (source: Open States). Tap 'Contact About Bill' to copy the bill reference and reach this legislator's office directly.`}
+                  : official.level === "municipal"
+                    ? `Recent ordinances and resolutions before ${official.jurisdiction_name} (source: official Legistar public portal).`
+                    : `Pending bills active in the ${official.state_code} legislature (source: Open States). Tap 'Contact About Bill' to copy the bill reference and reach this legislator's office directly.`}
               </p>
             </div>
+            {(official.level !== "municipal" || official.website_url) && (
             <a
               href={
                 official.level === "federal"
                   ? official.category === "us_senate"
                     ? "https://www.senate.gov/legislative/active_leg_page.htm"
                     : "https://docs.house.gov/floor/"
-                  : `https://openstates.org/${official.state_code.trim().toLowerCase()}/bills/`
+                  : official.level === "municipal"
+                    ? official.website_url!
+                    : `https://openstates.org/${official.state_code.trim().toLowerCase()}/bills/`
               }
               target="_blank"
               rel="noopener noreferrer"
@@ -1439,10 +1447,13 @@ export default async function OfficialDetailPage({
                   ? official.category === "us_senate"
                     ? "Official Senate Floor Schedule"
                     : "Official House Floor This Week"
-                  : `All ${official.state_code} Bills (Open States)`}
+                  : official.level === "municipal"
+                    ? "Official Council Portal"
+                    : `All ${official.state_code} Bills (Open States)`}
               </span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+            )}
           </div>
 
           <ExpandableActiveBillsList

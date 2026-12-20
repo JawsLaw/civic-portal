@@ -181,7 +181,7 @@ CREATE INDEX IF NOT EXISTS idx_judicial_opinions_official_date
 
 CREATE TABLE IF NOT EXISTS active_bills (
   id SERIAL PRIMARY KEY,
-  level TEXT NOT NULL CHECK (level IN ('federal', 'state')),
+  level TEXT NOT NULL CHECK (level IN ('federal', 'state', 'municipal')),
   state_code CHAR(2) NOT NULL DEFAULT 'US',
   chamber TEXT NOT NULL,
   session TEXT NOT NULL DEFAULT '',

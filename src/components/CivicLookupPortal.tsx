@@ -56,6 +56,7 @@ const STATEWIDE_EXEC_CATEGORIES = new Set([
 
 const COUNTY_CATEGORIES = new Set([
   "county_executive",
+  "county_commission",
   "county_sheriff",
   "district_attorney",
 ]);
