@@ -1,6 +1,6 @@
 import { Client } from "pg";
 import { getDirectDatabaseUrl, loadLocalEnvFiles } from "./load-env";
-import { ingestMaCountySheriffs } from "./ma-local-backfill";
+import { runFullMaLocalBackfill } from "./ma-local-backfill";
 
 async function main() {
   loadLocalEnvFiles();
@@ -12,7 +12,7 @@ async function main() {
   const client = new Client({ connectionString: databaseUrl });
   await client.connect();
   try {
-    await ingestMaCountySheriffs(client);
+    await runFullMaLocalBackfill(client);
   } finally {
     await client.end();
   }
