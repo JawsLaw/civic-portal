@@ -21,6 +21,7 @@
     "ingest:presidential-actions": "tsx scripts/ingest/run-presidential-actions.ts",
     "ingest:legistar": "tsx scripts/ingest/run-legistar.ts",
     "ingest:ma-local": "tsx scripts/ingest/run-ma-local.ts",
+    "enrich:ma-local": "tsx scripts/ingest/run-enrich-ma.ts",
     "ingest:doj-mentions": "tsx scripts/ingest/run-doj-mentions.ts",
     "ingest:state-executives": "tsx scripts/ingest/run-state-executives.ts",
     "ingest:state-executives-2026": "tsx scripts/ingest/run-state-executives-2026.ts",
