@@ -6,16 +6,16 @@
     "fastSweepIntervalDays": 7
   },
   "lastFastSweep": {
-    "date": "2026-12-18",
-    "commitSha": "b3f0d42",
+    "date": "2026-12-20",
+    "commitSha": "3743ad9",
     "branch": "main",
     "lastFeedbackIdChecked": 19,
     "lastErrorLogIdChecked": 3
   },
   "lastSlowSweep": {
-    "date": "2026-12-18",
-    "commitSha": "b3f0d42",
+    "date": "2026-12-20",
+    "commitSha": "3743ad9",
     "branch": "main",
-    "notes": "Completed pre-publish Slow Sweep (45 files, +1,445/-883 LOC): Compact Editorial UI + Newsreader self-hosted serif + dot-grain texture, District & Area Map cleanup, Federal Presidential Vetoes & Signed Laws ingest (23 actions synced to Production), and semantic color/privacy verification."
+    "notes": "Completed post-merge Slow Sweep (9 commits, 21 files, +2,427/-44 LOC since b3f0d42): Legistar 46 jurisdictions (331 city councilors, 147 county commissioners, 514 local ordinances), full MA expansion (14/14 sheriffs, 47/47 mayors, 37 police chiefs, 17 commissioners, 43 Legistar councilors), CA/FL bulk sheriffs (119), 3 cross-state collisions removed, 0 wikitext rows, 0 runtime errors."
   }
 }
