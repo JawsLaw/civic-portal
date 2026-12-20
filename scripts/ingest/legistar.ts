@@ -50,13 +50,43 @@ export const LEGISTAR_CLIENTS: LegistarClientConfig[] = [
   { client: "stpaul", stateCode: "MN", displayName: "City of Saint Paul", kind: "city", zipMatchName: "Saint Paul" },
   { client: "toledo", stateCode: "OH", displayName: "City of Toledo", kind: "city", zipMatchName: "Toledo" },
 
-  // Counties (6)
+  // Counties (17)
+  { client: "alameda", stateCode: "CA", displayName: "Alameda County", kind: "county", zipMatchName: "Alameda" },
   { client: "broward", stateCode: "FL", displayName: "Broward County", kind: "county", zipMatchName: "Broward" },
+  { client: "clark", stateCode: "NV", displayName: "Clark County", kind: "county", zipMatchName: "Clark" },
   { client: "cook-county", stateCode: "IL", displayName: "Cook County", kind: "county", zipMatchName: "Cook" },
+  { client: "dane", stateCode: "WI", displayName: "Dane County", kind: "county", zipMatchName: "Dane" },
+  { client: "erie", stateCode: "NY", displayName: "Erie County", kind: "county", zipMatchName: "Erie" },
+  { client: "fresnocounty", stateCode: "CA", displayName: "Fresno County", kind: "county", zipMatchName: "Fresno" },
+  { client: "fulton", stateCode: "GA", displayName: "Fulton County", kind: "county", zipMatchName: "Fulton" },
   { client: "kingcounty", stateCode: "WA", displayName: "King County", kind: "county", zipMatchName: "King" },
+  { client: "lacounty", stateCode: "CA", displayName: "Los Angeles County", kind: "county", zipMatchName: "Los Angeles" },
   { client: "maricopa", stateCode: "AZ", displayName: "Maricopa County", kind: "county", zipMatchName: "Maricopa" },
+  { client: "mecklenburg", stateCode: "NC", displayName: "Mecklenburg County", kind: "county", zipMatchName: "Mecklenburg" },
   { client: "milwaukeecounty", stateCode: "WI", displayName: "Milwaukee County", kind: "county", zipMatchName: "Milwaukee" },
+  { client: "pima", stateCode: "AZ", displayName: "Pima County", kind: "county", zipMatchName: "Pima" },
   { client: "princegeorgescountymd", stateCode: "MD", displayName: "Prince George's County", kind: "county", zipMatchName: "Prince George" },
+  { client: "sanmateocounty", stateCode: "CA", displayName: "San Mateo County", kind: "county", zipMatchName: "San Mateo" },
+  { client: "snohomish", stateCode: "WA", displayName: "Snohomish County", kind: "county", zipMatchName: "Snohomish" },
+  { client: "wake", stateCode: "NC", displayName: "Wake County", kind: "county", zipMatchName: "Wake" },
+
+  // Additional verified 2026 cities (Batch 1 expansion)
+  { client: "bellevue", stateCode: "WA", displayName: "City of Bellevue", kind: "city", zipMatchName: "Bellevue" },
+  { client: "clearwater", stateCode: "FL", displayName: "City of Clearwater", kind: "city", zipMatchName: "Clearwater" },
+  { client: "costamesa", stateCode: "CA", displayName: "City of Costa Mesa", kind: "city", zipMatchName: "Costa Mesa" },
+  { client: "fontana", stateCode: "CA", displayName: "City of Fontana", kind: "city", zipMatchName: "Fontana" },
+  { client: "fortlauderdale", stateCode: "FL", displayName: "City of Fort Lauderdale", kind: "city", zipMatchName: "Fort Lauderdale" },
+  { client: "fullerton", stateCode: "CA", displayName: "City of Fullerton", kind: "city", zipMatchName: "Fullerton" },
+  { client: "hayward", stateCode: "CA", displayName: "City of Hayward", kind: "city", zipMatchName: "Hayward" },
+  { client: "hollywoodfl", stateCode: "FL", displayName: "City of Hollywood", kind: "city", zipMatchName: "Hollywood" },
+  { client: "kansascity", stateCode: "MO", displayName: "City of Kansas City", kind: "city", zipMatchName: "Kansas City" },
+  { client: "mckinney", stateCode: "TX", displayName: "City of McKinney", kind: "city", zipMatchName: "McKinney" },
+  { client: "naperville", stateCode: "IL", displayName: "City of Naperville", kind: "city", zipMatchName: "Naperville" },
+  { client: "pomona", stateCode: "CA", displayName: "City of Pomona", kind: "city", zipMatchName: "Pomona" },
+  { client: "redmond", stateCode: "WA", displayName: "City of Redmond", kind: "city", zipMatchName: "Redmond" },
+  { client: "sanbernardino", stateCode: "CA", displayName: "City of San Bernardino", kind: "city", zipMatchName: "San Bernardino" },
+  { client: "santabarbara", stateCode: "CA", displayName: "City of Santa Barbara", kind: "city", zipMatchName: "Santa Barbara" },
+  { client: "santaclara", stateCode: "CA", displayName: "City of Santa Clara", kind: "city", zipMatchName: "Santa Clara" },
 ];
 
 interface LegistarBody {
@@ -243,7 +273,27 @@ async function lookupReusableZips(
     [cfg.stateCode, categories, `%${cleanMatch}%`]
   );
   const found = res.rows.map((r) => r.zip5.trim()).filter(Boolean);
-  return found.length > 0 ? found : cfg.fallbackZips ?? [];
+  if (found.length > 0) return found;
+  if (cfg.fallbackZips && cfg.fallbackZips.length > 0) return cfg.fallbackZips;
+
+  // Fallback for cities: query Zippopotam.us by state + city name
+  if (cfg.kind === "city") {
+    try {
+      const citySlug = encodeURIComponent(cfg.zipMatchName.toLowerCase());
+      const stSlug = cfg.stateCode.toLowerCase();
+      const resp = await fetchJson<{ places?: Array<{ "post code"?: string }> }>(
+        `https://api.zippopotam.us/us/${stSlug}/${citySlug}`,
+        8000
+      );
+      const set = new Set<string>();
+      for (const p of resp?.places ?? []) {
+        const z = (p["post code"] ?? "").trim();
+        if (/^\d{5}$/.test(z)) set.add(z);
+      }
+      if (set.size > 0) return Array.from(set).sort();
+    } catch {}
+  }
+  return [];
 }
 
 async function upsertJurisdiction(

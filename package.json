@@ -22,6 +22,8 @@
     "ingest:legistar": "tsx scripts/ingest/run-legistar.ts",
     "ingest:ma-local": "tsx scripts/ingest/run-ma-local.ts",
     "enrich:ma-local": "tsx scripts/ingest/run-enrich-ma.ts",
+    "ingest:sheriffs-bulk": "tsx scripts/ingest/run-sheriffs-bulk.ts",
+    "enrich:local-bios": "tsx scripts/ingest/run-enrich-local.ts",
     "ingest:doj-mentions": "tsx scripts/ingest/run-doj-mentions.ts",
     "ingest:state-executives": "tsx scripts/ingest/run-state-executives.ts",
     "ingest:state-executives-2026": "tsx scripts/ingest/run-state-executives-2026.ts",
