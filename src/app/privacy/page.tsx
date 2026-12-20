@@ -59,6 +59,11 @@ const DATA_SOURCES = [
     url: "https://www.granicus.com/solution/govmeetings/legistar/",
   },
   {
+    name: "Statewide Sheriffs' Associations (California, Florida & Massachusetts)",
+    scope: "County sheriffs, office addresses, phone numbers, and official agency websites",
+    url: "https://www.calsheriffs.org/sheriffs",
+  },
+  {
     name: "Massachusetts Municipal Association, Mass.gov & PD43+ (electionstats.state.ma.us)",
     scope: "Massachusetts mayors, county sheriffs, county commissioners, and certified county sheriff election results",
     url: "https://electionstats.state.ma.us/",

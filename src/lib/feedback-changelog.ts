@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "nationwide-local-batches-1-3",
+    date: "Dec 20, 2026",
+    category: "Feature",
+    title: "Nationwide Local Expansion: 46 Legistar Councils, CA/FL Bulk Sheriffs & Collision Fixes",
+    summary:
+      "Scaled the standardized Legistar adapter to 46 active city & county councils (461 councilmembers/commissioners and 516 local ordinances & resolutions, resolving all remaining unmapped ZIP codes). Added bulk statewide sheriff directories for California (52 counties with phones & addresses) and Florida (all 67 counties), introduced a reusable hardened Wikipedia/Wikidata local bio & age enricher, and cleaned 3 cross-state duplicate local official collisions (Hillsborough NH, Essex NY, Kansas City KS).",
+  },
+  {
     id: "local-expansion-legistar-and-massachusetts",
     date: "Dec 20, 2026",
     category: "Feature",
