@@ -54,6 +54,16 @@ const DATA_SOURCES = [
     url: "https://openstates.org/",
   },
   {
+    name: "Legistar Public Legislative Portals (Granicus)",
+    scope: "Local city councilmembers, county commissioners, and recent municipal/county ordinances & resolutions",
+    url: "https://www.granicus.com/solution/govmeetings/legistar/",
+  },
+  {
+    name: "Massachusetts Municipal Association, Mass.gov & PD43+ (electionstats.state.ma.us)",
+    scope: "Massachusetts mayors, county sheriffs, county commissioners, and certified county sheriff election results",
+    url: "https://electionstats.state.ma.us/",
+  },
+  {
     name: "Voting Information Project (VIP) via Google Civic Information API",
     scope: "Transient polling places, early voting sites, drop boxes, and sample ballots",
     url: "https://www.votinginfoproject.org/",

@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "local-expansion-legistar-and-massachusetts",
+    date: "Dec 20, 2026",
+    category: "Feature",
+    title: "Local Government Expansion: Legistar City/County Councils & Full Massachusetts Rollout",
+    summary:
+      "Added a standardized public Legistar adapter covering 28 active city and county councils (323 councilmembers/commissioners and 351 recent local ordinances & resolutions). Completed a flagship Massachusetts expansion with all 14/14 County Sheriffs (fixing Worcester County MA to Lew Evangelidis), 17 active County Commissioners (Barnstable, Bristol, Dukes, Norfolk, Plymouth), all 47/47 mayoral cities, 37 Police Chiefs/Commissioners, verified City Hall contacts & terms, 2022 certified MA Sheriff election results (electionstats.state.ma.us), and verified Wikipedia/Wikidata biographies and birth dates.",
+  },
+  {
     id: "compact-editorial-ui-and-federal-vetoes",
     date: "Dec 18, 2026",
     category: "UX / Mobile",
