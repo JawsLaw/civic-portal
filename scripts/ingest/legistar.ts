@@ -7,6 +7,8 @@ export interface LegistarClientConfig {
   kind: "city" | "county";
   /** Optional match substring(s) for reusing existing jurisdiction_zips */
   zipMatchName: string;
+  /** Optional explicit fallback ZIP codes when no existing mayor/police_chief row matches */
+  fallbackZips?: string[];
   /** Prefer bodies matching this regex; fallback picks first active Council/Board body */
   bodyNameRegex?: RegExp;
 }
@@ -20,6 +22,9 @@ export const LEGISTAR_CLIENTS: LegistarClientConfig[] = [
   { client: "alexandria", stateCode: "VA", displayName: "City of Alexandria", kind: "city", zipMatchName: "Alexandria" },
   { client: "baltimore", stateCode: "MD", displayName: "City of Baltimore", kind: "city", zipMatchName: "Baltimore" },
   { client: "boston", stateCode: "MA", displayName: "City of Boston", kind: "city", zipMatchName: "Boston" },
+  { client: "revere", stateCode: "MA", displayName: "City of Revere", kind: "city", zipMatchName: "Revere", fallbackZips: ["02151"] },
+  { client: "salem", stateCode: "MA", displayName: "City of Salem", kind: "city", zipMatchName: "Salem", fallbackZips: ["01970"] },
+  { client: "somervillema", stateCode: "MA", displayName: "City of Somerville", kind: "city", zipMatchName: "Somerville", fallbackZips: ["02143", "02144", "02145"] },
   { client: "coloradosprings", stateCode: "CO", displayName: "City of Colorado Springs", kind: "city", zipMatchName: "Colorado Springs" },
   { client: "columbus", stateCode: "OH", displayName: "City of Columbus", kind: "city", zipMatchName: "Columbus" },
   { client: "corpuschristi", stateCode: "TX", displayName: "City of Corpus Christi", kind: "city", zipMatchName: "Corpus Christi" },
@@ -237,7 +242,8 @@ async function lookupReusableZips(
      ORDER BY zjm.zip5`,
     [cfg.stateCode, categories, `%${cleanMatch}%`]
   );
-  return res.rows.map((r) => r.zip5.trim()).filter(Boolean);
+  const found = res.rows.map((r) => r.zip5.trim()).filter(Boolean);
+  return found.length > 0 ? found : cfg.fallbackZips ?? [];
 }
 
 async function upsertJurisdiction(
