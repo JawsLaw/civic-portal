@@ -76,6 +76,10 @@ jobs:
         if: (steps.mode.outputs.scope == 'weekly' || steps.mode.outputs.scope == 'full') && env.OPENSTATES_API_KEY != ''
         run: npm run ingest:governor-actions
 
+      - name: Weekly Sync — Local Legistar Councils & Ordinances
+        if: steps.mode.outputs.scope == 'weekly' || steps.mode.outputs.scope == 'full'
+        run: npm run ingest:legistar
+
       - name: Monthly Sync — Statewide Executives & Constitutional Officers
         if: steps.mode.outputs.scope == 'monthly' || steps.mode.outputs.scope == 'full'
         run: |
@@ -88,6 +92,7 @@ jobs:
         run: |
           npm run ingest:contact-enrichment
           npm run ingest:mayor-elections
+          npm run ingest:sheriffs-bulk
 
       - name: Optional — Judicial Opinions (when CourtListener token configured)
         if: (steps.mode.outputs.scope == 'monthly' || steps.mode.outputs.scope == 'full') && env.COURTLISTENER_API_TOKEN != ''

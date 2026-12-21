@@ -313,7 +313,10 @@ export async function ingestPresidentialBillActions(client: Client): Promise<voi
          action_date = EXCLUDED.action_date,
          action_description = EXCLUDED.action_description,
          source_url = EXCLUDED.source_url,
-         last_synced_at = NOW()`,
+         last_synced_at = NOW()
+       WHERE (governor_bill_actions.title, governor_bill_actions.action_date, governor_bill_actions.action_description, governor_bill_actions.source_url)
+             IS DISTINCT FROM
+             (EXCLUDED.title, EXCLUDED.action_date, EXCLUDED.action_description, EXCLUDED.source_url)`,
       [
         president.jurisdiction_id,
         president.id,

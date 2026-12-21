@@ -331,7 +331,10 @@ export async function ingestActiveBills(
          latest_action_date = EXCLUDED.latest_action_date,
          sponsor_name = COALESCE(EXCLUDED.sponsor_name, active_bills.sponsor_name),
          source_url = COALESCE(EXCLUDED.source_url, active_bills.source_url),
-         last_synced_at = NOW()`,
+         last_synced_at = NOW()
+       WHERE (active_bills.chamber, active_bills.title, active_bills.stage, active_bills.latest_action, active_bills.latest_action_date, active_bills.sponsor_name, active_bills.source_url)
+             IS DISTINCT FROM
+             (EXCLUDED.chamber, EXCLUDED.title, EXCLUDED.stage, EXCLUDED.latest_action, EXCLUDED.latest_action_date, COALESCE(EXCLUDED.sponsor_name, active_bills.sponsor_name), COALESCE(EXCLUDED.source_url, active_bills.source_url))`,
       [
         b.level,
         b.stateCode,

@@ -374,13 +374,23 @@ export async function ingestLegistarJurisdictions(
       continue;
     }
 
+    // Check watermark for incremental Matter pulls (only fetch items modified since last sync)
+    const wmRes = await client.query<{ max_sync: string | null }>(
+      `SELECT TO_CHAR(MAX(last_synced_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS') AS max_sync
+       FROM active_bills
+       WHERE level = 'municipal' AND chamber = $1`,
+      [chamberKey]
+    );
+    const watermark = wmRes.rows[0]?.max_sync ?? null;
+    const mattersUrl = watermark
+      ? `${base}/Matters?$top=60&$filter=MatterLastModifiedUtc%20gt%20datetime'${watermark}'&$orderby=MatterLastModifiedUtc%20desc`
+      : `${base}/Matters?$top=60&$orderby=MatterLastModifiedUtc%20desc`;
+
     const [officeRecords, matters] = await Promise.all([
       fetchJson<LegistarOfficeRecord[]>(
         `${base}/Bodies/${primaryBody.BodyId}/OfficeRecords`
       ),
-      fetchJson<LegistarMatter[]>(
-        `${base}/Matters?$top=60&$orderby=MatterLastModifiedUtc%20desc`
-      ),
+      fetchJson<LegistarMatter[]>(mattersUrl),
     ]);
 
     if (!officeRecords) {
@@ -467,7 +477,10 @@ export async function ingestLegistarJurisdictions(
                external_ids = COALESCE(external_ids, '{}'::jsonb) || $7::jsonb,
                governance_note = COALESCE(governance_note, $8),
                last_synced_at = NOW()
-           WHERE id = $1`,
+           WHERE id = $1
+             AND (role_title, term_start, term_end, email_or_form, website_url)
+                 IS DISTINCT FROM
+                 ($2, COALESCE($3, term_start), COALESCE($4, term_end), COALESCE($5, email_or_form), COALESCE(website_url, $6))`,
           [
             existingOff.rows[0].id,
             roleTitle,
@@ -543,7 +556,10 @@ export async function ingestLegistarJurisdictions(
              latest_action = EXCLUDED.latest_action,
              latest_action_date = EXCLUDED.latest_action_date,
              source_url = EXCLUDED.source_url,
-             last_synced_at = NOW()`,
+             last_synced_at = NOW()
+           WHERE (active_bills.chamber, active_bills.title, active_bills.stage, active_bills.latest_action, active_bills.latest_action_date, active_bills.source_url)
+                 IS DISTINCT FROM
+                 (EXCLUDED.chamber, EXCLUDED.title, EXCLUDED.stage, EXCLUDED.latest_action, EXCLUDED.latest_action_date, EXCLUDED.source_url)`,
           [
             cfg.stateCode,
             chamberKey,

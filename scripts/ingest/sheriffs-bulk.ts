@@ -291,7 +291,10 @@ export async function ingestBulkStateSheriffs(
              website_url = COALESCE($6, website_url),
              governance_note = COALESCE(governance_note, $7),
              last_synced_at = NOW()
-         WHERE id = $1`,
+         WHERE id = $1
+           AND (full_name, role_title, office_phone, office_address, website_url)
+               IS DISTINCT FROM
+               ($2, $3, COALESCE($4, office_phone), COALESCE($5, office_address), COALESCE($6, website_url))`,
         [
           existingOff.rows[0].id,
           s.fullName,
