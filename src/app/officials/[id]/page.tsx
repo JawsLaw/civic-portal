@@ -45,6 +45,7 @@ import { ExpandableSponsoredBillsList } from "@/components/ExpandableSponsoredBi
 import { ExpandableStockDisclosuresList } from "@/components/ExpandableStockDisclosuresList";
 import { PrimarySourcesAccordion } from "@/components/PrimarySourcesAccordion";
 import { RoleDefinitionPopover } from "@/components/RoleDefinitionPopover";
+import { StickyOfficialBar } from "@/components/StickyOfficialBar";
 import { STATE_EXECUTIVE_PORTALS } from "@/lib/state-executive-portals";
 import { getPartyStyle } from "@/lib/party-styles";
 
@@ -134,15 +135,47 @@ export default async function OfficialDetailPage({
     official.category === "us_supreme_court" ||
     official.category === "us_circuit_court";
   const isCountyRole = COUNTY_CATEGORIES.has(official.category);
+  const shortParty = (() => {
+    const p = (official.party ?? "").toLowerCase();
+    if (p.includes("republican")) return "R";
+    if (p.includes("democrat")) return "D";
+    if (p.includes("libertarian")) return "L";
+    if (p.includes("green")) return "G";
+    if (p.includes("independent")) return "I";
+    if (p.includes("nonpartisan")) return "NP";
+    return null;
+  })();
+  const stCode = official.state_code.trim().toUpperCase();
+  const attributionTag = [shortParty, stCode && stCode !== "US" ? stCode : "U.S."]
+    .filter(Boolean)
+    .join("–");
+  const attributionLabel = `${official.full_name} · ${attributionTag}`;
+
+  const renderAttributionPill = () => (
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] px-2 py-0.5 text-[11px] font-medium text-[#4c4942] dark:text-[#b8b3a8] shrink-0">
+      <span
+        aria-hidden="true"
+        className={`h-1.5 w-1.5 rounded-full ${partyStyle.dot}`}
+      />
+      <span>{attributionLabel}</span>
+    </span>
+  );
 
   return (
     <div className="space-y-8">
+      <StickyOfficialBar
+        fullName={official.full_name}
+        roleTitle={official.role_title}
+        attributionTag={attributionTag}
+        dotClassName={partyStyle.dot}
+      />
       <div>
         <BackToResultsLink fromParam={safeFromParam} />
       </div>
 
       {/* Header & Freshness */}
       <section
+        id="official-hero"
         className={`relative overflow-hidden bg-white dark:bg-[#0b0b0d] ${partyStyle.cardGlow} border border-slate-200 dark:border-neutral-800 rounded-xl p-5 sm:p-8 shadow-sm space-y-6`}
       >
         <div
@@ -787,11 +820,14 @@ export default async function OfficialDetailPage({
                 Past Election Performance
               </h2>
             </div>
-            {pastElectionRaces.length > 0 && (
-              <span className="text-xs text-slate-500 dark:text-neutral-400">
-                Most recent certified race{pastElectionRaces.length > 1 ? "s" : ""}
-              </span>
-            )}
+            <div className="flex items-center gap-2 flex-wrap">
+              {renderAttributionPill()}
+              {pastElectionRaces.length > 0 && (
+                <span className="text-xs text-slate-500 dark:text-neutral-400">
+                  Most recent certified race{pastElectionRaces.length > 1 ? "s" : ""}
+                </span>
+              )}
+            </div>
           </div>
 
           {pastElectionRaces.length > 0 ? (
@@ -1084,9 +1120,12 @@ export default async function OfficialDetailPage({
                   aria-hidden="true"
                 />
                 <div>
-                  <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
-                    Campaign Finance Summary ({latestCycle.cycle} Cycle)
-                  </h2>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
+                      Campaign Finance Summary ({latestCycle.cycle} Cycle)
+                    </h2>
+                    {renderAttributionPill()}
+                  </div>
                   <p className="text-xs text-slate-500 dark:text-neutral-400">
                     Official Federal Election Commission (FEC) filings · Candidate ID{" "}
                     <span className="font-mono font-medium text-slate-700 dark:text-neutral-300">
@@ -1355,14 +1394,17 @@ export default async function OfficialDetailPage({
             id="campaign-finance"
             className="scroll-mt-24 bg-white dark:bg-[#141412] border border-[#ddd6c8] dark:border-[#2b2924] rounded-lg p-6 sm:p-8 space-y-4"
           >
-            <div className="flex items-center gap-2 border-b border-slate-200 dark:border-neutral-800 pb-3">
-              <Landmark
-                className="h-5 w-5 text-slate-600 dark:text-neutral-400"
-                aria-hidden="true"
-              />
-              <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
-                Campaign Finance &amp; Donors
-              </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 pb-3">
+              <div className="flex items-center gap-2">
+                <Landmark
+                  className="h-5 w-5 text-slate-600 dark:text-neutral-400"
+                  aria-hidden="true"
+                />
+                <h2 className="font-serif text-xl font-semibold tracking-tight text-[#1a1916] dark:text-[#f5f3ee]">
+                  Campaign Finance &amp; Donors
+                </h2>
+              </div>
+              {renderAttributionPill()}
             </div>
             <p className="text-xs text-slate-600 dark:text-neutral-300 leading-relaxed">
               {official.level === "federal"
@@ -1408,7 +1450,7 @@ export default async function OfficialDetailPage({
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-double border-[#ddd6c8] dark:border-[#2b2924] pb-4">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <FileText
                   className="h-5 w-5 text-[#4c4942] dark:text-[#b8b3a8]"
                   aria-hidden="true"
@@ -1418,6 +1460,7 @@ export default async function OfficialDetailPage({
                     ? "Recent Local Ordinances & Resolutions"
                     : "Upcoming & Active Legislation"}
                 </h2>
+                {renderAttributionPill()}
               </div>
               <p className="text-xs text-slate-500 dark:text-neutral-400">
                 {official.level === "federal"
@@ -1511,6 +1554,7 @@ export default async function OfficialDetailPage({
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            {renderAttributionPill()}
             {!official.is_incoming &&
               !isExecutiveRole &&
               !isJudicialRole &&
