@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "profile-screenshot-identity-bar",
+    date: "Dec 22, 2026",
+    category: "UX / Mobile",
+    title: "Shareable Screenshot Attribution on Official Profiles",
+    summary:
+      "Added a slim sticky identity strip (name, role, party dot, and state tag) that appears when scrolling past an official's hero, plus subtle inline attribution pills on Past Election Performance, Campaign Finance, Upcoming/Local Legislation, and Voting/Executive/Judicial sections so even cropped screenshots clearly show who they belong to.",
+  },
+  {
     id: "nationwide-local-batches-1-3",
     date: "Dec 20, 2026",
     category: "Feature",
