@@ -12,6 +12,7 @@
     "db:verify": "tsx db/verify.ts",
     "ingest:nationwide": "tsx scripts/ingest/run-all.ts",
     "ingest:elections-votes": "tsx scripts/ingest/run-elections-and-votes.ts",
+    "ingest:federal-votes": "tsx scripts/ingest/run-federal-votes.ts",
     "ingest:incoming": "tsx scripts/ingest/run-incoming.ts",
     "ingest:finance": "tsx scripts/ingest/run-campaign-finance.ts",
     "ingest:ages": "tsx scripts/ingest/run-birth-dates.ts",

@@ -1171,9 +1171,41 @@ export function VoteExplorerClient({
               ))}
             </div>
           ) : (
-            <p className="text-sm text-slate-600 dark:text-neutral-400 py-8 text-center">
-              No bills match your search filter.
-            </p>
+            <div className="py-8 text-center space-y-3">
+              <p className="text-sm text-slate-600 dark:text-neutral-400">
+                No bills or recorded votes match{" "}
+                {billQuery.trim() ? (
+                  <span className="font-semibold text-[#1a1916] dark:text-[#f5f3ee]">
+                    &ldquo;{billQuery.trim()}&rdquo;
+                  </span>
+                ) : (
+                  "your search filter"
+                )}{" "}
+                in our current on-site snapshot ({totalBillsCount} bills).
+              </p>
+              <p className="text-xs text-[#6f6a60] dark:text-[#9c968b] max-w-md mx-auto">
+                Unvoted introduced resolutions and older roll calls may not be stored on-site yet.
+              </p>
+              <a
+                href={
+                  billQuery.trim()
+                    ? `https://www.congress.gov/search?q=${encodeURIComponent(
+                        JSON.stringify({ source: "legislation", search: billQuery.trim() })
+                      )}`
+                    : "https://www.congress.gov/search?q=%7B%22source%22%3A%22legislation%22%7D"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] px-3.5 py-2 text-xs font-semibold text-[#1a1916] dark:text-[#e7e4dc] transition-colors"
+              >
+                <span>
+                  {billQuery.trim()
+                    ? `Search "${billQuery.trim()}" on Congress.gov`
+                    : "Search All Bills & Resolutions on Congress.gov"}
+                </span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           )}
         </section>
       )}

@@ -17,6 +17,7 @@ import {
   MessageSquare,
   Phone,
   Scale,
+  Search,
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
@@ -1559,13 +1560,24 @@ export default async function OfficialDetailPage({
               !isExecutiveRole &&
               !isJudicialRole &&
               votes.length > 0 && (
-              <Link
-                href={`/votes?o=${official.id}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#1a1916] dark:text-[#e7e4dc] transition-colors"
-              >
-                <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Compare with other officials</span>
-              </Link>
+              <>
+                <Link
+                  href={`/votes?o=${official.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#1c1b18] hover:bg-[#f3efe7] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-semibold text-[#1a1916] dark:text-[#e7e4dc] transition-colors"
+                >
+                  <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Compare with other officials</span>
+                </Link>
+                {official.level === "federal" && (
+                  <Link
+                    href="/votes?tab=bills"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-transparent hover:bg-[#f3efe7] dark:hover:bg-[#24221e] px-3 py-1.5 text-xs font-medium text-[#4c4942] dark:text-[#b8b3a8] transition-colors"
+                  >
+                    <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Find a bill or resolution</span>
+                  </Link>
+                )}
+              </>
             )}
             <span className="text-xs text-slate-500 dark:text-neutral-400">
               Last synced: {formatSyncTimestamp(official.last_synced_at)}
