@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 const getCachedBillDetailBySlug = unstable_cache(
   async (slug: string) => getBillDetailBySlug(slug),
-  ["bill-detail-slug-v1"],
+  ["bill-detail-slug-v2"],
   { revalidate: 3600 }
 );
 
