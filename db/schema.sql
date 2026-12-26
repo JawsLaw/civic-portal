@@ -78,7 +78,11 @@ CREATE TABLE IF NOT EXISTS bills_and_votes (
   vote_date DATE NOT NULL,
   chamber TEXT NOT NULL,
   result TEXT,
-  source_url TEXT
+  source_url TEXT,
+  policy_area TEXT,
+  subjects TEXT[],
+  crs_summary TEXT,
+  crs_synced_at TIMESTAMPTZ
 );
 
 CREATE INDEX IF NOT EXISTS idx_bills_and_votes_bill_number ON bills_and_votes(bill_number);

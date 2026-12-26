@@ -18,7 +18,7 @@ const getCachedComparableLegislators = unstable_cache(
 
 const getCachedRecentBills = unstable_cache(
   async () => listRecentBills({ limit: 500 }),
-  ["votes-recent-bills-v3"],
+  ["votes-recent-bills-v4"],
   { revalidate: 3600 }
 );
 

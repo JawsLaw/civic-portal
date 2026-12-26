@@ -385,8 +385,16 @@ export function VoteExplorerClient({
         return false;
       }
       if (q) {
-        const hay =
-          `${b.bill_number} ${b.title} ${b.summary ?? ""}`.toLowerCase();
+        const hay = [
+          b.bill_number,
+          b.title,
+          b.summary ?? "",
+          b.policy_area ?? "",
+          b.crs_summary ?? "",
+          ...(b.subjects ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1136,6 +1144,37 @@ export function VoteExplorerClient({
                     <p className="text-sm font-medium text-slate-800 dark:text-neutral-200 group-hover:text-slate-950 dark:group-hover:text-white leading-snug">
                       {bill.title}
                     </p>
+                    {(bill.policy_area || (bill.subjects && bill.subjects.length > 0)) && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        {bill.policy_area && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              setBillQuery(bill.policy_area!);
+                            }}
+                            className="rounded border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7] dark:bg-[#1c1b18] px-1.5 py-0.5 text-[10px] font-medium text-[#4c4942] dark:text-[#b8b3a8] hover:text-[#0f5257] dark:hover:text-amber-300 transition-colors cursor-pointer"
+                          >
+                            {bill.policy_area}
+                          </button>
+                        )}
+                        {(bill.subjects ?? []).slice(0, 4).map((subj) => (
+                          <button
+                            key={subj}
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              setBillQuery(subj);
+                            }}
+                            className="rounded border border-[#ddd6c8] dark:border-[#2b2924] bg-transparent px-1.5 py-0.5 text-[10px] text-[#6f6a60] dark:text-[#9c968b] hover:bg-[#f3efe7] dark:hover:bg-[#1c1b18] hover:text-[#1a1916] dark:hover:text-[#e7e4dc] transition-colors cursor-pointer"
+                          >
+                            {subj}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">

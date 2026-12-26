@@ -80,6 +80,10 @@ jobs:
         if: steps.mode.outputs.scope == 'weekly' || steps.mode.outputs.scope == 'full'
         run: npm run ingest:legistar
 
+      - name: Weekly Sync — Congress.gov Bill Subjects & CRS Summaries (incremental)
+        if: steps.mode.outputs.scope == 'weekly' || steps.mode.outputs.scope == 'full'
+        run: npm run enrich:bill-metadata
+
       - name: Monthly Sync — Statewide Executives & Constitutional Officers
         if: steps.mode.outputs.scope == 'monthly' || steps.mode.outputs.scope == 'full'
         run: |

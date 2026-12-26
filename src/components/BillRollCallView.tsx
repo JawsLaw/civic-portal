@@ -252,6 +252,35 @@ export function BillRollCallView({ bill, fromParam }: BillRollCallViewProps) {
                 {bill.summary}
               </p>
             )}
+
+            {bill.crs_summary && (
+              <div className="rounded-lg border border-[#ddd6c8] dark:border-[#2b2924] bg-[#faf8f4] dark:bg-[#1c1b18] p-4 space-y-1.5 mt-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6f6a60] dark:text-[#9c968b]">
+                  Official CRS Bill Summary (Library of Congress)
+                </p>
+                <p className="text-xs sm:text-sm text-[#1a1916] dark:text-[#e7e4dc] leading-relaxed whitespace-pre-line">
+                  {bill.crs_summary}
+                </p>
+              </div>
+            )}
+
+            {(bill.policy_area || (bill.subjects && bill.subjects.length > 0)) && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                {bill.policy_area && (
+                  <span className="rounded border border-[#ddd6c8] dark:border-[#2b2924] bg-[#f3efe7] dark:bg-[#1c1b18] px-2 py-0.5 text-[11px] font-semibold text-[#4c4942] dark:text-[#b8b3a8]">
+                    {bill.policy_area}
+                  </span>
+                )}
+                {(bill.subjects ?? []).map((subj) => (
+                  <span
+                    key={subj}
+                    className="rounded border border-[#ddd6c8] dark:border-[#2b2924] bg-white dark:bg-[#141412] px-2 py-0.5 text-[11px] text-[#6f6a60] dark:text-[#9c968b]"
+                  >
+                    {subj}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col items-start lg:items-end gap-2 shrink-0">

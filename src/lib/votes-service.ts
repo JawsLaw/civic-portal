@@ -99,6 +99,9 @@ export async function listRecentBills(
     bill_number: string;
     title: string;
     summary: string | null;
+    policy_area: string | null;
+    subjects: string[] | null;
+    crs_summary: string | null;
     vote_date: string;
     chamber: string;
     result: string | null;
@@ -118,6 +121,9 @@ export async function listRecentBills(
        bv.bill_number,
        bv.title,
        bv.summary,
+       bv.policy_area,
+       bv.subjects,
+       bv.crs_summary,
        TO_CHAR(bv.vote_date, 'YYYY-MM-DD') AS vote_date,
        bv.chamber,
        bv.result,
@@ -143,6 +149,9 @@ export async function listRecentBills(
     bill_number: string;
     titles: string[];
     summaries: Array<string | null>;
+    policy_area: string | null;
+    subjects: Set<string>;
+    crs_summary: string | null;
     latest_vote_date: string;
     byChamber: Map<string, BillChamberRollCallSummary>;
   };
@@ -160,6 +169,9 @@ export async function listRecentBills(
         bill_number: row.bill_number.trim(),
         titles: [],
         summaries: [],
+        policy_area: row.policy_area ?? null,
+        subjects: new Set<string>(),
+        crs_summary: row.crs_summary ?? null,
         latest_vote_date: row.vote_date,
         byChamber: new Map(),
       };
@@ -168,6 +180,13 @@ export async function listRecentBills(
 
     acc.titles.push(row.title);
     acc.summaries.push(row.summary);
+    if (!acc.policy_area && row.policy_area) acc.policy_area = row.policy_area;
+    if (!acc.crs_summary && row.crs_summary) acc.crs_summary = row.crs_summary;
+    if (Array.isArray(row.subjects)) {
+      for (const s of row.subjects) {
+        if (s && s.trim()) acc.subjects.add(s.trim());
+      }
+    }
     if (row.vote_date > acc.latest_vote_date) {
       acc.latest_vote_date = row.vote_date;
     }
@@ -234,6 +253,9 @@ export async function listRecentBills(
       slug: billNumberToSlug(acc.bill_number),
       title: choosePrimaryTitle(acc.titles),
       summary: choosePrimarySummary(acc.summaries),
+      policy_area: acc.policy_area,
+      subjects: Array.from(acc.subjects),
+      crs_summary: acc.crs_summary,
       latest_vote_date: acc.latest_vote_date,
       chambers,
       is_cross_chamber: chambers.length >= 2,
@@ -267,7 +289,10 @@ export async function listRecentBills(
         b.bill_number.toLowerCase().includes(q) ||
         (qCompact.length >= 2 && b.bill_key.includes(qCompact)) ||
         b.title.toLowerCase().includes(q) ||
-        (b.summary ?? "").toLowerCase().includes(q)
+        (b.summary ?? "").toLowerCase().includes(q) ||
+        (b.policy_area ?? "").toLowerCase().includes(q) ||
+        (b.crs_summary ?? "").toLowerCase().includes(q) ||
+        (b.subjects ?? []).some((s) => s.toLowerCase().includes(q))
     );
   }
 
@@ -302,6 +327,9 @@ export async function getBillDetailBySlug(
     bill_number: string;
     title: string;
     summary: string | null;
+    policy_area: string | null;
+    subjects: string[] | null;
+    crs_summary: string | null;
     vote_date: string;
     chamber: string;
     result: string | null;
@@ -312,6 +340,9 @@ export async function getBillDetailBySlug(
        bv.bill_number,
        bv.title,
        bv.summary,
+       bv.policy_area,
+       bv.subjects,
+       bv.crs_summary,
        TO_CHAR(bv.vote_date, 'YYYY-MM-DD') AS vote_date,
        bv.chamber,
        bv.result,
@@ -456,6 +487,18 @@ export async function getBillDetailBySlug(
   });
 
   const primaryBillNumber = selectedRollCalls[0].bill_number.trim();
+  const detailSubjects = new Set<string>();
+  let detailPolicyArea: string | null = null;
+  let detailCrsSummary: string | null = null;
+  for (const r of selectedRollCalls) {
+    if (!detailPolicyArea && r.policy_area) detailPolicyArea = r.policy_area;
+    if (!detailCrsSummary && r.crs_summary) detailCrsSummary = r.crs_summary;
+    if (Array.isArray(r.subjects)) {
+      for (const s of r.subjects) {
+        if (s && s.trim()) detailSubjects.add(s.trim());
+      }
+    }
+  }
 
   return {
     bill_key: targetKey,
@@ -463,6 +506,9 @@ export async function getBillDetailBySlug(
     slug: billNumberToSlug(primaryBillNumber),
     title: choosePrimaryTitle(selectedRollCalls.map((r) => r.title)),
     summary: choosePrimarySummary(selectedRollCalls.map((r) => r.summary)),
+    policy_area: detailPolicyArea,
+    subjects: Array.from(detailSubjects),
+    crs_summary: detailCrsSummary,
     is_cross_chamber: chambers.length >= 2,
     last_synced_at: latestSyncedAt,
     chambers,
@@ -627,6 +673,9 @@ export async function compareOfficialsVotes(
     bill_number: string;
     title: string;
     summary: string | null;
+    policy_area: string | null;
+    subjects: string[] | null;
+    crs_summary: string | null;
     vote_date: string;
     chamber: string;
     result: string | null;
@@ -638,6 +687,9 @@ export async function compareOfficialsVotes(
        bv.bill_number,
        bv.title,
        bv.summary,
+       bv.policy_area,
+       bv.subjects,
+       bv.crs_summary,
        TO_CHAR(bv.vote_date, 'YYYY-MM-DD') AS vote_date,
        bv.chamber,
        bv.result,
@@ -672,6 +724,9 @@ export async function compareOfficialsVotes(
     bill_number: string;
     titles: string[];
     summaries: Array<string | null>;
+    policy_area: string | null;
+    subjects: Set<string>;
+    crs_summary: string | null;
     latest_vote_date: string;
     votes_by_official: Record<number, ComparisonBillVoteCell | null>;
   };
@@ -693,6 +748,9 @@ export async function compareOfficialsVotes(
         bill_number: row.bill_number.trim(),
         titles: [],
         summaries: [],
+        policy_area: row.policy_area ?? null,
+        subjects: new Set<string>(),
+        crs_summary: row.crs_summary ?? null,
         latest_vote_date: row.vote_date,
         votes_by_official: emptyVotes,
       };
@@ -701,6 +759,13 @@ export async function compareOfficialsVotes(
 
     acc.titles.push(row.title);
     acc.summaries.push(row.summary);
+    if (!acc.policy_area && row.policy_area) acc.policy_area = row.policy_area;
+    if (!acc.crs_summary && row.crs_summary) acc.crs_summary = row.crs_summary;
+    if (Array.isArray(row.subjects)) {
+      for (const s of row.subjects) {
+        if (s && s.trim()) acc.subjects.add(s.trim());
+      }
+    }
     if (row.vote_date > acc.latest_vote_date) {
       acc.latest_vote_date = row.vote_date;
     }
@@ -731,6 +796,9 @@ export async function compareOfficialsVotes(
       slug: billNumberToSlug(acc.bill_number),
       title: choosePrimaryTitle(acc.titles),
       summary: choosePrimarySummary(acc.summaries),
+      policy_area: acc.policy_area,
+      subjects: Array.from(acc.subjects),
+      crs_summary: acc.crs_summary,
       latest_vote_date: acc.latest_vote_date,
       chambers,
       is_cross_chamber: chambers.length >= 2,

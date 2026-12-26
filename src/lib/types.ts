@@ -377,6 +377,9 @@ export interface BillDirectoryItem {
   slug: string;
   title: string;
   summary: string | null;
+  policy_area?: string | null;
+  subjects?: string[];
+  crs_summary?: string | null;
   latest_vote_date: string;
   chambers: string[];
   is_cross_chamber: boolean;
@@ -459,6 +462,9 @@ export interface BillDetailResponse {
   slug: string;
   title: string;
   summary: string | null;
+  policy_area?: string | null;
+  subjects?: string[];
+  crs_summary?: string | null;
   is_cross_chamber: boolean;
   last_synced_at: string | null;
   chambers: BillChamberDetail[];
@@ -491,6 +497,9 @@ export interface ComparisonBillRow {
   slug: string;
   title: string;
   summary: string | null;
+  policy_area?: string | null;
+  subjects?: string[];
+  crs_summary?: string | null;
   latest_vote_date: string;
   chambers: string[];
   is_cross_chamber: boolean;
