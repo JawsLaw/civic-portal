@@ -16,6 +16,14 @@ export interface DeferredUpdateItem {
 
 export const COMPLETED_UPDATES: CompletedUpdateItem[] = [
   {
+    id: "bill-subjects-crs-summaries-and-wider-votes",
+    date: "Dec 28, 2026",
+    category: "Feature",
+    title: "Bill Topic Keywords, Official CRS Summaries & Expanded 119th Congress Votes",
+    summary:
+      "Expanded 119th Congress recorded roll-call votes to include concurrent and simple resolutions (including H.Con.Res. 58), added official Library of Congress policy areas, clickable legislative subject keyword chips, and CRS plain-English bill summaries (incrementally synced via Congress.gov) across /votes search and bill detail pages, plus a direct Congress.gov search fallback for unvoted or older bills.",
+  },
+  {
     id: "profile-screenshot-identity-bar",
     date: "Dec 22, 2026",
     category: "UX / Mobile",
